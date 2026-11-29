@@ -179,6 +179,15 @@ h1{font-size:22px}
 .cell.both{background:var(--both);background:color-mix(in srgb,var(--pri) 20%,transparent)}
 html[data-theme=white] .cell.both{background:#f1f1f3}
 html[data-theme=black] .cell.both{background:#26262b}
+/* 날짜 칸: 옅은 선으로 나뉜 네모 칸, 글자는 가운데 정렬 */
+.grid{gap:0}
+.cell,.cell.empty{border:none;border-radius:0;box-shadow:0 0 0 .5px var(--line)}
+.cell:not(.empty)::before{display:none}
+.cell:active{transform:none}
+.cell.today{box-shadow:0 0 0 .5px var(--line),inset 0 0 0 2px var(--pri)}
+.cell .top{justify-content:center;padding:0}
+.cell .hl,.cell .pl{text-align:center;padding:0}
+.dow{padding-bottom:8px}
 .codebox{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;color:var(--acc);background:var(--field);border:2px solid var(--line);border-radius:16px;padding:12px 6px;margin:10px 0}
 .sharemsg{font-size:13px;color:var(--sub);margin:6px 0 10px;line-height:1.5}
 .sharemsg.err{color:#d6456e}
@@ -348,7 +357,7 @@ function nativeSync(){
     // 달력 하나(개인 또는 공유)의 400일치 요약을 만듭니다.
     const build=(events,others)=>{
       const days={};
-      for(let i=-1;i<400;i++){
+      for(let i=-(TD+7);i<400;i++){  // 이번 달 1일 이전부터 (위젯의 한 달 달력용)
         const dt=new Date(TY,TM,TD+i);const y=dt.getFullYear(),m=dt.getMonth(),d=dt.getDate();const k=key(y,m,d);
         const o={};const a=typeOn(y,m,d);if(a)o.m=a;
         if(others.length===1){const b=typeFor(others[0],y,m,d);if(b)o.pt=(others[0].name||'상대')+' '+b;}
@@ -357,7 +366,7 @@ function nativeSync(){
           if(ts.length)o.pt='일하는 사람 '+ts.filter(t=>!OFF.has(t)).length+'/'+ts.length;
         }
         const ev=events.map(e=>occOn(e,k)).filter(Boolean).sort((p,q)=>{const tp=p.time||'',tq=q.time||'';return tp<tq?-1:tp>tq?1:0;});
-        if(ev.length)o.e=ev.slice(0,3).map(e=>(e.time&&evEnd(e)===e.date?e.time+' ':'')+e.title);
+        if(ev.length){o.e=ev.slice(0,3).map(e=>(e.time&&evEnd(e)===e.date?e.time+' ':'')+e.title);o.c=ev.slice(0,3).map(e=>e.color||'rose');}
         if(HOL[k])o.h=HOL[k];
         if(o.m||o.pt||o.e||o.h)days[k]=o;
       }
@@ -660,8 +669,8 @@ function renderCal(){
           const contPrev=e.date<k,contNext=ed>k;
           const jl=contPrev&&w!==0,jr=contNext&&w!==6;
           const showT=!contPrev||w===0||d===1;
-          if(jl){b.style.marginLeft='-4px';b.style.borderTopLeftRadius='0';b.style.borderBottomLeftRadius='0';}
-          if(jr){b.style.marginRight='-4px';b.style.borderTopRightRadius='0';b.style.borderBottomRightRadius='0';}
+          if(jl){b.style.marginLeft='-2px';b.style.borderTopLeftRadius='0';b.style.borderBottomLeftRadius='0';}
+          if(jr){b.style.marginRight='-2px';b.style.borderTopRightRadius='0';b.style.borderBottomRightRadius='0';}
           if(showT){
             const n=Math.min(dayDiff(k,ed),6-w)+1;
             const max=n*5-1;
