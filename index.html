@@ -298,7 +298,13 @@ html[data-theme=black] .cell.both{background:#26262b}
   <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
   <button class="ghost morerow" id="bkBtn">백업</button>
   <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
+  <div style="margin-top:14px;text-align:center;font-size:12px"><a href="privacy.html" id="ppLink" style="color:var(--sub)">개인정보 처리방침</a> · <a href="mailto:teamvvid@gmail.com" style="color:var(--sub)">문의</a></div>
 </div></div>
+
+<div id="ppView" style="display:none;position:fixed;inset:0;z-index:200;background:#fbf3e4;flex-direction:column;padding-top:env(safe-area-inset-top)">
+  <div style="display:flex;justify-content:flex-end;padding:8px 12px"><button class="ghost" id="ppClose">닫기</button></div>
+  <iframe id="ppFrame" title="개인정보 처리방침" style="flex:1;width:100%;border:0"></iframe>
+</div>
 
 <div class="sheet" id="bkSheet"><div class="in">
   <h3>백업</h3>
@@ -1012,6 +1018,8 @@ async function copyText(t){
 $('moreBtn').onclick=()=>$('moreSheet').classList.add('on');
 $('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
 $('moreSheet').onclick=e=>{if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
+$('ppLink').onclick=e=>{e.preventDefault();$('ppFrame').src='privacy.html';$('ppView').style.display='flex';};
+$('ppClose').onclick=()=>{$('ppView').style.display='none';};
 // ---------- 백업 ----------
 let bkTimer=null,bkBusy=false;
 function backupSoon(){
