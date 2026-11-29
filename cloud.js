@@ -95,3 +95,7 @@ export async function loadBackup(code){
   if(!s.exists())throw Object.assign(new Error('not-found'),{code:'not-found'});
   return s.data();
 }
+
+// ---------- 내 데이터 삭제 ----------
+export async function deleteBackup(code){await init();await deleteDoc(doc(db,'backups',cleanCode(code)));}
+export async function deleteProfile(calId){await init();await deleteDoc(doc(db,'calendars',calId,'members',uid));}
