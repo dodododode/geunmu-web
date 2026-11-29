@@ -79,3 +79,19 @@ export const saveEvent=(calId,ev)=>setDoc(doc(db,'calendars',calId,'events',ev.i
 export const deleteEvent=(calId,id)=>deleteDoc(doc(db,'calendars',calId,'events',id));
 export const saveProfile=(calId,p)=>setDoc(doc(db,'calendars',calId,'members',uid),p);
 export const saveCalName=(calId,name)=>updateDoc(doc(db,'calendars',calId),{name});
+
+// ---------- 백업 (폰을 바꾸거나 앱을 지워도 되살릴 수 있게) ----------
+export function newBackupCode(){
+  const a=new Uint32Array(10);crypto.getRandomValues(a);
+  return Array.from(a,n=>ALPHA[n%ALPHA.length]).join('');
+}
+export async function saveBackup(code,json){
+  await init();
+  await setDoc(doc(db,'backups',code),{data:json,uid,at:serverTimestamp()});
+}
+export async function loadBackup(code){
+  await init();
+  const s=await getDoc(doc(db,'backups',cleanCode(code)));
+  if(!s.exists())throw Object.assign(new Error('not-found'),{code:'not-found'});
+  return s.data();
+}

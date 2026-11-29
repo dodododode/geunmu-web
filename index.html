@@ -98,6 +98,14 @@ input[type=search]:focus{border-color:var(--pri2)}
 .evform{margin-top:12px;border-top:2px dashed var(--line);padding-top:12px}
 .evform input[type=text],.evform input[type=time]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);outline:none}
 .evform input:focus{border-color:var(--pri2)}
+#joinCode,#bkIn{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);outline:none;text-align:center}
+#joinCode:focus,#bkIn:focus{border-color:var(--pri2)}
+.menubtn{flex:none;width:38px;height:38px;margin-bottom:4px;border:none;background:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.menubtn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+.menubtn:active{background:var(--field)}
+.morerow{display:flex!important;justify-content:space-between;align-items:center}
+.morehint{color:var(--sub);font-size:14px}
+.morerow{display:block;width:100%;margin-top:10px;padding:14px 16px;text-align:left;font-size:16px}
 .evrow{display:flex;align-items:center;gap:10px;margin:8px 0}
 .evrow input[type=time]{width:130px;flex:none}
 .cdot{width:30px;height:30px;border-radius:50%;border:3px solid var(--field);cursor:pointer;padding:0}
@@ -199,7 +207,7 @@ html[data-theme=black] .cell.both{background:#26262b}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="trow"><h1 id="calTitle"></h1><div class="seg" id="viewSeg" style="display:none"></div><select class="calsel" id="viewSel" style="display:none" aria-label="달력 선택"></select></div><div class="tools"><button class="themebtn" id="themeBtn">테마</button><button class="themebtn" id="shareBtn">공유</button><button class="setchip" id="setChip"></button></div></div>
+<div class="topbar"><div class="trow"><h1 id="calTitle"></h1><div class="seg" id="viewSeg" style="display:none"></div><select class="calsel" id="viewSel" style="display:none" aria-label="달력 선택"></select><button class="menubtn" id="moreBtn" aria-label="메뉴"><span></span><span></span><span></span></button></div></div>
 <div class="heroLine" id="heroLine"></div>
 <div class="sharemsg err" id="cloudBar" style="display:none;margin:0 4px 8px"></div>
 <div class="note" id="note" style="display:none"></div>
@@ -283,6 +291,34 @@ html[data-theme=black] .cell.both{background:#26262b}
   <div style="margin-top:10px;text-align:center"><button class="ghost" id="shareClose">닫기</button></div>
 </div></div>
 
+<div class="sheet" id="moreSheet"><div class="in">
+  <h3>메뉴</h3>
+  <button class="ghost morerow" id="shareBtn">공유</button>
+  <button class="ghost morerow" id="setChip">근무 설정</button>
+  <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
+  <button class="ghost morerow" id="bkBtn">백업</button>
+  <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
+</div></div>
+
+<div class="sheet" id="bkSheet"><div class="in">
+  <h3>백업</h3>
+  <div id="bkOff">
+    <p class="sharemsg">백업을 켜면 근무와 일정이 자동으로 안전하게 보관돼요. 폰을 바꾸거나 앱을 지웠다 깔아도 백업 코드만 있으면 그대로 되살릴 수 있어요.</p>
+    <button class="primary" id="bkOn" style="width:100%">백업 켜기</button>
+  </div>
+  <div id="bkOnBox" style="display:none">
+    <div class="step">내 백업 코드</div>
+    <div class="codebox" id="bkCode" style="font-size:24px;letter-spacing:3px"></div>
+    <div class="row"><button class="ghost" id="bkCopy">코드 복사</button></div>
+    <p class="sharemsg">이 코드를 메모장이나 메신저 "나에게 보내기"에 꼭 적어 두세요. 코드를 잃어버리면 되살릴 수 없어요. 바뀐 내용은 자동으로 백업돼요.</p>
+  </div>
+  <div class="step" style="margin-top:18px">백업 코드로 되살리기</div>
+  <input id="bkIn" type="text" placeholder="백업 코드 10자리" maxlength="16" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:2px">
+  <div style="margin-top:10px"><button class="ghost" id="bkRestore" style="width:100%">되살리기</button></div>
+  <div class="sharemsg" id="bkMsg"></div>
+  <div style="margin-top:10px;text-align:center"><button class="ghost" id="bkClose">닫기</button></div>
+</div></div>
+
 <div class="sheet" id="themeSheet"><div class="in">
   <h3>테마</h3>
   <p id="themeDesc"></p>
@@ -297,6 +333,7 @@ html[data-theme=black] .cell.both{background:#26262b}
     <input id="wName" type="text" maxlength="10" placeholder="이름" autocomplete="off">
     <div class="wprev" id="wPrev">&nbsp;</div>
     <button class="primary" id="wStart" style="width:100%;opacity:.45">시작하기</button>
+    <div style="margin-top:14px"><button class="ghost sm" id="wRestore">전에 쓰던 내용 되살리기</button></div>
   </div>
 </div>
 
@@ -347,7 +384,7 @@ try{const r=localStorage.getItem('shiftcal1');if(r)S=Object.assign(S,JSON.parse(
 if(!Array.isArray(S.cals))S.cals=S.cal?[S.cal]:[];
 S.cal=S.cal?(S.cals.find(c=>c.id===S.cal.id)||S.cals[0]||null):(S.cals[0]||null);
 const MAXCALS=5;
-function save(){try{localStorage.setItem('shiftcal1',JSON.stringify(S));}catch(e){}pushProfileSoon();nativeSoon();}
+function save(){try{localStorage.setItem('shiftcal1',JSON.stringify(S));}catch(e){}pushProfileSoon();nativeSoon();backupSoon();}
 // 안드로이드 앱의 홈 화면 위젯에 보여줄 내용을 넘겨줍니다 (앱 안에서만 동작).
 let nTimer=null;
 function nativeSoon(){if(!window.NativeApp)return;clearTimeout(nTimer);nTimer=setTimeout(nativeSync,500);}
@@ -385,7 +422,7 @@ function calData(id){return C.store[id]||(C.store[id]={events:[],others:[]});}
 Object.defineProperty(C,'events',{get(){return S.cal?calData(S.cal.id).events:[];},set(v){if(S.cal)calData(S.cal.id).events=v;}});
 Object.defineProperty(C,'others',{get(){return S.cal?calData(S.cal.id).others:[];},set(v){if(S.cal)calData(S.cal.id).others=v;}});
 let pTimer=null;
-function myProfile(){return {name:S.name||'',pat:S.pat,team:S.team||1,aIdx:S.aIdx||0,aDate:S.aDate||null,custom:S.custom||[],ovr:S.ovr||{}};}
+function myProfile(){return {name:S.name||'',pat:S.pat,team:S.team||1,aIdx:S.aIdx||0,aDate:S.aDate||null,custom:S.custom||[],ovr:S.ovr||{},rep:S.prev||[]};}
 function pushProfileSoon(){
   if(!S.cal||!C.mod)return;
   clearTimeout(pTimer);
@@ -606,7 +643,7 @@ function renderPicker(){
 function renderSetup(){
   document.getElementById('setupCard').style.display=setupOpen?'block':'none';
   const chip=document.getElementById('setChip');
-  chip.textContent=PRESETS[S.pat].none?'근무 설정':curName().replace(/[()]/g,'');
+  chip.innerHTML='근무 설정<span class="morehint"></span>';chip.lastChild.textContent=PRESETS[S.pat].none?'':curName().replace(/[()]/g,'');
   chip.onclick=()=>{setupOpen?closeSetup():openSetup(false);};
   const nb=document.getElementById('note');
   if(noteText&&!setupOpen){
@@ -936,7 +973,7 @@ function startSync(){
     C.unsubs[c.id]=C.mod.subscribe(c.id,{
       cal:x=>{}, // 달력 이름은 사람마다 따로 정하므로 서버 값을 따라가지 않습니다.
       events:l=>{d.events=l;if(isCur()){renderCal();renderHero();}nativeSoon();},
-      members:m=>{const ids=Object.keys(m).filter(i=>i!==C.uid);d.others=ids.sort().map(i=>m[i]);if(isCur()){renderCal();renderHero();renderShare();}nativeSoon();},
+      members:m=>{const gone={};(S.prev||[]).forEach(u=>gone[u]=1);Object.keys(m).forEach(i=>((m[i]&&m[i].rep)||[]).forEach(u=>gone[u]=1));const ids=Object.keys(m).filter(i=>i!==C.uid&&!gone[i]);d.others=ids.sort().map(i=>m[i]);if(isCur()){renderCal();renderHero();renderShare();}nativeSoon();},
       error:cloudErr
     });
   });
@@ -971,6 +1008,61 @@ async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true;}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
 }
+// ---------- 더보기 ----------
+$('moreBtn').onclick=()=>$('moreSheet').classList.add('on');
+$('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
+$('moreSheet').onclick=e=>{if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
+// ---------- 백업 ----------
+let bkTimer=null,bkBusy=false;
+function backupSoon(){
+  if(!S.bk)return;
+  clearTimeout(bkTimer);
+  bkTimer=setTimeout(async()=>{
+    try{const m=await loadCloud();await m.saveBackup(S.bk,JSON.stringify(S));}catch(e){}
+  },2500);
+}
+const bkFmt=c=>c?c.slice(0,5)+'-'+c.slice(5):'';
+function bkMsg(t,err){const e=$('bkMsg');e.textContent=t||'';e.className='sharemsg'+(err?' err':'');}
+function renderBk(){$('bkOff').style.display=S.bk?'none':'block';$('bkOnBox').style.display=S.bk?'block':'none';$('bkCode').textContent=bkFmt(S.bk);}
+function openBk(){bkMsg('');$('bkIn').value='';renderBk();$('bkSheet').classList.add('on');}
+$('bkBtn').onclick=()=>{if(!S.name){$('welcome').classList.add('on');return;}openBk();};
+$('wRestore').onclick=()=>{$('welcome').classList.remove('on');openBk();};
+$('bkClose').onclick=()=>{$('bkSheet').classList.remove('on');if(!S.name)$('welcome').classList.add('on');};
+$('bkSheet').onclick=e=>{if(e.target.id==='bkSheet')$('bkClose').onclick();};
+$('bkOn').onclick=async()=>{
+  if(bkBusy)return;bkBusy=true;bkMsg('백업하는 중이에요…');
+  try{
+    const m=await loadCloud();const code=m.newBackupCode();
+    S.bk=code;
+    await m.saveBackup(code,JSON.stringify(S));
+    save();renderBk();bkMsg('백업을 켰어요. 코드를 꼭 적어 두세요.');
+  }catch(e){delete S.bk;bkMsg(errText(e),true);}
+  bkBusy=false;
+};
+$('bkCopy').onclick=async()=>{bkMsg((await copyText(bkFmt(S.bk)))?'코드를 복사했어요.':'복사하지 못했어요. 코드를 직접 적어 두세요.');};
+$('bkRestore').onclick=async()=>{
+  if(bkBusy)return;
+  const code=$('bkIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length<10){bkMsg('백업 코드 10자리를 입력해 주세요.',true);return;}
+  if(S.name&&!confirm('지금 이 기기에 있는 내용은 지워지고, 백업한 내용으로 바뀌어요. 되살릴까요?'))return;
+  bkBusy=true;bkMsg('되살리는 중이에요…');
+  try{
+    const m=await loadCloud();
+    const b=await m.loadBackup(code);
+    const d=JSON.parse(b.data);
+    // 전에 쓰던 기기의 나는 공유달력에서 숨기도록, 예전 번호를 기억해 둡니다.
+    const prev=(d.prev||[]).slice();
+    if(b.uid&&b.uid!==C.uid&&prev.indexOf(b.uid)<0)prev.push(b.uid);
+    d.prev=prev.filter(u=>u!==C.uid);d.bk=code;
+    clearTimeout(bkTimer);clearTimeout(pTimer);
+    S=d;
+    const p=myProfile();
+    for(const c of (S.cals||[])){try{await m.joinCalendar(c.code,p);}catch(e){}}
+    localStorage.setItem('shiftcal1',JSON.stringify(S));
+    try{await m.saveBackup(code,JSON.stringify(S));}catch(e){}
+    location.reload();
+  }catch(e){bkMsg(errText(e),true);bkBusy=false;}
+};
 $('shareBtn').onclick=()=>{if(!S.name){$('welcome').classList.add('on');return;}openShare();};
 $('shareClose').onclick=()=>$('shareSheet').classList.remove('on');
 $('shareSheet').onclick=e=>{if(e.target.id==='shareSheet')$('shareSheet').classList.remove('on');};
