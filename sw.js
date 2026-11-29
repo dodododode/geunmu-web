@@ -1,5 +1,5 @@
 // 근무달력 서비스워커 - 앱 껍데기를 저장해 두어 오프라인에서도 열리게 함
-const CACHE = 'shiftcal-v31';
+const CACHE = 'shiftcal-v32';
 const SHELL = ['./', 'index.html', 'cloud.js', 'qr.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {

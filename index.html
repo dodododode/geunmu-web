@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>근무달력</title>
+<title>교대하는우리</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fff3f6">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="근무달력">
+<meta name="apple-mobile-web-app-title" content="교대하는우리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -292,7 +292,7 @@ html[data-theme=black] .cell.both{background:#26262b}
 
 <div class="welcome" id="welcome">
   <div class="wbox">
-    <div class="wtitle">근무달력</div>
+    <div class="wtitle">교대하는우리</div>
     <p class="wsub">처음 오셨네요.<br>이름을 알려주세요.</p>
     <input id="wName" type="text" maxlength="10" placeholder="이름" autocomplete="off">
     <div class="wprev" id="wPrev">&nbsp;</div>
@@ -522,9 +522,9 @@ function pickCal(c){
 function titleText(){if(shared())return (S.cal.name||'우리')+'의 근무달력';return S.name?S.name+'의 근무달력':'';}
 function renderTitle(){
   const h=document.getElementById('calTitle');
-  h.textContent=titleText()||'근무달력';
+  h.textContent=titleText()||'교대하는우리';
   h.className='';
-  document.title=titleText()||'근무달력';
+  document.title=titleText()||'교대하는우리';
   document.getElementById('welcome').classList.toggle('on',!S.name);
   // 달력 고르기: 공유달력이 1개면 "개인|공유" 버튼, 2개 이상이면 제목 옆 선택 상자
   const sg=document.getElementById('viewSeg'),sel=document.getElementById('viewSel');
