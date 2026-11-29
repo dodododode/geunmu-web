@@ -341,7 +341,7 @@ const SEL_TYPES=['당직','비번','휴무','주간','야간','근무'];
 const OVR_TYPES=['당직','비번','휴무','주간','야간','근무','연가','교환'];
 const HELLO={'당직':'오늘도 힘내요, 파이팅!','비번':'푹 쉬어요, 수고했어요','휴무':'오늘은 마음껏 쉬는 날이에요','주간':'좋은 하루 보내요','야간':'밤 근무 힘내요','근무':'좋은 하루 보내요','연가':'즐거운 휴가 보내요','교환':'근무 교환한 날이에요'};
 
-let S={cal:null,theme:'blossom',name:'',events:[],pat:'none',team:1,aIdx:0,aDate:null,custom:[],ovr:{}};
+let S={cal:null,theme:'white',name:'',events:[],pat:'none',team:1,aIdx:0,aDate:null,custom:[],ovr:{}};
 try{const r=localStorage.getItem('shiftcal1');if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 // 공유달력 여러 개: S.cals = 참여 중인 목록, S.cal = 지금 고른 공유달력
 if(!Array.isArray(S.cals))S.cals=S.cal?[S.cal]:[];
@@ -357,7 +357,7 @@ function nativeSync(){
     // 달력 하나(개인 또는 공유)의 400일치 요약을 만듭니다.
     const build=(events,others)=>{
       const days={};
-      for(let i=-(TD+7);i<400;i++){  // 이번 달 1일 이전부터 (위젯의 한 달 달력용)
+      for(let i=-(TD+95);i<400;i++){  // 이번 달 1일 이전부터 (위젯의 한 달 달력용)
         const dt=new Date(TY,TM,TD+i);const y=dt.getFullYear(),m=dt.getMonth(),d=dt.getDate();const k=key(y,m,d);
         const o={};const a=typeOn(y,m,d);if(a)o.m=a;
         if(others.length===1){const b=typeFor(others[0],y,m,d);if(b)o.pt=(others[0].name||'상대')+' '+b;}
@@ -485,17 +485,17 @@ function parseText(raw){
   return {seq};
 }
 const THEMES=[
+  {id:'white',name:'화이트',sw:['#ffffff','#f1f1f3','#1f1f22']},
+  {id:'black',name:'블랙',sw:['#000000','#222226','#f2f2f3']},
   {id:'blossom',name:'벚꽃',sw:['#ffd6e0','#e8dcff','#d6ecff']},
   {id:'lavender',name:'라벤더',sw:['#e8defc','#b79cf2','#d9eaff']},
   {id:'mint',name:'민트',sw:['#d6f3e4','#7fdcb9','#d8f1f5']},
-  {id:'sky',name:'하늘',sw:['#d9eaff','#8ec0f7','#e8defc']},
-  {id:'white',name:'화이트',sw:['#ffffff','#f1f1f3','#1f1f22']},
-  {id:'black',name:'블랙',sw:['#000000','#222226','#f2f2f3']}
+  {id:'sky',name:'하늘',sw:['#d9eaff','#8ec0f7','#e8defc']}
 ];
 // 테마는 달력마다 따로: 개인달력은 S.theme, 공유달력은 그 달력에 내가 고른 테마(내 화면에만 적용)
 function curTheme(){
   const t=shared()?(S.cal.theme||S.theme):S.theme;
-  return THEMES.some(x=>x.id===t)?t:'blossom';
+  return THEMES.some(x=>x.id===t)?t:'white';
 }
 function setTheme(id){if(shared())S.cal.theme=id;else S.theme=id;}
 function applyTheme(){document.documentElement.setAttribute('data-theme',curTheme());}
