@@ -15,17 +15,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--both:rgba(255,143,171,.2);--ink:#4a3f4f;--ink2:#5a4d60;--sub:#9a8ea0;--pri:#ff8fab;--pri2:#ffb3c7;--acc:#d94f78;--card:#ffffffd9;--line:#f3e6ee;--soft:#fff7fa;--field:#fff;--sheet:#fff;--cell:#ffffffb8;--shadow:rgba(217,120,160,.14);--glow:rgba(255,143,171,.4);--scrim:rgba(80,50,90,.35);
+:root{--both:rgba(255,143,171,.2);--ink:#4a3f4f;--ink2:#5a4d60;--sub:#7a6c82;--pri:#ff8fab;--pri2:#ffb3c7;--acc:#d94f78;--card:#ffffffd9;--line:#f3e6ee;--soft:#fff7fa;--field:#fff;--sheet:#fff;--cell:#ffffffb8;--shadow:rgba(217,120,160,.14);--glow:rgba(255,143,171,.4);--scrim:rgba(80,50,90,.35);
   --bg:linear-gradient(170deg,#fff3f6 0%,#f6f0ff 55%,#eef7ff 100%);--btn:linear-gradient(135deg,#ff9bb6,#c9a8ff)}
-html[data-theme=lavender]{--ink:#43405a;--ink2:#4f4b6a;--sub:#928fab;--pri:#a98cf0;--pri2:#cdbcf7;--acc:#7c5cd6;--line:#e8e2f6;--soft:#f8f5ff;--shadow:rgba(124,92,214,.14);--glow:rgba(169,140,240,.4);--scrim:rgba(60,50,100,.35);
+html[data-theme=lavender]{--ink:#43405a;--ink2:#4f4b6a;--sub:#6f6c8f;--pri:#a98cf0;--pri2:#cdbcf7;--acc:#7c5cd6;--line:#e8e2f6;--soft:#f8f5ff;--shadow:rgba(124,92,214,.14);--glow:rgba(169,140,240,.4);--scrim:rgba(60,50,100,.35);
   --bg:linear-gradient(170deg,#f5f0ff 0%,#eceaff 55%,#f3f0fb 100%);--btn:linear-gradient(135deg,#b79cf2,#7fb3f0)}
-html[data-theme=mint]{--ink:#35504a;--ink2:#41605a;--sub:#86a59c;--pri:#6fd0ad;--pri2:#a9e6d0;--acc:#2b9a73;--line:#dcefe7;--soft:#f3fbf8;--shadow:rgba(43,154,115,.14);--glow:rgba(111,208,173,.45);--scrim:rgba(30,70,60,.35);
+html[data-theme=mint]{--ink:#35504a;--ink2:#41605a;--sub:#5c7f75;--pri:#6fd0ad;--pri2:#a9e6d0;--acc:#2b9a73;--line:#dcefe7;--soft:#f3fbf8;--shadow:rgba(43,154,115,.14);--glow:rgba(111,208,173,.45);--scrim:rgba(30,70,60,.35);
   --bg:linear-gradient(170deg,#effaf5 0%,#e8f7f4 55%,#f2faee 100%);--btn:linear-gradient(135deg,#7fdcb9,#7ccbe6)}
-html[data-theme=sky]{--ink:#394a63;--ink2:#455672;--sub:#8a9bb5;--pri:#7ab0f0;--pri2:#b3d3f8;--acc:#3b78d1;--line:#dde8f6;--soft:#f4f8ff;--shadow:rgba(59,120,209,.14);--glow:rgba(122,176,240,.45);--scrim:rgba(30,50,90,.35);
+html[data-theme=sky]{--ink:#394a63;--ink2:#455672;--sub:#62769a;--pri:#7ab0f0;--pri2:#b3d3f8;--acc:#3b78d1;--line:#dde8f6;--soft:#f4f8ff;--shadow:rgba(59,120,209,.14);--glow:rgba(122,176,240,.45);--scrim:rgba(30,50,90,.35);
   --bg:linear-gradient(170deg,#eef6ff 0%,#e9f0ff 55%,#f3f8ff 100%);--btn:linear-gradient(135deg,#8ec0f7,#a9a4f5)}
 html[data-theme=night]{color-scheme:dark;--ink:#efeaf5;--ink2:#e4def0;--sub:#a9a3c0;--pri:#ff8fab;--pri2:#8a6a8c;--acc:#ff9bb6;--card:#2a2840d9;--line:#3d3b5c;--soft:#2f2d49;--field:#35334f;--sheet:#26243b;--cell:#35334f99;--shadow:rgba(0,0,0,.35);--glow:rgba(255,143,171,.35);--scrim:rgba(0,0,0,.55);
   --bg:linear-gradient(170deg,#1d1b2e 0%,#232240 55%,#1a2236 100%);--btn:linear-gradient(135deg,#ff8fab,#a98cf0)}
-html[data-theme=white]{--ink:#1f1f22;--ink2:#2c2c30;--sub:#8b8b92;--pri:#2c2c30;--pri2:#c9c9cf;--acc:#1f1f22;--card:#ffffff;--line:#e7e7ea;--soft:#f6f6f7;--field:#fff;--sheet:#fff;--cell:transparent;--shadow:rgba(0,0,0,.06);--glow:rgba(0,0,0,.13);--scrim:rgba(0,0,0,.35);
+html[data-theme=white]{--ink:#1f1f22;--ink2:#2c2c30;--sub:#6b6b73;--pri:#2c2c30;--pri2:#c9c9cf;--acc:#1f1f22;--card:#ffffff;--line:#e7e7ea;--soft:#f6f6f7;--field:#fff;--sheet:#fff;--cell:transparent;--shadow:rgba(0,0,0,.06);--glow:rgba(0,0,0,.13);--scrim:rgba(0,0,0,.35);
   --bg:#ffffff;--btn:#1f1f22}
 html[data-theme=black]{color-scheme:dark;--ink:#f2f2f3;--ink2:#e3e3e6;--sub:#9a9aa2;--pri:#f2f2f3;--pri2:#5a5a62;--acc:#f2f2f3;--card:#161618;--line:#2c2c30;--soft:#1d1d20;--field:#222226;--sheet:#161618;--cell:transparent;--shadow:rgba(0,0,0,.5);--glow:rgba(255,255,255,.2);--scrim:rgba(0,0,0,.65);
   --bg:#000000;--btn:#f2f2f3}
@@ -55,7 +55,7 @@ select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:1
 .ghost.sm{padding:6px 12px;font-size:13px;margin-right:4px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .dow{text-align:center;font-size:12px;color:var(--sub);padding:2px 0 6px}
-.dow.sun{color:#ef6f8f}.dow.sat{color:#7aa7e8}
+.dow.sun{color:var(--sun)}.dow.sat{color:var(--sat)}
 .cell{min-height:78px;border-radius:14px;padding:6px 5px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;cursor:pointer;border:2px solid transparent;position:relative;background:var(--cell);transition:transform .12s}
 .cell:active{transform:scale(.94)}
 .cell .top{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
@@ -182,7 +182,7 @@ h1{font-size:22px}
 .ev{font-size:10.5px;line-height:1.25;padding:2.5px 3px;margin:0;border-radius:4px;font-weight:500;letter-spacing:-.03em}
 .ev.multi{height:18.5px;line-height:13.5px}
 .more{font-size:10px;padding-left:3px}
-.cell .hl{font-size:9px;line-height:1;margin-top:3px;color:#ef6f8f;white-space:nowrap;overflow:hidden}
+.cell .hl{font-size:9px;line-height:1;margin-top:3px;color:var(--sun);white-space:nowrap;overflow:hidden}
 .cell .pl{font-size:9px;line-height:1;margin-top:3px;text-align:right;opacity:.85;white-space:nowrap;overflow:hidden}
 .cell.both{background:var(--both);background:color-mix(in srgb,var(--pri) 20%,transparent)}
 html[data-theme=white] .cell.both{background:#f1f1f3}
@@ -204,6 +204,24 @@ html[data-theme=black] .cell.both{background:#26262b}
 .theme-row .sw{display:flex;border-radius:999px;overflow:hidden;width:64px;height:26px;flex:none;border:1px solid var(--line)}
 .theme-row .sw i{flex:1}
 .theme-row small{color:var(--sub);margin-left:auto}
+
+/* ===== 화면 점검 반영: 글자 크기, 누르는 영역, 링크 간격 ===== */
+:root{--sun:#d23a64;--sat:#3a72cc}
+html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
+.cell .l{font-size:11.5px}
+.ev{font-size:11px}
+.cell .hl,.cell .pl{font-size:10px}
+.nav button{width:44px;height:44px}
+.menubtn{width:44px;height:44px}
+.cdot{width:38px;height:38px}
+.ghost{min-height:44px}
+.ghost.sm{min-height:40px}
+.note .ghost{min-height:36px}
+.reprow button{min-height:44px}
+.evitem small{opacity:1;font-size:12.5px}
+.morelinks{margin-top:16px;display:flex;justify-content:center;gap:8px;font-size:13px}
+.morelinks a,.morewipe a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--sub)}
+.morewipe{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px}
 </style>
 </head>
 <body>
@@ -298,7 +316,8 @@ html[data-theme=black] .cell.both{background:#26262b}
   <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
   <button class="ghost morerow" id="bkBtn">백업</button>
   <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
-  <div style="margin-top:14px;text-align:center;font-size:12px"><a href="privacy.html" id="ppLink" style="color:var(--sub)">개인정보 처리방침</a> · <a href="mailto:teamvvid@gmail.com" style="color:var(--sub)">문의</a> · <a href="#" id="wipeLink" style="color:var(--sub)">내 데이터 삭제</a></div>
+  <div class="morelinks"><a href="privacy.html" id="ppLink">개인정보 처리방침</a><a href="mailto:teamvvid@gmail.com">문의</a></div>
+  <div class="morewipe"><a href="#" id="wipeLink">내 데이터 삭제</a></div>
 </div></div>
 
 <div id="ppView" style="display:none;position:fixed;inset:0;z-index:200;background:#fbf3e4;flex-direction:column;padding-top:env(safe-area-inset-top)">
@@ -338,7 +357,7 @@ html[data-theme=black] .cell.both{background:#26262b}
     <p class="wsub">처음 오셨네요.<br>이름을 알려주세요.</p>
     <input id="wName" type="text" maxlength="10" placeholder="이름" autocomplete="off">
     <div class="wprev" id="wPrev">&nbsp;</div>
-    <button class="primary" id="wStart" style="width:100%;opacity:.45">시작하기</button>
+    <button class="primary" id="wStart" style="width:100%;opacity:.72">시작하기</button>
     <div style="margin-top:14px"><button class="ghost sm" id="wRestore">전에 쓰던 내용 되살리기</button></div>
   </div>
 </div>
@@ -354,8 +373,8 @@ html[data-theme=black] .cell.both{background:#26262b}
 <script>
 const TYPES={
   '당직':{bg:'#ffd6e0',fg:'#c92a62'},
-  '비번':{bg:'#d9f2e6',fg:'#2b8f60'},
-  '휴무':{bg:'#d9f2e6',fg:'#2b8f60'},
+  '비번':{bg:'#d9f2e6',fg:'#1c7449'},
+  '휴무':{bg:'#d9f2e6',fg:'#1c7449'},
   '주간':{bg:'#fff1c9',fg:'#a97400'},
   '야간':{bg:'#e6dcff',fg:'#6a4fc7'},
   '근무':{bg:'#fff1c9',fg:'#a97400'},
@@ -692,7 +711,7 @@ function renderCal(){
     const top=document.createElement('div');top.className='top';
     const n=document.createElement('span');n.className='n';n.textContent=d;
     const hol=HOL[k];
-    if(w===0||hol)n.style.color='#ef6f8f';else if(w===6)n.style.color='#7aa7e8';
+    if(w===0||hol)n.style.color='var(--sun)';else if(w===6)n.style.color='var(--sat)';
     const l=document.createElement('span');l.className='l';
     if(t){l.textContent=t;l.style.color=lblColor(t);used.add(t);}
     top.appendChild(n);top.appendChild(l);c.appendChild(top);
@@ -731,8 +750,8 @@ function renderCal(){
   }
 }
 const EVC={
-  rose:{bg:'#ffd9e3',fg:'#b8325f'},peach:{bg:'#ffe5cc',fg:'#a85a13'},lemon:{bg:'#fff4bf',fg:'#8a6b00'},
-  mint:{bg:'#d6f3e4',fg:'#23805a'},sky:{bg:'#d9eaff',fg:'#2d6cb5'},lavender:{bg:'#e8defc',fg:'#6240b8'}
+  rose:{bg:'#ffd9e3',fg:'#a52852'},peach:{bg:'#ffe5cc',fg:'#8f4b0c'},lemon:{bg:'#fff4bf',fg:'#8a6b00'},
+  mint:{bg:'#d6f3e4',fg:'#1b6f4c'},sky:{bg:'#d9eaff',fg:'#235fa3'},lavender:{bg:'#e8defc',fg:'#6240b8'}
 };
 let cur=null,editId=null,formColor='rose',shiftOpen=false,formOpen=false;
 function showForm(on){
@@ -900,7 +919,7 @@ document.getElementById('calTitle').onclick=openName;
 document.getElementById('themeBtn').onclick=()=>{renderThemes();document.getElementById('themeSheet').classList.add('on');};
 document.getElementById('themeClose').onclick=()=>document.getElementById('themeSheet').classList.remove('on');
 document.getElementById('themeSheet').onclick=e=>{if(e.target.id==='themeSheet')document.getElementById('themeSheet').classList.remove('on');};
-document.getElementById('wName').oninput=()=>{const v=document.getElementById('wName').value.trim();document.getElementById('wPrev').textContent=v?v+'의 근무달력':'\u00a0';document.getElementById('wStart').style.opacity=v?1:.45;};
+document.getElementById('wName').oninput=()=>{const v=document.getElementById('wName').value.trim();document.getElementById('wPrev').textContent=v?v+'의 근무달력':'\u00a0';document.getElementById('wStart').style.opacity=v?1:.72;};
 const startApp=()=>{const v=document.getElementById('wName').value.trim();if(!v){document.getElementById('wName').focus();return;}S.name=v;save();renderAll();};
 document.getElementById('wStart').onclick=startApp;
 document.getElementById('wName').onkeydown=e=>{if(e.key==='Enter')startApp();};
