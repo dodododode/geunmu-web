@@ -1163,6 +1163,7 @@ function addCal(c,askName){
   let cur=S.cals.find(x=>x.id===c.id);
   const isNew=!cur;
   if(!cur){c.name=nextCalName();S.cals.push(c);cur=c;}
+  if(isNew)setTimeout(autoNoti,1200); // 공유달력에 처음 들어오면 알림을 켤지 물어봅니다.
   S.cal=cur;S.view='shared';addOpen=false;save();
   startSync();renderAll();renderShare();shareMsg('');$('joinCode').value='';
   // 초대받아 들어온 사람은 바로 자기 화면에서 쓸 달력 이름을 정합니다.
