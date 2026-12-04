@@ -245,6 +245,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 #cloudBar,#note,.welcome.on .wbox>*,#ppView,#ppView.out{animation:none}
 .sharemsg.busy::before{animation-duration:2s}
 }
+.notist{font-weight:500;color:var(--sub);font-size:13px}
 </style>
 </head>
 <body>
@@ -338,6 +339,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <button class="ghost morerow" id="setChip">근무 설정</button>
   <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
   <button class="ghost morerow" id="bkBtn">백업</button>
+  <button class="ghost morerow" id="notiBtn" style="display:none!important">알림</button>
   <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
   <div class="morelinks"><a href="privacy.html" id="ppLink">개인정보 처리방침</a><a href="mailto:teamvvid@gmail.com">문의</a></div>
   <div class="morewipe"><a href="#" id="wipeLink">내 데이터 삭제</a></div>
@@ -470,7 +472,7 @@ function calData(id){return C.store[id]||(C.store[id]={events:[],others:[]});}
 Object.defineProperty(C,'events',{get(){return S.cal?calData(S.cal.id).events:[];},set(v){if(S.cal)calData(S.cal.id).events=v;}});
 Object.defineProperty(C,'others',{get(){return S.cal?calData(S.cal.id).others:[];},set(v){if(S.cal)calData(S.cal.id).others=v;}});
 let pTimer=null;
-function myProfile(){return {name:S.name||'',pat:S.pat,team:S.team||1,aIdx:S.aIdx||0,aDate:S.aDate||null,custom:S.custom||[],ovr:S.ovr||{},rep:S.prev||[]};}
+function myProfile(){const p={name:S.name||'',pat:S.pat,team:S.team||1,aIdx:S.aIdx||0,aDate:S.aDate||null,custom:S.custom||[],ovr:S.ovr||{},rep:S.prev||[]};if(S.noti&&S.tk)p.tk=S.tk;return p;}
 function pushProfileSoon(){
   if(!S.cal||!C.mod)return;
   clearTimeout(pTimer);
@@ -963,7 +965,7 @@ document.getElementById('evSave').onclick=()=>{
   const endDate=ed>sd?ed:'';
   if(shared()){
     const id=editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    const ev={id,date:sd,endDate,title,time,color:formColor,rep:formRep,by:S.name||''};
+    const ev={id,date:sd,endDate,title,time,color:formColor,rep:formRep,by:S.name||''};if(!editId&&C.uid)ev.byUid=C.uid;
     const i=C.events.findIndex(e=>e.id===id);if(i>=0&&C.events[i].ex&&formRep)ev.ex=C.events[i].ex;if(i>=0)C.events[i]=ev;else C.events.push(ev);
     if(!C.mod){cloudErr({code:'unavailable'});return;}
     C.mod.saveEvent(S.cal.id,ev).catch(cloudErr);
@@ -1057,9 +1059,30 @@ async function copyText(t){
   try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
 }
 // ---------- 더보기 ----------
-$('moreBtn').onclick=()=>$('moreSheet').classList.add('on');
+$('moreBtn').onclick=()=>{renderNoti();$('moreSheet').classList.add('on');};
+
+// ---------- 알림 (공유달력에 새 일정이 생기면 폰에 알려 주기) ----------
+// 앱(아이폰·안드로이드)이 NativeApp.push 를 넣어 줄 때만 메뉴에 보입니다.
+function pushOK(){return !!(window.NativeApp&&NativeApp.push);}
+function renderNoti(){const b=$('notiBtn');if(!b)return;b.style.setProperty('display',pushOK()?'flex':'none','important');b.innerHTML='알림 <small class="notist">'+(S.noti?'켜짐':'꺼짐')+'</small>';}
+function askPush(){try{NativeApp.push('ask');}catch(e){}}
+window.onPush=function(r){ // 앱이 알림 주소(또는 거절)를 알려 줍니다.
+  r=r||{};
+  if(r.token){if(S.tk!==r.token){S.tk=r.token;save();pushProfileSoon();}}
+  else if(r.denied&&S.noti){S.noti=false;save();pushProfileSoon();alertNoti();}
+  renderNoti();
+};
+function alertNoti(){const b=$('notiBtn');if(b)b.innerHTML='알림 <small class="notist">폰 설정에서 알림을 허용해 주세요</small>';}
+window.onPushOpen=function(r){ // 알림을 눌러 앱을 열었을 때 그 공유달력을 보여 줍니다.
+  const c=(S.cals||[]).find(x=>x.id===(r&&r.cal));if(c)pickCal(c);
+};
+$('notiBtn').onclick=()=>{S.noti=!S.noti;save();renderNoti();if(S.noti)askPush();pushProfileSoon();};
+// 공유달력을 쓰는데 아직 알림을 정한 적이 없으면 한 번 물어봅니다.
+function autoNoti(){if(!pushOK())return;if(S.cals.length&&S.noti===undefined){S.noti=true;save();askPush();}else if(S.noti)askPush();renderNoti();}
+setTimeout(autoNoti,1500);
+
 $('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
-$('moreSheet').onclick=e=>{if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
+$('moreSheet').onclick=e=>{if(e.target.closest('#notiBtn'))return;if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
 $('ppLink').onclick=e=>{e.preventDefault();$('ppFrame').src='privacy.html';$('ppView').style.display='flex';};
 $('ppClose').onclick=()=>{const v=$('ppView');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.style.display='none';return;}v.classList.add('out');setTimeout(()=>{v.style.display='none';v.classList.remove('out');},190);};
 // ---------- 내 데이터 모두 삭제 ----------
