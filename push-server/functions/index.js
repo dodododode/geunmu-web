@@ -19,7 +19,7 @@ exports.notifyNewEvent = onDocumentCreated(
   { document: 'calendars/{calId}/events/{evId}', region: REGION, maxInstances: 5 },
   async (event) => {
     const ev = event.data && event.data.data();
-    if (!ev || !ev.by) return; // 누가 넣었는지 모르면 보내지 않습니다(예전 버전에서 만든 일정).
+    if (!ev || !ev.byUid) return; // 누가 넣었는지 모르면 보내지 않습니다(예전 버전에서 만든 일정).
     const calId = event.params.calId;
     const db = getFirestore();
     const snap = await db.collection('calendars').doc(calId).collection('members').get();
@@ -33,8 +33,8 @@ exports.notifyNewEvent = onDocumentCreated(
       if (p.gone) gone[id] = 1;
       (p.rep || []).forEach((u) => { gone[u] = 1; });
     });
-    const mine = { [ev.by]: 1 };
-    ((members[ev.by] || {}).rep || []).forEach((u) => { mine[u] = 1; });
+    const mine = { [ev.byUid]: 1 };
+    ((members[ev.byUid] || {}).rep || []).forEach((u) => { mine[u] = 1; });
 
     const targets = [];
     const seen = {};
@@ -46,7 +46,7 @@ exports.notifyNewEvent = onDocumentCreated(
     });
     if (!targets.length) return;
 
-    const who = String(ev.byName || (members[ev.by] || {}).name || '상대').slice(0, 20);
+    const who = String(ev.by || (members[ev.byUid] || {}).name || '상대').slice(0, 20);
     const title = String(ev.title || '일정').slice(0, 40);
     let when = dayText(ev.date);
     if (ev.endDate && ev.endDate !== ev.date) when += '~' + dayText(ev.endDate);
