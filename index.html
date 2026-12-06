@@ -245,7 +245,13 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 #cloudBar,#note,.welcome.on .wbox>*,#ppView,#ppView.out{animation:none}
 .sharemsg.busy::before{animation-duration:2s}
 }
-.notist{font-weight:500;color:var(--sub);font-size:13px}
+.morelinks{flex-wrap:wrap;gap:2px 8px}
+.morelinks2{margin-top:0}
+#fbSheet textarea,#fbSheet input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);outline:none;margin-top:10px}
+#fbSheet textarea{height:130px;resize:none;line-height:1.5}
+#fbSheet textarea:focus,#fbSheet input[type=text]:focus{border-color:var(--pri2)}
+#fbKinds .setchip{max-width:none}
+#fbKinds .setchip.sel{border-color:var(--pri);color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -339,9 +345,9 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <button class="ghost morerow" id="setChip">근무 설정</button>
   <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
   <button class="ghost morerow" id="bkBtn">백업</button>
-  <button class="ghost morerow" id="notiBtn" style="display:none!important">알림</button>
   <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
-  <div class="morelinks"><a href="privacy.html" id="ppLink">개인정보 처리방침</a><a href="mailto:teamvvid@gmail.com">문의</a></div>
+  <div class="morelinks"><a href="#" id="notiBtn" style="display:none">알림</a><a href="#" id="helpBtn">사용법</a><a href="#" id="fbBtn">건의·문의</a></div>
+  <div class="morelinks morelinks2"><a href="privacy.html" id="ppLink">개인정보 처리방침</a></div>
   <div class="morewipe"><a href="#" id="wipeLink">내 데이터 삭제</a></div>
 </div></div>
 
@@ -349,6 +355,17 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <div style="display:flex;justify-content:flex-end;padding:8px 12px"><button class="ghost" id="ppClose">닫기</button></div>
   <iframe id="ppFrame" title="개인정보 처리방침" style="flex:1;width:100%;border:0"></iframe>
 </div>
+
+<div class="sheet" id="fbSheet"><div class="in">
+  <h3>건의·문의</h3>
+  <p class="sharemsg">바라는 기능이나 불편한 점을 편하게 적어 주세요. 다음 업데이트에 참고할게요.</p>
+  <div class="row" id="fbKinds"><button class="setchip sel" data-k="기능 건의">기능 건의</button><button class="setchip" data-k="문의·오류">문의·오류</button></div>
+  <textarea id="fbText" maxlength="1500" placeholder="예) 근무 통계를 볼 수 있으면 좋겠어요"></textarea>
+  <input id="fbContact" type="text" maxlength="100" autocomplete="off" placeholder="답장받을 이메일 (선택)">
+  <div style="margin-top:12px"><button class="primary" id="fbSend" style="width:100%">보내기</button></div>
+  <div class="sharemsg" id="fbMsg"></div>
+  <div style="margin-top:10px;text-align:center"><button class="ghost" id="fbClose">닫기</button></div>
+</div></div>
 
 <div class="sheet" id="bkSheet"><div class="in">
   <h3>백업</h3>
@@ -1064,7 +1081,7 @@ $('moreBtn').onclick=()=>{renderNoti();$('moreSheet').classList.add('on');};
 // ---------- 알림 (공유달력에 새 일정이 생기면 폰에 알려 주기) ----------
 // 앱(아이폰·안드로이드)이 NativeApp.push 를 넣어 줄 때만 메뉴에 보입니다.
 function pushOK(){return !!(window.NativeApp&&NativeApp.push);}
-function renderNoti(){const b=$('notiBtn');if(!b)return;b.style.setProperty('display',pushOK()?'flex':'none','important');b.innerHTML='알림 <small class="notist">'+(S.noti?'켜짐':'꺼짐')+'</small>';}
+function renderNoti(){const b=$('notiBtn');if(!b)return;b.style.display=pushOK()?'':'none';b.textContent='알림 '+(S.noti?'켜짐':'꺼짐');}
 function askPush(){try{NativeApp.push('ask');}catch(e){}}
 window.onPush=function(r){ // 앱이 알림 주소(또는 거절)를 알려 줍니다.
   r=r||{};
@@ -1072,11 +1089,11 @@ window.onPush=function(r){ // 앱이 알림 주소(또는 거절)를 알려 줍�
   else if(r.denied&&S.noti){S.noti=false;save();pushProfileSoon();alertNoti();}
   renderNoti();
 };
-function alertNoti(){const b=$('notiBtn');if(b)b.innerHTML='알림 <small class="notist">폰 설정에서 알림을 허용해 주세요</small>';}
+function alertNoti(){const b=$('notiBtn');if(b)b.textContent='알림 꺼짐 (폰 설정에서 허용 필요)';}
 window.onPushOpen=function(r){ // 알림을 눌러 앱을 열었을 때 그 공유달력을 보여 줍니다.
   const c=(S.cals||[]).find(x=>x.id===(r&&r.cal));if(c)pickCal(c);
 };
-$('notiBtn').onclick=()=>{S.noti=!S.noti;save();renderNoti();if(S.noti)askPush();pushProfileSoon();};
+$('notiBtn').onclick=e=>{e.preventDefault();S.noti=!S.noti;save();renderNoti();if(S.noti)askPush();pushProfileSoon();};
 // 공유달력을 쓰는데 아직 알림을 정한 적이 없으면 한 번 물어봅니다.
 function autoNoti(){if(!pushOK())return;if(S.cals.length&&S.noti===undefined){S.noti=true;save();askPush();}else if(S.noti)askPush();renderNoti();}
 setTimeout(autoNoti,1500);
@@ -1084,6 +1101,36 @@ setTimeout(autoNoti,1500);
 $('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
 $('moreSheet').onclick=e=>{if(e.target.closest('#notiBtn'))return;if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
 $('ppLink').onclick=e=>{e.preventDefault();$('ppFrame').src='privacy.html';$('ppView').style.display='flex';};
+$('helpBtn').onclick=e=>{e.preventDefault();$('moreSheet').classList.remove('on');$('ppFrame').src='help.html';$('ppView').style.display='flex';};
+// ---------- 건의·문의 ----------
+// 받은 글은 구글 설문지(받는 통)로 들어가고, 새 글이 오면 문의용 메일로 알림이 갑니다.
+// 설문지를 아직 연결하지 않았으면 메일 앱으로 보냅니다.
+const FB={url:'',kind:'',text:'',contact:''}; // 설문지 연결 정보(주소와 칸 이름)
+let fbKind='기능 건의',fbBusy=false;
+function fbMsg(t,err){const e=$('fbMsg');e.textContent=t||'';e.className='sharemsg'+(err?' err':'');}
+$('fbBtn').onclick=e=>{e.preventDefault();$('moreSheet').classList.remove('on');fbMsg('');$('fbSheet').classList.add('on');};
+$('fbClose').onclick=()=>$('fbSheet').classList.remove('on');
+$('fbSheet').onclick=e=>{if(e.target.id==='fbSheet')$('fbSheet').classList.remove('on');};
+$('fbKinds').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fbKind=b.dataset.k;$('fbKinds').querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b));};
+$('fbSend').onclick=async()=>{
+  if(fbBusy)return;
+  const text=$('fbText').value.trim(),contact=$('fbContact').value.trim();
+  if(text.length<5){fbMsg('내용을 조금만 더 적어 주세요.',true);return;}
+  const info='['+(window.NativeApp?'앱':'웹')+'] '+navigator.userAgent.slice(0,120);
+  if(!FB.url){ // 설문지 연결 전: 메일 앱으로
+    location.href='mailto:teamvvid@gmail.com?subject='+encodeURIComponent('[교대하는우리] '+fbKind)+'&body='+encodeURIComponent(text+(contact?'\n\n연락처: '+contact:'')+'\n\n'+info);
+    return;
+  }
+  fbBusy=true;fbMsg('보내는 중이에요…');$('fbMsg').classList.add('busy');
+  try{
+    const fd=new URLSearchParams();fd.append(FB.kind,fbKind);fd.append(FB.text,text+'\n\n'+info);fd.append(FB.contact,contact);
+    await fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
+    $('fbText').value='';$('fbContact').value='';
+    fbMsg('보냈어요. 소중한 의견 고맙습니다!');
+  }catch(e){fbMsg('보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',true);}
+  fbBusy=false;
+};
+
 $('ppClose').onclick=()=>{const v=$('ppView');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.style.display='none';return;}v.classList.add('out');setTimeout(()=>{v.style.display='none';v.classList.remove('out');},190);};
 // ---------- 내 데이터 모두 삭제 ----------
 $('wipeLink').onclick=async e=>{

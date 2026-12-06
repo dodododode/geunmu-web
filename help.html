@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교대하는우리 사용법</title>
+<style>
+body{margin:0;background:#fbf3e4;color:#3b302a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:0 0 2px}
+.sub{color:#6f5d50;font-size:14px;margin:0 0 14px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0;background:#fbf3e4}
+.tabs button{flex:1;min-height:44px;border:2px solid #eadfcd;border-radius:999px;background:#fffaf0;color:#6f5d50;font:inherit;font-size:15px;cursor:pointer}
+.tabs button.on{background:#26221f;border-color:#26221f;color:#fff;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+section{background:#fffaf0;border:1px solid #eadfcd;border-radius:20px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}
+.step{margin:0 0 16px}.step:last-child{margin-bottom:0}
+.step p{margin:0 0 8px;font-size:15.5px}
+.step p b{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;background:#e2674a;color:#fff;text-align:center;font-size:14px;margin-right:8px}
+.step img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #eadfcd;background:#fff}
+.tip{color:#6f5d50;font-size:14px;margin:12px 0 0}
+ol{margin:0;padding-left:22px}li{margin:5px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>사용법</h1>
+<p class="sub">보고 싶은 항목을 눌러 그림을 따라 해 보세요.</p>
+<div class="tabs" id="tabs"><button data-t="p" class="on">개인 달력</button><button data-t="s">공유 달력</button><button data-t="k">백업</button></div>
+
+<div class="pane on" id="pane-p">
+<section><h2>내 근무 넣기</h2>
+<div class="step"><p><b>1</b>오른쪽 위 줄 3개를 눌러요</p><img src="help/p1.jpg" alt="줄 3개 메뉴 버튼" loading="lazy"></div>
+<div class="step"><p><b>2</b>근무 설정을 눌러요</p><img src="help/p2.jpg" alt="메뉴의 근무 설정" loading="lazy"></div>
+<div class="step"><p><b>3</b>근무 형태를 검색해서 내 팀을 골라요</p><img src="help/p3.jpg" alt="근무 형태 검색" loading="lazy"></div>
+<div class="step"><p><b>✓</b>한 달 근무가 한 번에 채워져요</p><img src="help/p4.jpg" alt="근무가 채워진 달력" loading="lazy"></div>
+<p class="tip">목록에 없는 근무는 검색칸에 순서를 그대로 적으면 자동으로 만들어져요. 예) 주간2 야간2 휴무2</p>
+</section>
+
+<section><h2>근무가 바뀐 날 (연가·교환)</h2>
+<div class="step"><p><b>1</b>바뀐 날짜를 눌러요</p><img src="help/p5.jpg" alt="날짜 누르기" loading="lazy"></div>
+<div class="step"><p><b>2</b>바꾸기를 눌러요</p><img src="help/p6.jpg" alt="바꾸기 버튼" loading="lazy"></div>
+<div class="step"><p><b>3</b>연가, 교환 등을 골라요</p><img src="help/p7.jpg" alt="근무 종류 고르기" loading="lazy"></div>
+<p class="tip">그날만 바뀌고 다른 날 근무는 그대로예요. "원래대로"를 누르면 되돌아가요.</p>
+</section>
+
+<section><h2>일정 추가</h2>
+<div class="step"><p><b>1</b>날짜를 눌러요</p></div>
+<div class="step"><p><b>2</b>일정 추가를 눌러요</p><img src="help/p8.jpg" alt="일정 추가 버튼" loading="lazy"></div>
+<div class="step"><p><b>3</b>제목을 적고 일정 추가를 눌러요</p><img src="help/p9.jpg" alt="일정 입력" loading="lazy"></div>
+<div class="step"><p><b>✓</b>달력에 일정이 보여요</p><img src="help/p10.jpg" alt="일정이 표시된 달력" loading="lazy"></div>
+<p class="tip">끝나는 날짜를 바꾸면 여러 날 일정이 되고, 매주·매월·매년 반복도 할 수 있어요.</p>
+</section>
+
+<section><h2>테마 바꾸기</h2>
+<div class="step"><p><b>1</b>메뉴에서 테마 바꾸기를 눌러요</p><img src="help/p11.jpg" alt="메뉴의 테마 바꾸기" loading="lazy"></div>
+<div class="step"><p><b>2</b>마음에 드는 색을 골라요</p><img src="help/p12.jpg" alt="테마 목록" loading="lazy"></div>
+</section>
+
+<section><h2>홈 화면 위젯</h2>
+<ol>
+<li>홈 화면 빈 곳을 길게 눌러요</li>
+<li>위젯 추가에서 "교대하는우리"를 찾아요</li>
+<li>원하는 크기를 골라 추가해요</li>
+</ol>
+<p class="tip">앱을 열지 않아도 오늘 근무와 이번 달 달력을 볼 수 있어요.</p>
+</section>
+</div>
+
+<div class="pane" id="pane-s">
+<section><h2>초대하기 (달력을 만드는 사람)</h2>
+<div class="step"><p><b>1</b>메뉴에서 공유를 눌러요</p><img src="help/s1.jpg" alt="메뉴의 공유" loading="lazy"></div>
+<div class="step"><p><b>2</b>초대 코드 만들기를 눌러요</p><img src="help/s2.jpg" alt="초대 코드 만들기" loading="lazy"></div>
+<div class="step"><p><b>3</b>코드, 링크, QR 중 편한 방법으로 상대에게 보내요</p><img src="help/s3.jpg" alt="초대 코드 보내기" loading="lazy"></div>
+<p class="tip">그림 속 코드는 예시예요. 내 코드는 직접 만들면 나와요.</p>
+</section>
+
+<section><h2>참여하기 (초대받은 사람)</h2>
+<div class="step"><p><b>1</b>메뉴 → 공유에서 받은 코드를 적어요</p></div>
+<div class="step"><p><b>2</b>참여하기를 눌러요</p><img src="help/s4.jpg" alt="초대 코드 입력" loading="lazy"></div>
+<p class="tip">링크나 QR로 받았다면 누르거나 찍기만 해도 참여돼요.</p>
+</section>
+
+<section><h2>함께 보기</h2>
+<div class="step"><p><b>✓</b>내 근무 아래에 상대 근무가 같이 보여요. 위쪽 개인 / 공유 버튼으로 달력을 바꿔요</p><img src="help/s5.jpg" alt="공유 달력" loading="lazy"></div>
+<p class="tip">최대 10명까지 함께 쓸 수 있고, 공유달력은 여러 개 만들 수 있어요.</p>
+</section>
+
+<section><h2>새 일정 알림 받기</h2>
+<div class="step"><p><b>✓</b>상대가 일정을 추가하면 알림이 와요. 메뉴 아래쪽 알림을 눌러 켜고 꺼요</p><img src="help/s6.jpg" alt="메뉴의 알림" loading="lazy"></div>
+<p class="tip">알림이 안 오면 폰 설정에서 이 앱의 알림이 허용돼 있는지 확인해 주세요. 알림 메뉴는 최신 버전 앱에서 보여요.</p>
+</section>
+</div>
+
+<div class="pane" id="pane-k">
+<section><h2>백업 켜기</h2>
+<div class="step"><p><b>1</b>메뉴에서 백업을 눌러요</p><img src="help/k1.jpg" alt="메뉴의 백업" loading="lazy"></div>
+<div class="step"><p><b>2</b>백업 켜기를 눌러요</p><img src="help/k2.jpg" alt="백업 켜기" loading="lazy"></div>
+<div class="step"><p><b>3</b>나오는 백업 코드를 메모해 둬요</p><img src="help/k3.jpg" alt="백업 코드" loading="lazy"></div>
+<p class="tip">그림 속 코드는 예시예요. 코드를 잃어버리면 되살릴 수 없으니 꼭 적어 두세요. 한 번 켜 두면 바뀐 내용이 자동으로 백업돼요.</p>
+</section>
+
+<section><h2>폰을 바꾸거나 앱을 다시 깔았을 때</h2>
+<div class="step"><p><b>1</b>메뉴 → 백업에서 적어 둔 코드를 넣어요</p></div>
+<div class="step"><p><b>2</b>되살리기를 눌러요</p><img src="help/k4.jpg" alt="백업 코드로 되살리기" loading="lazy"></div>
+<p class="tip">앱을 처음 켰을 때 나오는 화면의 "전에 쓰던 내용 되살리기"를 눌러도 돼요. 되살리는 데 잠깐 시간이 걸릴 수 있어요.</p>
+</section>
+</div>
+
+<p class="sub" style="margin-top:20px">더 궁금한 점은 메뉴의 건의·문의로 보내 주세요.</p>
+</main>
+<script>
+document.getElementById('tabs').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='pane-'+b.dataset.t);});
+  window.scrollTo(0,0);
+};
+</script>
+</body>
+</html>
