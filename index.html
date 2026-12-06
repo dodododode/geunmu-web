@@ -252,11 +252,16 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 #fbSheet textarea:focus,#fbSheet input[type=text]:focus{border-color:var(--pri2)}
 #fbKinds .setchip{max-width:none}
 #fbKinds .setchip.sel{border-color:var(--pri);color:var(--ink);font-weight:700}
+.updbar{display:flex;align-items:center;gap:10px;margin:0 4px 8px;padding:11px 12px 11px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:14px;text-decoration:none;animation:fadeIn .18s ease}
+.updbar .t{flex:1}.updbar b{color:var(--acc);font-weight:700;white-space:nowrap}
+.updbar .x{border:0;background:none;color:var(--sub);font-size:18px;line-height:1;padding:4px 6px;margin:-4px -4px -4px 0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.updbar{animation:none}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="trow"><h1 id="calTitle"></h1><div class="seg" id="viewSeg" style="display:none"></div><select class="calsel" id="viewSel" style="display:none" aria-label="달력 선택"></select><button class="menubtn" id="moreBtn" aria-label="메뉴"><span></span><span></span><span></span></button></div></div>
 <div class="heroLine" id="heroLine"></div>
+<a class="updbar" id="updBar" href="https://apps.apple.com/app/id6840265360" style="display:none"><span class="t">새 버전이 나왔어요. 일정 알림을 받으려면 업데이트해 주세요.</span><b>업데이트</b><button class="x" id="updX" aria-label="닫기">×</button></a>
 <div class="sharemsg err" id="cloudBar" style="display:none;margin:0 4px 8px"></div>
 <div class="note" id="note" style="display:none"></div>
 
@@ -1264,6 +1269,17 @@ if(!S.aDate){const pp=PRESETS[S.pat];if(pp&&pp.seq&&TEAMS[S.pat]){const len=pp.s
 renderAll();nativeSoon();
 if(S.cal)loadCloud().then(startSync).catch(cloudErr);
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+
+// 예전 아이폰 앱(1.0.1, 알림 기능 없음)을 쓰는 사람에게만 업데이트 안내를 보여 줍니다. 닫으면 3일 동안 안 보여요.
+(function(){
+  try{
+    const old=window.NativeApp&&NativeApp.sync&&!NativeApp.push&&/iPhone|iPad|iPod/.test(navigator.userAgent);
+    const skip=+localStorage.getItem('updSkip')||0;
+    if(!old||Date.now()<skip)return;
+    const b=document.getElementById('updBar');b.style.display='flex';
+    document.getElementById('updX').onclick=e=>{e.preventDefault();e.stopPropagation();b.style.display='none';try{localStorage.setItem('updSkip',String(Date.now()+3*864e5))}catch(_){}};
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
