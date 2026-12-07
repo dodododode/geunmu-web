@@ -491,7 +491,7 @@ function nativeSync(){
     const mine=build(S.events||[],[]);
     const cals=[{id:'me',name:'개인달력',days:mine}];
     S.cals.forEach(c=>{const d=calData(c.id);cals.push({id:c.id,name:c.name||'우리',days:build(d.events,d.others)});});
-    NativeApp.sync(JSON.stringify({v:2,name:S.name||'',theme:(curTheme()==='xmas'?'white':curTheme()),days:mine,cals:cals}));
+    NativeApp.sync(JSON.stringify({v:2,name:S.name||'',theme:curTheme(),days:mine,cals:cals}));
   }catch(e){}
 }
 function shared(){return !!S.cal&&S.view!=='me';}
