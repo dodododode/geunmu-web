@@ -17,11 +17,17 @@ sed -i "s/__REGION__/$REGION/" functions/index.js
 
 echo "   알림 서버에 필요한 권한 주는 중..."
 NUM=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
-gcloud services enable cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com run.googleapis.com eventarc.googleapis.com pubsub.googleapis.com --project "$PROJECT" -q
+gcloud services enable cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com run.googleapis.com eventarc.googleapis.com pubsub.googleapis.com cloudscheduler.googleapis.com secretmanager.googleapis.com --project "$PROJECT" -q
 bind(){ gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$1" --role="$2" --condition=None -q >/dev/null && echo "   권한 OK: $2"; }
 bind "service-$NUM@gcp-sa-pubsub.iam.gserviceaccount.com" roles/iam.serviceAccountTokenCreator
 bind "$NUM-compute@developer.gserviceaccount.com" roles/run.invoker
 bind "$NUM-compute@developer.gserviceaccount.com" roles/eventarc.eventReceiver
+
+if ! gcloud secrets describe GH_TOKEN --project "$PROJECT" >/dev/null 2>&1; then
+  echo ""
+  echo "★ 릴스 알람용 GitHub 토큰을 넣어 주세요. (붙여 넣어도 화면에 안 보여요. 붙여 넣고 Enter)"
+  firebase functions:secrets:set GH_TOKEN --project "$PROJECT"
+fi
 
 echo "2/3 필요한 파일 받는 중... (1~2분)"
 (cd functions && npm install --no-audit --no-fund --loglevel=error)

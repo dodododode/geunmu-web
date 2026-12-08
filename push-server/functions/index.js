@@ -73,3 +73,27 @@ exports.notifyNewEvent = onDocumentCreated(
     await Promise.all(jobs);
   }
 );
+
+// 인스타 릴스 알람: 매일 아침 7시, 7시 30분(한국 시간)에 GitHub에 "릴스 올려" 신호를 보냅니다.
+// GitHub의 정해진 시간 실행이 자주 늦어서, 정확한 Google 알람으로 깨워 줘요. 이미 올린 건 다시 안 올라가요.
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { defineSecret } = require('firebase-functions/params');
+const GH_TOKEN = defineSecret('GH_TOKEN');
+
+exports.reelsKick = onSchedule(
+  { schedule: '0,30 7 * * *', timeZone: 'Asia/Seoul', region: REGION, secrets: [GH_TOKEN], retryCount: 1 },
+  async () => {
+    const r = await fetch('https://api.github.com/repos/dodododode/geunmu-web/actions/workflows/reels.yml/dispatches', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + GH_TOKEN.value(),
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'gyodae-reels-alarm',
+      },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    if (r.status !== 204) throw new Error('GitHub 신호 실패: ' + r.status + ' ' + (await r.text()).slice(0, 200));
+    console.log('릴스 올리기 신호 보냄');
+  }
+);
