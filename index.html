@@ -204,6 +204,10 @@ h1{font-size:22px}
 .cell.both{background:var(--both);background:color-mix(in srgb,var(--pri) 20%,transparent)}
 html[data-theme=white] .cell.both{background:#f1f1f3}
 html[data-theme=black] .cell.both{background:#26262b}
+.cell .hrt{position:absolute;right:3px;bottom:3px;font-size:10px;line-height:1;color:var(--acc);font-style:normal;pointer-events:none}
+.bothbar{display:flex;align-items:center;gap:6px;margin:0 2px 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--pri) 16%,var(--card));color:var(--ink);font-size:12.5px}
+.bothbar[hidden]{display:none}
+.bothbar b{color:var(--acc)}.bothbar span{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
 /* 날짜 칸: 옅은 선으로 나뉜 네모 칸, 글자는 가운데 정렬 */
 .grid{gap:0}
 .cell,.cell.empty{border:none;border-radius:0;box-shadow:0 0 0 .5px var(--line)}
@@ -305,6 +309,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <div style="margin-top:12px;text-align:right"><button class="ghost" id="setupDone">완료</button></div>
 </div>
 
+<div class="bothbar" id="bothBar" hidden></div>
 <div class="card calcard">
   <div class="nav">
     <button id="prev">‹</button><b id="title"></b><button id="next">›</button>
@@ -761,7 +766,27 @@ function renderSetup(){
   document.getElementById('hint').textContent=p.none?'':p.weekday?'요일에 맞춰 자동으로 채워져요. (공휴일은 다음에 추가할게요)':
     seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':'선택한 팀 기준으로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
 }
+// 공유달력: 이번 달 같이(모두) 쉬는 날 안내 한 줄
+function renderBothBar(){
+  const bar=document.getElementById('bothBar');if(!bar)return;
+  if(!C.others.length||!shared()){bar.hidden=true;return;}
+  const days=new Date(vy,vm+1,0).getDate(),many=C.others.length>=2,word=many?'모두':'같이';
+  const offs=[];for(let d=1;d<=days;d++)if(bothOff(vy,vm,d))offs.push(d);
+  const isNow=vy===TY&&vm===TM;
+  bar.innerHTML='';
+  if(offs.length){
+    const nx=isNow?offs.find(d=>d>=TD):offs[0];
+    bar.innerHTML='♥ 이번 달 <b>'+word+' 쉬는 날 '+offs.length+'일</b>';
+    if(nx){const sp=document.createElement('span');sp.textContent=isNow&&nx===TD?'오늘 '+word+' 쉬어요':'다음: '+nx+'일';bar.appendChild(sp);}
+  }else{
+    bar.textContent='이번 달 '+word+' 쉬는 날은 없어요';
+    if(many){let best=0,bd=0,tot=0;for(let d=isNow?TD:1;d<=days;d++){const r=restCount(vy,vm,d);if(r.off>best){best=r.off;bd=d;tot=r.total;}}
+      if(best){const sp=document.createElement('span');sp.textContent='가장 많이 쉬는 날: '+bd+'일 ('+best+'/'+tot+'명)';bar.appendChild(sp);}}
+  }
+  bar.hidden=false;
+}
 function renderCal(){
+  renderBothBar();
   document.getElementById('title').textContent=vy+'년 '+(vm+1)+'월';
   const dw=document.getElementById('dows');
   if(!dw.children.length){['일','월','화','수','목','금','토'].forEach((d,i)=>{const e=document.createElement('div');e.className='dow'+(i===0?' sun':i===6?' sat':'');e.textContent=d;dw.appendChild(e);});}
@@ -784,7 +809,7 @@ function renderCal(){
     if(hol){const he=document.createElement('div');he.className='hl';he.textContent=hol;c.appendChild(he);}
     const bo=bothOff(vy,vm,d);
     partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;pe.style.color=pl.t?lblColor(pl.t):'var(--sub)';c.appendChild(pe);});
-    if(bo)c.classList.add('both');
+    if(bo){c.classList.add('both');const h=document.createElement('i');h.className='hrt';h.textContent='♥';c.appendChild(h);}
     const evs=evsOn(k);
     if(evs.length){
       const box=document.createElement('div');box.className='evs';
