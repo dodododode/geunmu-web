@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:linear-gradient(170deg,#fcf6ec 0%,#f7e6dc 55%,#f1d4cc 100%)}
+#prog{position:absolute;top:18px;left:16px;right:16px;display:flex;gap:5px}
+#prog i{flex:1;height:3px;border-radius:2px;background:rgba(80,40,40,.15);overflow:hidden;position:relative}
+#prog i b{position:absolute;left:0;top:0;bottom:0;background:#c8373b;width:0}
+.lay{position:absolute;inset:0}
+#cover h1{position:absolute;top:250px;left:0;right:0;text-align:center;font-size:38px;line-height:1.38;font-weight:800;color:#3a2626;letter-spacing:-1px}
+#heart{position:absolute;top:400px;left:50%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(200,55,59,.18);display:flex;align-items:center;justify-content:center;font-size:58px;color:#c8373b}
+.bub{position:absolute;padding:13px 20px;border-radius:20px;background:#fff;font-size:21px;font-weight:600;color:#3a2626;box-shadow:0 6px 18px rgba(80,40,40,.10);white-space:nowrap}
+#b1{top:590px;right:46px;border-bottom-right-radius:6px;background:#c8373b;color:#fff}
+#b2{top:668px;left:46px;border-bottom-left-radius:6px}
+#cap{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#3a2626;letter-spacing:-.6px}
+#cap em{font-style:normal;background:#c8373b;color:#fff;padding:1px 10px 3px;border-radius:9px}
+#phone{position:absolute;left:50%;top:140px;width:384px;margin-left:-192px;height:880px;border-radius:46px;background:#1d1414;padding:9px;box-shadow:0 20px 50px rgba(80,30,30,.25)}
+#scr{width:366px;height:862px;border-radius:38px;overflow:hidden;position:relative;background:#fff}
+#scr iframe{width:390px;height:919px;border:0;transform:scale(.9385);transform-origin:0 0;position:absolute;left:0;top:0}
+.ring{position:absolute;border:4px solid #c8373b;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+#tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(200,55,59,.35);border:3px solid #c8373b;opacity:0}
+#end img{position:absolute;top:300px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:30px;box-shadow:0 10px 28px rgba(80,30,30,.18)}
+#end h2{position:absolute;top:470px;left:0;right:0;text-align:center;font-size:36px;line-height:1.4;font-weight:800;color:#3a2626;letter-spacing:-.8px}
+#end h2 span{color:#c8373b}
+#end p{position:absolute;top:600px;left:0;right:0;text-align:center;font-size:19px;color:#6b5555}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>우리 둘 다 쉬는 날,<br>언제였더라?</h1>
+  <div id="heart">♥</div>
+  <div class="bub" id="b1">이번 달 언제 같이 쉬어?</div>
+  <div class="bub" id="b2">잠깐만… 근무표 세어 볼게</div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div><div id="tap"></div></div></div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>같이 쉬는 날,<br><span>한눈에</span> 보여요</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const SEG=[[0,3.2],[3.2,6.6],[6.6,10.2],[10.2,13],[13,16.2]];
+const SC=.9385;
+let R={};
+function rectOf(el){const r=el.getBoundingClientRect();return {x:r.left*SC,y:r.top*SC,w:r.width*SC,h:r.height*SC};}
+function measure(){
+  const w=$('app').contentWindow,d=w.document;
+  R.bar=rectOf(d.getElementById('bothBar'));
+  R.cells={};d.querySelectorAll('#cal .cell').forEach(c=>{const n=c.querySelector('.n');if(n)R.cells[n.textContent]=rectOf(c);});
+}
+function place(el,r,p,pad=3){el.style.left=(r.x-pad)+'px';el.style.top=(r.y-pad)+'px';el.style.width=(r.w+pad*2)+'px';el.style.height=(r.h+pad*2)+'px';}
+function ringAt(el,r,t,a,b){
+  const k=lin(t,a,a+.35),out=1-lin(t,b-.3,b);const v=Math.min(k,out);
+  if(v<=0){el.style.opacity=0;return;}
+  place(el,r);el.style.opacity=v;el.style.transform='scale('+(1.15-.15*eo(k))+')';
+}
+let capNow='';
+function cap(html){if(capNow!==html){$('cap').innerHTML=html;capNow=html;}}
+let three=false;
+function setThree(on){
+  if(three===on)return;three=on;
+  const w=$('app').contentWindow;
+  w.eval(on?"calData('demo').others.push({name:'서연',pat:'fire3',team:1,aIdx:1,aDate:'2026-12-10',custom:[],ovr:{}});renderAll();"
+           :"calData('demo').others.length=1;renderAll();");
+  measure();
+}
+window.update=function(t){
+  // 진행 막대
+  document.querySelectorAll('#prog b').forEach((b,i)=>{b.style.width=(lin(t,SEG[i][0],SEG[i][1])*100)+'%';});
+  // 표지
+  const cv=1-lin(t,2.9,3.3);$('cover').style.opacity=cv;
+  const h1=eo(lin(t,0,.5));$('cover').querySelector('h1').style.transform='translateY('+(20*(1-h1))+'px)';
+  const hp=lin(t,.3,.9),sp=hp<1?(1+Math.sin(hp*Math.PI)*.12)*eo(hp):1+.04*Math.sin(t*5);
+  $('heart').style.transform='scale('+sp+')';$('heart').style.opacity=cl(hp*3);
+  const a1=eo(lin(t,1.1,1.45)),a2=eo(lin(t,1.9,2.25));
+  $('b1').style.opacity=a1;$('b1').style.transform='translateY('+(16*(1-a1))+'px) scale('+(.92+.08*a1)+')';
+  $('b2').style.opacity=a2;$('b2').style.transform='translateY('+(16*(1-a2))+'px) scale('+(.92+.08*a2)+')';
+  // 폰
+  const pin=eo(lin(t,3.0,3.5)),pout=lin(t,12.8,13.2);
+  $('phone').style.opacity=Math.min(pin,1-pout);$('phone').style.transform='translateY('+(70*(1-pin))+'px)';
+  // 자막
+  if(t<3.1||t>=12.9)cap('');
+  else if(t<6.6)cap('<em>같이 쉬는 날</em>이 한 줄로');
+  else if(t<10.2)cap('둘 다 쉬는 날엔 <em>♥</em>');
+  else cap('3명이면 <em>모두 쉬는 날</em>');
+  const ca=Math.min(lin(t,3.2,3.5),1-lin(t,12.8,13.1))*(t<6.6?1:Math.min(1,Math.abs(t-6.6)*6))*(t<10.2?1:Math.min(1,Math.abs(t-10.2)*6));
+  $('cap').style.opacity=ca;
+  // 상태
+  setThree(t>=10.5);
+  // 표시
+  ringAt($('r1'),R.bar||{x:0,y:0,w:0,h:0},t,4.0,6.4);
+  if(t>=6.6&&t<10.2){
+    ringAt($('r1'),R.cells['11'],t,7.0,10.0);ringAt($('r2'),R.cells['14'],t,7.6,10.0);ringAt($('r3'),R.cells['17'],t,8.2,10.0);
+  }else{ if(!(t>=4.0&&t<6.4)) $('r1').style.opacity=0; $('r2').style.opacity=0;$('r3').style.opacity=0;}
+  if(t>=10.2) ringAt($('r1'),R.bar,t,11.0,12.8);
+  // 끝 화면
+  const e=eo(lin(t,13.1,13.6));$('end').style.opacity=e;
+  $('end').querySelector('img').style.transform='scale('+(.8+.2*e)+')';
+  $('end').querySelector('h2').style.transform='translateY('+(18*(1-eo(lin(t,13.3,13.8))))+'px)';
+  $('end').querySelector('h2').style.opacity=lin(t,13.3,13.7);
+  $('end').querySelector('p').style.opacity=lin(t,13.7,14.1);
+};
+window.prep=function(){measure();};
+</script>
+</body></html>
