@@ -1,5 +1,5 @@
 // 근무달력 서비스워커 - 앱 껍데기를 저장해 두어 오프라인에서도 열리게 함
-const CACHE = 'shiftcal-v48';
+const CACHE = 'shiftcal-v49';
 const SHELL = ['./', 'index.html', 'cloud.js', 'qr.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -17,7 +17,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // 페이지 이동: 네트워크 우선(업데이트가 바로 보이게), 실패하면 저장본
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; })
+    const isApp = req.destination !== 'iframe' && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'));
+    e.respondWith(fetch(req).then(r => { if (isApp && r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); } return r; })
       .catch(() => caches.match('index.html')));
     return;
   }
