@@ -1048,7 +1048,8 @@ document.getElementById('evSave').onclick=()=>{
   const endDate=ed>sd?ed:'';
   if(shared()){
     const id=editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    const ev={id,date:sd,endDate,title,time,color:formColor,rep:formRep,by:S.name||''};if(!editId&&C.uid)ev.byUid=C.uid;
+    const ev={id,date:sd,endDate,title,time,color:formColor,rep:formRep,by:S.name||''};
+    if(editId){const old=C.events.find(e=>e.id===id);if(old){if(old.byUid)ev.byUid=old.byUid;if(old.by)ev.by=old.by;}if(C.uid){ev.edUid=C.uid;ev.edBy=S.name||'';}}else if(C.uid)ev.byUid=C.uid;
     const i=C.events.findIndex(e=>e.id===id);if(i>=0&&C.events[i].ex&&formRep)ev.ex=C.events[i].ex;if(i>=0)C.events[i]=ev;else C.events.push(ev);
     if(!C.mod){cloudErr({code:'unavailable'});return;}
     C.mod.saveEvent(S.cal.id,ev).catch(cloudErr);
@@ -1063,12 +1064,13 @@ document.getElementById('evDelOne').onclick=()=>{
   const ev=getEvents().find(e=>e.id===editId);if(!ev||!editOcc)return;
   if(shared()&&!C.mod){cloudErr({code:'unavailable'});return;}
   ev.ex=(ev.ex||[]).concat([editOcc]);
+  if(shared()&&C.uid){ev.edUid=C.uid;ev.edBy=S.name||'';}
   if(shared())C.mod.saveEvent(S.cal.id,ev).catch(cloudErr);
   afterEventChange();
 };
 document.getElementById('evDel').onclick=()=>{
   if(shared()&&!C.mod){cloudErr({code:'unavailable'});return;}
-  if(shared()){C.events=C.events.filter(e=>e.id!==editId);C.mod.deleteEvent(S.cal.id,editId).catch(cloudErr);}
+  if(shared()){C.events=C.events.filter(e=>e.id!==editId);C.mod.deleteEvent(S.cal.id,editId,{delUid:C.uid||'',delBy:S.name||''}).catch(cloudErr);}
   else S.events=(S.events||[]).filter(e=>e.id!==editId);
   afterEventChange();
 };
