@@ -204,10 +204,6 @@ h1{font-size:22px}
 .cell.both{background:var(--both);background:color-mix(in srgb,var(--pri) 20%,transparent)}
 html[data-theme=white] .cell.both{background:#f1f1f3}
 html[data-theme=black] .cell.both{background:#26262b}
-.cell .hrt{position:absolute;right:3px;bottom:3px;font-size:10px;line-height:1;color:var(--acc);font-style:normal;pointer-events:none}
-.bothbar{display:flex;align-items:center;gap:6px;margin:0 2px 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--pri) 16%,var(--card));color:var(--ink);font-size:12.5px}
-.bothbar[hidden]{display:none}
-.bothbar b{color:var(--acc)}.bothbar span{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
 /* 날짜 칸: 옅은 선으로 나뉜 네모 칸, 글자는 가운데 정렬 */
 .grid{gap:0}
 .cell,.cell.empty{border:none;border-radius:0;box-shadow:0 0 0 .5px var(--line)}
@@ -267,19 +263,6 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 .sharemsg.busy::before{animation-duration:2s}
 }
 .morelinks{flex-wrap:wrap;gap:2px 8px}
-.morelinks a#wnBtn{position:relative}.morelinks a#wnBtn.dot::after{content:"";position:absolute;top:12px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.wnS{position:fixed;inset:0;z-index:150;background:var(--scrim);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease-out}
-.wnS.on{opacity:1}
-.wnB{width:min(300px,86vw);background:var(--sheet);border-radius:22px;padding:22px 20px 14px;text-align:center;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.18);transform:scale(.95);transition:transform .2s ease-out}
-.wnS.on .wnB{transform:scale(1)}
-.wnB .tg{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--pri);border-radius:8px;padding:2px 8px}
-.wnB h3{margin:10px 0 4px;font-size:18px}.wnB p{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.5}
-.wnB .pv{display:flex;gap:4px;justify-content:center;margin:0 0 16px}
-.wnB .pv i{width:34px;height:40px;border-radius:8px;background:var(--cell);border:1px solid var(--line);position:relative;font-style:normal;font-size:10px;padding-top:3px;box-sizing:border-box}
-.wnB .pv i.b{background:color-mix(in srgb,var(--pri) 20%,transparent)}.wnB .pv i.b::after{content:"♥";position:absolute;right:3px;bottom:2px;color:var(--acc);font-size:9px}
-.wnB .ok{width:100%;min-height:46px;border:0;border-radius:14px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pri),var(--pri2));cursor:pointer}
-.wnB .lk{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:12px;color:var(--sub);text-decoration:none}
-@media (prefers-reduced-motion:reduce){.wnS,.wnB{transition:none}}
 .morelinks2{margin-top:0}
 #fbSheet textarea,#fbSheet input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);outline:none;margin-top:10px}
 #fbSheet textarea{height:130px;resize:none;line-height:1.5}
@@ -322,7 +305,6 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <div style="margin-top:12px;text-align:right"><button class="ghost" id="setupDone">완료</button></div>
 </div>
 
-<div class="bothbar" id="bothBar" hidden></div>
 <div class="card calcard">
   <div class="nav">
     <button id="prev">‹</button><b id="title"></b><button id="next">›</button>
@@ -386,7 +368,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <button class="ghost morerow" id="themeBtn">테마 바꾸기</button>
   <button class="ghost morerow" id="bkBtn">백업</button>
   <div style="margin-top:14px;text-align:center"><button class="ghost" id="moreClose">닫기</button></div>
-  <div class="morelinks"><a href="#" id="notiBtn" style="display:none">알림</a><a href="#" id="helpBtn">사용법</a><a href="#" id="fbBtn">문의사항</a><a href="#" id="wnBtn">업데이트 내역</a></div>
+  <div class="morelinks"><a href="#" id="notiBtn" style="display:none">알림</a><a href="#" id="helpBtn">사용법</a><a href="#" id="fbBtn">문의사항</a></div>
   <div class="morelinks morelinks2"><a href="privacy.html" id="ppLink">개인정보 처리방침</a></div>
   <div class="morewipe"><a href="#" id="wipeLink">내 데이터 삭제</a></div>
 </div></div>
@@ -779,27 +761,7 @@ function renderSetup(){
   document.getElementById('hint').textContent=p.none?'':p.weekday?'요일에 맞춰 자동으로 채워져요. (공휴일은 다음에 추가할게요)':
     seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':'선택한 팀 기준으로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
 }
-// 공유달력: 이번 달 같이(모두) 쉬는 날 안내 한 줄
-function renderBothBar(){
-  const bar=document.getElementById('bothBar');if(!bar)return;
-  if(!C.others.length||!shared()){bar.hidden=true;return;}
-  const days=new Date(vy,vm+1,0).getDate(),many=C.others.length>=2,word=many?'모두':'같이';
-  const offs=[];for(let d=1;d<=days;d++)if(bothOff(vy,vm,d))offs.push(d);
-  const isNow=vy===TY&&vm===TM;
-  bar.innerHTML='';
-  if(offs.length){
-    const nx=isNow?offs.find(d=>d>=TD):offs[0];
-    bar.innerHTML='♥ 이번 달 <b>'+word+' 쉬는 날 '+offs.length+'일</b>';
-    if(nx){const sp=document.createElement('span');sp.textContent=isNow&&nx===TD?'오늘 '+word+' 쉬어요':'다음: '+nx+'일';bar.appendChild(sp);}
-  }else{
-    bar.textContent='이번 달 '+word+' 쉬는 날은 없어요';
-    if(many){let best=0,bd=0,tot=0;for(let d=isNow?TD:1;d<=days;d++){const r=restCount(vy,vm,d);if(r.off>best){best=r.off;bd=d;tot=r.total;}}
-      if(best){const sp=document.createElement('span');sp.textContent='가장 많이 쉬는 날: '+bd+'일 ('+best+'/'+tot+'명)';bar.appendChild(sp);}}
-  }
-  bar.hidden=false;
-}
 function renderCal(){
-  renderBothBar();
   document.getElementById('title').textContent=vy+'년 '+(vm+1)+'월';
   const dw=document.getElementById('dows');
   if(!dw.children.length){['일','월','화','수','목','금','토'].forEach((d,i)=>{const e=document.createElement('div');e.className='dow'+(i===0?' sun':i===6?' sat':'');e.textContent=d;dw.appendChild(e);});}
@@ -822,7 +784,7 @@ function renderCal(){
     if(hol){const he=document.createElement('div');he.className='hl';he.textContent=hol;c.appendChild(he);}
     const bo=bothOff(vy,vm,d);
     partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;pe.style.color=pl.t?lblColor(pl.t):'var(--sub)';c.appendChild(pe);});
-    if(bo){c.classList.add('both');const h=document.createElement('i');h.className='hrt';h.textContent='♥';c.appendChild(h);}
+    if(bo)c.classList.add('both');
     const evs=evsOn(k);
     if(evs.length){
       const box=document.createElement('div');box.className='evs';
@@ -1206,22 +1168,6 @@ $('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
 $('moreSheet').onclick=e=>{if(e.target.closest('#notiBtn'))return;if(e.target.id==='moreSheet'||e.target.closest('.morerow'))$('moreSheet').classList.remove('on');};
 $('ppLink').onclick=e=>{e.preventDefault();$('ppFrame').src='privacy.html';$('ppView').style.display='flex';};
 $('helpBtn').onclick=e=>{e.preventDefault();$('moreSheet').classList.remove('on');$('ppFrame').src='help.html';$('ppView').style.display='flex';};
-// ---------- 업데이트 내역 / 새 기능 안내 ----------
-const WN_VER='2026-12-10';
-function wnSeen(){try{return localStorage.getItem('gw_wn')===WN_VER}catch(e){return true}}
-function wnMark(){try{localStorage.setItem('gw_wn',WN_VER)}catch(e){};$('wnBtn').classList.remove('dot');}
-function wnOpenPage(){wnMark();$('moreSheet').classList.remove('on');$('ppFrame').src='whatsnew.html';$('ppView').style.background='#fff3f6';$('ppView').style.display='flex';}
-$('wnBtn').onclick=e=>{e.preventDefault();wnOpenPage();};
-if(!wnSeen())$('wnBtn').classList.add('dot');
-function wnPopup(){
-  const s=document.createElement('div');s.className='wnS';
-  s.innerHTML='<div class="wnB" role="dialog" aria-label="새 기능 안내"><span class="tg">새로 생겼어요</span><h3>같이 쉬는 날 ♥</h3><p>공유달력에서 둘 다 쉬는 날에<br>하트가 붙고, 이번 달 며칠인지 알려 줘요.</p><div class="pv"><i>8</i><i class="b">9</i><i>10</i><i>11</i><i class="b">12</i></div><button class="ok">확인</button><a href="#" class="lk">업데이트 내역 전체 보기 ›</a></div>';
-  document.body.appendChild(s);requestAnimationFrame(()=>s.classList.add('on'));
-  const close=()=>{wnMark();s.classList.remove('on');setTimeout(()=>s.remove(),150);};
-  s.querySelector('.ok').onclick=close;
-  s.onclick=e=>{if(e.target===s)close();};
-  s.querySelector('.lk').onclick=e=>{e.preventDefault();close();wnOpenPage();};
-}
 // ---------- 문의사항 ----------
 // 받은 글은 구글 설문지(받는 통)로 들어가고, 새 글이 오면 문의용 메일로 알림이 갑니다.
 // 설문지를 아직 연결하지 않았으면 메일 앱으로 보냅니다.
@@ -1251,7 +1197,7 @@ $('fbSend').onclick=async()=>{
   fbBusy=false;
 };
 
-$('ppClose').onclick=()=>{const v=$('ppView');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.style.display='none';v.style.background='#fbf3e4';return;}v.classList.add('out');setTimeout(()=>{v.style.display='none';v.classList.remove('out');v.style.background='#fbf3e4';},190);};
+$('ppClose').onclick=()=>{const v=$('ppView');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.style.display='none';return;}v.classList.add('out');setTimeout(()=>{v.style.display='none';v.classList.remove('out');},190);};
 // ---------- 내 데이터 모두 삭제 ----------
 $('wipeLink').onclick=async e=>{
   e.preventDefault();e.stopPropagation();
@@ -1381,9 +1327,7 @@ $('shareLeave').onclick=()=>{
 };
 applyTheme();
 if(!S.aDate){const pp=PRESETS[S.pat];if(pp&&pp.seq&&TEAMS[S.pat]){const len=pp.seq.length,sp=len/TEAMS[S.pat];S.aIdx=(((-((S.team||1)-1)*sp)%len)+len)%len;S.aDate=REF;}else S.aDate=key(TY,TM,TD);}
-const WN_OLDUSER=!!S.name;
 renderAll();nativeSoon();
-if(!wnSeen()){if(WN_OLDUSER)setTimeout(wnPopup,700);else wnMark();}
 if(S.cal)loadCloud().then(startSync).catch(cloudErr);
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 
