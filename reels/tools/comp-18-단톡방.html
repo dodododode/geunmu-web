@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="reel-common.css">
+<style>
+:root{--b1:#fff1f5;--b2:#ffd6e0;--b3:#fbc2d2;--acc:#c8436d;--ink:#5a2236;--sub:#8a5468;--trk:rgba(150,40,80,.14);--sh:rgba(150,40,80,.16);--chatbg:#fbf3f6}
+#b3{top:478px;right:40px}#b4{top:552px;left:40px}
+.m.f1 .av{background:#bcd7f5}.m.f2 .av{background:#c9e8d6}.m.f3 .av{background:#f3dfb0}
+.m.ok span{background:#fff}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>연말 약속 단톡방에<br>"나 근무"만 세 번</h1>
+  <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5a2236" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4z"/><path d="M8 10h8M8 14h5"/></svg></div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="chat" id="chat"><div class="top"><i></i><div>송년회 🎉 <small>4</small></div></div>
+    <div class="msgs">
+      <div class="m you f1" id="m1"><i class="av"></i><div><small class="nm">수진</small><span>26일 송년회 어때?</span></div></div>
+      <div class="m me" id="m2"><span>나 근무</span></div>
+      <div class="m you f2" id="m3"><i class="av"></i><div><small class="nm">도윤</small><span>그럼 27일?</span></div></div>
+      <div class="m me" id="m4"><span>나 근무…</span></div>
+      <div class="m you f3" id="m5"><i class="av"></i><div><small class="nm">하늘</small><span>31일은?!</span></div></div>
+      <div class="m me" id="m6"><span>…근무</span></div>
+      <div class="m you f1" id="m7"><i class="av"></i><div><small class="nm">수진</small><span>또?</span></div></div>
+      <div class="m you f2" id="m8"><i class="av"></i><div><small class="nm">도윤</small><span>또??</span></div></div>
+    </div></div>
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div><div id="tap"></div></div></div>
+<div class="bub me" id="b3">29일은 진짜 돼!</div>
+<div class="bub you" id="b4">오 그날 하자</div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>쉬는 날,<br><span>먼저</span> 말해요</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script src="reel-common.js"></script>
+<script>
+const SEG=[[0,3.0],[3.0,5.0],[5.0,6.8],[6.8,9.4],[9.4,13.2],[13.2,16.2]];
+const CAPS=[[3.1,'26일? <em>나 근무</em>'],[5.0,'27일? <em>나 근무…</em>'],[6.8,'31일? <em>…근무</em>'],[9.4,'쉬는 날은 <em>미리 찜</em>']];
+const RINGS=[[9.8,10.9,()=>cellRect(26)],[11.0,12.9,()=>cellRect(29)]];
+const RINGS2=[[9.95,10.9,()=>cellRect(27)]];
+const RINGS3=[[10.1,10.9,()=>cellRect(31)]];
+window.setup=function(){appSetup([]);};
+window.update=function(t){
+  prog(t,SEG);cover(t,3.0);phone(t,2.8,13.1);captions(t,CAPS,3.1,13.0);
+  [[3.3,'m1'],[3.9,'m2'],[5.1,'m3'],[5.7,'m4'],[6.9,'m5'],[7.6,'m6'],[8.3,'m7'],[8.6,'m8']].forEach(([a,id])=>popIn($(id),t,a));
+  const co=eo(lin(t,9.2,9.6));$('chat').style.transform='translateY('+(100*co)+'%)';
+  rings($('r1'),RINGS,t);rings($('r2'),RINGS2,t);rings($('r3'),RINGS3,t);
+  popIn($('b3'),t,11.6);popIn($('b4'),t,12.2);
+  if(t>=12.8){const bo=1-lin(t,12.8,13.1);$('b3').style.opacity=bo;$('b4').style.opacity=bo;}
+  endCard(t,13.2);
+};
+</script></body></html>

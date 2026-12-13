@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:linear-gradient(170deg,#eef5ff 0%,#d9eaff 55%,#c4dcfb 100%)}
+#prog{position:absolute;top:18px;left:16px;right:16px;display:flex;gap:5px}
+#prog i{flex:1;height:3px;border-radius:2px;background:rgba(35,70,120,.14);overflow:hidden;position:relative}
+#prog i b{position:absolute;left:0;top:0;bottom:0;background:#1d4f8a;width:0}
+.lay{position:absolute;inset:0}
+#cover h1{position:absolute;top:250px;left:0;right:0;text-align:center;font-size:38px;line-height:1.38;font-weight:800;color:#183f6e;letter-spacing:-1px}
+#icon{position:absolute;top:400px;left:50%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(35,70,120,.14);display:flex;align-items:center;justify-content:center}
+#icon svg{width:58px;height:58px}
+.bub{position:absolute;padding:13px 20px;border-radius:20px;background:#fff;font-size:21px;font-weight:600;color:#183f6e;box-shadow:0 6px 18px rgba(35,70,120,.10);white-space:nowrap}
+#b1{top:590px;right:46px;border-bottom-right-radius:6px;background:#1d4f8a;color:#fff}
+#b2{top:668px;left:46px;border-bottom-left-radius:6px}
+#cap{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#183f6e;letter-spacing:-.6px}
+#cap em{font-style:normal;background:#1d4f8a;color:#fff;padding:1px 10px 3px;border-radius:9px}
+#phone{position:absolute;left:50%;top:140px;width:384px;margin-left:-192px;height:880px;border-radius:46px;background:#1d1d20;padding:9px;box-shadow:0 20px 50px rgba(35,70,120,.25)}
+#scr{width:366px;height:862px;border-radius:38px;overflow:hidden;position:relative;background:linear-gradient(170deg,#9fc3ef 0%,#b9cff0 45%,#e3c9dd 100%)}
+.sb{position:absolute;top:14px;left:30px;right:26px;display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#fff;z-index:3}
+.ring{position:absolute;border:4px solid #f5c518;border-radius:14px;pointer-events:none;opacity:0;box-shadow:0 0 0 3px rgba(255,255,255,.8);z-index:20}
+#tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(245,197,24,.45);border:3px solid #f5c518;opacity:0;z-index:21}
+/* 홈 화면 */
+.home{position:absolute;inset:0}
+.grid{position:absolute;left:22px;right:22px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px;column-gap:0;justify-items:center}
+.app{width:60px;text-align:center}
+.app i{display:block;width:60px;height:60px;border-radius:15px;background:rgba(255,255,255,.55);position:relative;overflow:hidden}
+.app i:after{content:"";position:absolute;left:18px;top:18px;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.75)}
+.app i.me{background:url(/app/icons/icon-512.png) center/cover}.app i.me:after{display:none}
+.app span{display:block;margin-top:5px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.dock{position:absolute;left:12px;right:12px;bottom:14px;height:86px;border-radius:30px;background:rgba(255,255,255,.35);display:flex;justify-content:space-around;align-items:center;padding:0 10px}
+.dock .app i{background:rgba(255,255,255,.6)}
+#plus{position:absolute;top:44px;left:18px;width:34px;height:34px;border-radius:50%;background:rgba(240,240,245,.92);font-size:24px;line-height:32px;text-align:center;color:#333;opacity:0;z-index:4}
+#done{position:absolute;top:46px;right:18px;padding:5px 13px;border-radius:16px;background:rgba(240,240,245,.92);font-size:13px;font-weight:700;color:#333;opacity:0;z-index:4}
+/* 위젯 고르기 시트 */
+#gal{position:absolute;left:0;right:0;bottom:0;height:780px;border-radius:26px 26px 0 0;background:#f2f2f6;z-index:10;transform:translateY(100%)}
+#gal .srch{margin:18px 16px 14px;height:38px;border-radius:12px;background:#e3e3e9;font-size:15px;color:#8a8a92;line-height:38px;padding-left:36px;position:relative}
+#gal .srch:before{content:"";position:absolute;left:13px;top:12px;width:10px;height:10px;border:2px solid #8a8a92;border-radius:50%}
+#gal .srch b{color:#1f1f22;font-weight:500}
+#gal .row{display:flex;align-items:center;gap:12px;margin:0 16px;padding:11px 4px;border-bottom:1px solid #e1e1e6;font-size:16px;color:#1f1f22}
+#gal .row i{width:34px;height:34px;border-radius:9px;background:#cfd6e2}
+#gal .row i.me{background:url(/app/icons/icon-512.png) center/cover}
+#pick{position:absolute;inset:0;background:#f2f2f6;opacity:0}
+#pick h3{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:21px;font-weight:800;color:#1f1f22}
+#pick p{position:absolute;top:64px;left:0;right:0;text-align:center;font-size:14px;color:#6b6b72}
+#pv{position:absolute;top:120px;left:0;right:0;height:380px}
+#pv .w{position:absolute;left:50%;top:50%;opacity:0}
+#dots{position:absolute;top:520px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#c6c6cc}
+#dots i.on{background:#55555c}
+#addbtn{position:absolute;top:560px;left:50%;width:200px;margin-left:-100px;height:48px;border-radius:24px;background:#1f6fe0;color:#fff;font-size:16px;font-weight:700;text-align:center;line-height:48px}
+/* 위젯 모양 (앱 위젯 코드 기준) */
+.w{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(30,40,70,.12);color:#4a404f;padding:13px}
+.ws{width:148px;height:148px}
+.ws .d{font-size:11px;color:#6b5e70}
+.ws .m{font-size:28px;font-weight:800;color:#24805a;line-height:1.15;margin-top:2px}
+.ws .p{font-size:12px;color:#4a404f;margin-top:2px}
+.ws .e{position:absolute;left:13px;right:13px;bottom:12px;background:#ffd9e3;color:#a3264f;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700}
+.wm{width:317px;height:148px;padding:12px 13px}
+.wm .hd{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.wm .hd small{font-size:11px;font-weight:500;color:#a3264f}
+.wm .days{display:flex;gap:2px;margin-top:7px}
+.wm .days div{flex:1;text-align:center;border-radius:9px;padding:5px 0}
+.wm .days div.t{background:rgba(255,217,227,.6)}
+.wm .days s{display:block;text-decoration:none;font-size:10px;color:#6b5e70}
+.wm .days b{display:block;font-size:14px}
+.wm .days u{display:block;text-decoration:none;font-size:11px;font-weight:800}
+.wm .days q{display:block;font-size:9px;color:#6b5e70}
+.wm .days q:before,.wm .days q:after{content:none}
+.wl{width:317px;height:332px;padding:12px 12px 10px}
+.wl .hd{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800}
+.wl .hd .ar{font-size:13px;color:#4a404f;margin:0 6px}
+.wl .hd small{margin-left:auto;font-size:11px;font-weight:700;color:#24805a}
+.wl .hd small em{font-style:normal;color:#6b5e70;font-weight:500}
+.wl .dw{display:flex;margin-top:4px}.wl .dw span{flex:1;text-align:center;font-size:9px;color:#6b5e70}
+.wl .dw span:first-child{color:#c92961}
+.wl .mg{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:46px;gap:2px 1px;margin-top:3px}
+.wl .c{border-radius:6px;padding:2px;overflow:hidden}
+.wl .c.t{background:rgba(255,217,227,.55)}
+.wl .c .n{font-size:10px;font-weight:800}.wl .c .s{font-size:8px;font-weight:800;margin-left:2px}
+.wl .c .bar{font-size:7.5px;border-radius:3px;padding:0 2px;margin-top:2px;white-space:nowrap;overflow:hidden}
+#end img{position:absolute;top:300px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:30px;box-shadow:0 10px 28px rgba(35,70,120,.18)}
+#end h2{position:absolute;top:470px;left:0;right:0;text-align:center;font-size:36px;line-height:1.4;font-weight:800;color:#183f6e;letter-spacing:-.8px}
+#end h2 span{background:#1d4f8a;color:#fff;padding:0 10px 2px;border-radius:10px}
+#end p{position:absolute;top:600px;left:0;right:0;text-align:center;font-size:19px;color:#4b6482}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>내일 근무 뭐였지?<br>앱 열지 마세요</h1>
+  <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#183f6e" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="18" height="7.5" rx="2"/></svg></div>
+  <div class="bub" id="b1">내일 쉬는 날이지?</div>
+  <div class="bub" id="b2">잠깐만, 앱 좀 열고…</div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr">
+  <div class="sb"><span>7:02</span><span>●●● ▮</span></div>
+  <div class="home" id="h1">
+    <div id="plus">+</div><div id="done">완료</div>
+    <div class="grid" id="g1" style="top:70px"></div>
+    <div class="dock" id="dock1"></div>
+  </div>
+  <div class="home" id="h2" style="opacity:0">
+    <div class="w ws" id="ws2" style="position:absolute;left:22px;top:60px"></div>
+    <div class="grid" style="top:66px;left:190px;right:16px;grid-template-columns:repeat(2,1fr);row-gap:16px" id="g2"></div>
+    <div class="w wl" id="wl2" style="position:absolute;left:24px;top:232px"></div>
+    <div class="grid" id="g3" style="top:590px"></div>
+    <div class="dock" id="dock2"></div>
+  </div>
+  <div id="gal">
+    <div class="srch" id="srch">위젯 검색</div>
+    <div id="rows"></div>
+    <div id="pick">
+      <h3>교대하는우리</h3><p>오늘 근무와 일정을 보여줍니다.</p>
+      <div id="pv"><div class="w ws" id="pv0"></div><div class="w wm" id="pv1"></div><div class="w wl" id="pv2"></div></div>
+      <div id="dots"><i></i><i></i><i></i></div>
+      <div id="addbtn">+ 위젯 추가</div>
+    </div>
+  </div>
+  <div class="ring" id="r1"></div><div id="tap"></div>
+</div></div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>앱 안 열어도,<br><span>근무</span>가 보여요</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const SEG=[[0,3.2],[3.2,5.8],[5.8,8.6],[8.6,11.4],[11.4,13.6],[13.6,16.6]];
+// 근무: 12/13 당직부터 당직→비번→휴무. 지은은 하루 앞섬.
+const T=['당직','비번','휴무'];const COL={'당직':'#c92961','비번':'#24805a','휴무':'#24805a'};
+const mine=d=>T[((d-13)%3+3)%3], her=d=>T[((d-12)%3+3)%3];
+const EV={16:['저녁 약속','#ffd9e3','#a3264f'],19:['영화','#e8defc','#6140b8'],24:['케이크 찾기','#fff4bf','#8a6b00']};
+const TODAY=17, DOW=['일','월','화','수','목','금','토'];
+function small(el){el.innerHTML=`<div class="d">12월 ${TODAY}일 ${DOW[(TODAY+1)%7]}</div><div class="m" style="color:${COL[mine(TODAY)]}">${mine(TODAY)}</div><div class="p">지은 ${her(TODAY)}</div><div class="e">일정 없음</div>`;}
+function medium(el){let h=`<div class="hd">12월 ${TODAY}일 ${DOW[(TODAY+1)%7]}요일</div><div class="days">`;
+  for(let d=TODAY;d<TODAY+7;d++)h+=`<div class="${d===TODAY?'t':''}"><s>${DOW[(d+1)%7]}</s><b>${d}</b><u style="color:${COL[mine(d)]}">${mine(d)}</u><q>지 ${her(d)}</q></div>`;
+  el.innerHTML=h+'</div>';}
+function large(el){let h=`<div class="hd">12월<span class="ar">‹ &nbsp; ›</span><small>오늘 ${mine(TODAY)} <em>· 지은 ${her(TODAY)}</em></small></div><div class="dw">${DOW.map(x=>'<span>'+x+'</span>').join('')}</div><div class="mg">`;
+  for(let i=0;i<2;i++)h+='<div></div>';
+  for(let d=1;d<=31;d++){const w=(d+1)%7;const e=EV[d];
+    h+=`<div class="c${d===TODAY?' t':''}"><span class="n" style="color:${w===0||d===25?'#c92961':'#4a404f'}">${d}</span><span class="s" style="color:${COL[mine(d)]}">${mine(d)}</span>${e?`<div class="bar" style="background:${e[1]};color:${e[2]}">${e[0]}</div>`:''}</div>`;}
+  el.innerHTML=h+'</div>';}
+const NAMES=['메모','사진','시계','지도','음악','날씨','계산기','카메라','메일','설정','책','파일','교대하는우리','팟캐스트','건강','미리 알림'];
+function apps(el,names){el.innerHTML=names.map(n=>`<div class="app"><i class="${n==='교대하는우리'?'me':''}"></i><span>${n}</span></div>`).join('');}
+apps($('g1'),NAMES);apps($('g2'),['메모','사진','교대하는우리','시계']);apps($('g3'),['지도','음악','날씨','카메라']);
+['dock1','dock2'].forEach(id=>{$(id).innerHTML=Array(4).fill('<div class="app"><i></i></div>').join('');});
+small($('ws2'));large($('wl2'));small($('pv0'));medium($('pv1'));large($('pv2'));
+$('rows').innerHTML=['메모','사진','시계','지도','음악','날씨','교대하는우리','파일'].map(n=>`<div class="row" data-n="${n}"><i class="${n==='교대하는우리'?'me':''}"></i>${n}</div>`).join('');
+const SR=$('scr');
+function rectIn(el){const a=el.getBoundingClientRect(),b=SR.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height};}
+function place(el,r,pad=3){el.style.left=(r.x-pad)+'px';el.style.top=(r.y-pad)+'px';el.style.width=(r.w+pad*2)+'px';el.style.height=(r.h+pad*2)+'px';}
+let capNow='';function cap(h){if(capNow!==h){$('cap').innerHTML=h;capNow=h;}}
+window.setup=function(){};
+window.update=function(t){
+  document.querySelectorAll('#prog b').forEach((b,i)=>{b.style.width=(lin(t,SEG[i][0],SEG[i][1])*100)+'%';});
+  $('cover').style.opacity=1-lin(t,2.9,3.3);
+  const h1=eo(lin(t,0,.5));$('cover').querySelector('h1').style.transform='translateY('+(20*(1-h1))+'px)';
+  const hp=lin(t,.3,.9),sp=hp<1?(1+Math.sin(hp*Math.PI)*.12)*eo(hp):1;$('icon').style.opacity=cl(hp*3);$('icon').style.transform='scale('+sp+')';
+  const a1=eo(lin(t,1.1,1.45)),a2=eo(lin(t,1.9,2.25));
+  $('b1').style.opacity=a1;$('b1').style.transform='translateY('+(16*(1-a1))+'px) scale('+(.92+.08*a1)+')';
+  $('b2').style.opacity=a2;$('b2').style.transform='translateY('+(16*(1-a2))+'px) scale('+(.92+.08*a2)+')';
+  const pin=eo(lin(t,3.0,3.5)),pout=lin(t,13.4,13.75);
+  $('phone').style.opacity=Math.min(pin,1-pout);$('phone').style.transform='translateY('+(70*(1-pin))+'px)';
+  const C=[[3.1,'홈 화면을 <em>길게</em> 눌러요'],[5.8,'<em>교대하는우리</em>를 찾아요'],[8.6,'<em>크기</em>를 골라요'],[11.4,'앱 안 열어도 <em>근무가 보여요</em>'],[13.5,'']];
+  let c='';C.forEach(([a,h])=>{if(t>=a)c=h;});if(t<3.1)c='';cap(c);
+  let ca=Math.min(lin(t,3.2,3.5),1-lin(t,13.3,13.5));[5.8,8.6,11.4].forEach(x=>{ca*=Math.min(1,Math.abs(t-x)*6);});$('cap').style.opacity=ca;
+  // 길게 누르기 → 흔들림 + 왼쪽 위 +
+  const jig=t>=4.3&&t<6.0;
+  document.querySelectorAll('#g1 .app,#dock1 .app').forEach((a,i)=>{a.style.transform=jig?'rotate('+(2.2*Math.sin(t*28+i*1.7))+'deg)':'none';});
+  const pl=jig?eo(lin(t,4.3,4.6)):0;$('plus').style.opacity=pl;$('done').style.opacity=pl;$('plus').style.transform='scale('+(.6+.4*pl)+')';
+  // 갤러리 시트
+  const gi=eo(lin(t,5.25,5.6)),go=lin(t,11.0,11.35);
+  $('gal').style.transform='translateY('+(100*(1-gi)+100*eo(go))+'%)';
+  const typed='교대하는우리'.slice(0,Math.floor(cl((t-6.1)/0.12,0,6)));
+  $('srch').innerHTML=typed?'<b>'+typed+'</b>':'위젯 검색';
+  document.querySelectorAll('#rows .row').forEach(r=>{r.style.display=(!typed||r.dataset.n.startsWith(typed[0]))?'flex':'none';});
+  const pk=eo(lin(t,7.6,7.85));$('pick').style.opacity=pk;
+  // 크기 미리보기: 작은 → 중간 → 큰
+  const sz=[[7.6,9.4],[9.4,10.1],[10.1,11.4]];
+  sz.forEach(([a,b],i)=>{const el=$('pv'+i);const k=Math.min(eo(lin(t,a,a+.25)),i<2?1-lin(t,b-.2,b):1);
+    el.style.opacity=k;el.style.transform='translate(-50%,-50%) translateX('+(40*(1-eo(lin(t,a,a+.25))))+'px) scale('+(i===2?.98:1.05)+')';});
+  const pg=t<9.4?0:t<10.1?1:2;document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===pg));
+  // 홈 화면 + 위젯
+  const h2=eo(lin(t,11.1,11.45));$('h2').style.opacity=h2;$('h1').style.opacity=1-h2;
+  $('ws2').style.transform=$('wl2').style.transform='scale('+(.9+.1*h2)+')';
+  // 강조·누르기
+  const RINGS=[[4.9,5.3,()=>rectIn($('plus'))],[6.95,7.65,()=>rectIn(document.querySelector('#rows .row[data-n="교대하는우리"]'))],
+    [8.7,9.3,()=>rectIn($('pv0'))],[10.4,11.0,()=>rectIn($('addbtn'))],[11.6,12.5,()=>rectIn($('ws2'))],[12.4,13.4,()=>rectIn($('wl2'))]];
+  const r1=$('r1');r1.style.opacity=0;
+  for(const [a,b,f] of RINGS){if(t>=a&&t<b){const r=f();const k=lin(t,a,a+.25),out=1-lin(t,b-.15,b);place(r1,r);r1.style.opacity=Math.min(k,out);r1.style.transform='scale('+(1.08-.08*eo(k))+')';}}
+  const tp=$('tap');tp.style.opacity=0;
+  // 길게 누르기(빈 곳)
+  if(t>=3.7&&t<4.45){const k=lin(t,3.7,4.45);tp.style.left='183px';tp.style.top='560px';tp.style.opacity=Math.min(1,k*4,(1-k)*6);tp.style.transform='scale('+(.8+.6*k)+')';}
+  const TAPS=[[5.2,()=>rectIn($('plus'))],[7.5,()=>rectIn(document.querySelector('#rows .row[data-n="교대하는우리"]'))],[10.9,()=>rectIn($('addbtn'))]];
+  for(const [a,f] of TAPS){if(t>=a-.12&&t<a+.25){const r=f();const k=lin(t,a-.12,a+.25);tp.style.left=(r.x+r.w/2)+'px';tp.style.top=(r.y+r.h/2)+'px';tp.style.opacity=Math.sin(k*Math.PI);tp.style.transform='scale('+(1.3-.5*k)+')';}}
+  // 끝
+  const e=eo(lin(t,13.6,14.1));$('end').style.opacity=e;
+  $('end').querySelector('img').style.transform='scale('+(.8+.2*e)+')';
+  $('end').querySelector('h2').style.transform='translateY('+(18*(1-eo(lin(t,13.8,14.3))))+'px)';
+  $('end').querySelector('h2').style.opacity=lin(t,13.8,14.2);
+  $('end').querySelector('p').style.opacity=lin(t,14.2,14.6);
+};
+</script></body></html>

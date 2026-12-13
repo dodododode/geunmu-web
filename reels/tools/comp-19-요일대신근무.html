@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="reel-common.css">
+<style>
+:root{--b1:#26262b;--b2:#141416;--b3:#000;--acc:#f2f2f3;--ink:#f2f2f3;--sub:#a5a5ad;--trk:rgba(255,255,255,.16);--sh:rgba(0,0,0,.5);--chatbg:#f4f4f6}
+#cover h1{font-size:34px}
+#cap em,#end h2 span{color:#111}
+#icon{background:#26262b}
+#phone{background:#3a3a40}
+.chat .top i{background:#cfe0f5}
+.m.me span{background:#2b2b30;color:#fff}
+.m.you .av{background:#cfe0f5}
+.typing span{letter-spacing:3px;color:#fff}
+#end img{box-shadow:0 10px 28px rgba(255,255,255,.08)}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>교대근무자한테<br>"오늘 무슨 요일이야?"<br>라고 물으면</h1>
+  <div id="icon" style="top:430px"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f2f3" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.3"/><path d="M12 17h.01"/></svg></div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="chat" id="chat"><div class="top"><i></i><div>민지</div></div>
+    <div class="msgs">
+      <div class="m you" id="m1"><i class="av"></i><span>오늘 무슨 요일이야?</span></div>
+      <div class="m me typing" id="m2"><span>• • •</span></div>
+      <div class="m me" id="m3"><span>음… 야간 둘째 날?</span></div>
+      <div class="m you" id="m4"><i class="av"></i><span>??? 요일 물어봤는데</span></div>
+      <div class="m you" id="m5"><i class="av"></i><span>😂😂</span></div>
+    </div></div>
+  <div class="ring" id="r1"></div><div id="tap"></div></div></div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>요일보다,<br><span>근무</span>가 먼저</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script src="reel-common.js"></script>
+<script>
+const SEG=[[0,2.8],[2.8,4.8],[4.8,7.0],[7.0,8.6],[8.6,12.4],[12.4,15.4]];
+const CAPS=[[2.9,'오늘 <em>무슨 요일</em>이야?'],[4.8,'음… <em>야간 둘째 날?</em>'],[7.0,'요일 말고 <em>근무로</em> 기억해요'],[8.6,'그래서 <em>달력도 근무로</em>']];
+function weekRect(){const a=cellRect(20),b=cellRect(26);return a&&b?{x:a.x,y:a.y,w:b.x+b.w-a.x,h:a.h}:null;}
+const RINGS=[[9.0,10.4,()=>cellRect(21)],[10.5,12.2,weekRect]];
+window.setup=function(){appSetup([]);};
+window.update=function(t){
+  prog(t,SEG);cover(t,2.8);phone(t,2.6,12.3);captions(t,CAPS,2.9,12.2);
+  popIn($('m1'),t,3.0);
+  const ty=$('m2');popIn(ty,t,3.9);if(t>=4.85){ty.style.display='none';}else ty.style.display='flex';
+  [[4.85,'m3'],[5.9,'m4'],[6.5,'m5']].forEach(([a,id])=>popIn($(id),t,a));
+  const co=eo(lin(t,8.3,8.7));$('chat').style.transform='translateY('+(100*co)+'%)';
+  rings($('r1'),RINGS,t);
+  endCard(t,12.4);
+};
+</script></body></html>
