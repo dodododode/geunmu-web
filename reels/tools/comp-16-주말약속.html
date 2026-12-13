@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="reel-common.css">
+<style>
+:root{--b1:#f4effe;--b2:#e8defc;--b3:#d9cbf7;--acc:#6b4fc4;--ink:#3b2c6b;--sub:#6b5d93;--trk:rgba(80,50,150,.14);--sh:rgba(80,50,150,.16);--chatbg:#f5f2fb;--av:#f2c6d3}
+#b1{top:478px;right:40px}#b2{top:552px;left:40px}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>교대근무 커플의<br>주말 약속 잡기</h1>
+  <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3b2c6b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="chat" id="chat"><div class="top"><i></i><div>지은<br><small>교대근무 중일 수 있어요</small></div></div>
+    <div class="msgs">
+      <div class="m me" id="m1"><span>토요일 어때?</span></div>
+      <div class="m you" id="m2"><i class="av"></i><span>나 당직 😢</span></div>
+      <div class="m me" id="m3"><span>일요일은?</span></div>
+      <div class="m you" id="m4"><i class="av"></i><span>비번이라 자야 돼…</span></div>
+      <div class="m me" id="m5"><span>그럼 다음 주…?</span></div>
+      <div class="m you" id="m6"><i class="av"></i><span>나 야간</span></div>
+      <div class="m me" id="m7"><span>하…</span></div>
+    </div></div>
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div><div id="tap"></div></div></div>
+<div class="bub me" id="b1">20일 어때? 둘 다 쉬어!</div>
+<div class="bub you" id="b2">좋아 👍</div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>약속 잡기,<br><span>질문 한 번</span>이면 끝</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script src="reel-common.js"></script>
+<script>
+const SEG=[[0,2.4],[2.4,5.0],[5.0,7.0],[7.0,9.0],[9.0,13.4],[13.4,16.4]];
+const CAPS=[[2.5,'토요일? <em>나 당직</em>'],[5.0,'일요일? <em>비번이라 자야 돼</em>'],[7.0,'다음 주는…?'],[9.0,'이제 <em>달력 한 번</em>이면 끝']];
+// 상태: 달력 → 20일 시트
+const STATES=[[0,'base'],[11.0,'sheet20',1]];
+let stNow='';
+function setState(s){if(s===stNow)return;stNow=s;const w=W();w.eval('closeSheet();renderAll();');if(s==='sheet20')w.eval('openSheet(2026,11,20);');}
+const RINGS=[[9.6,10.9,()=>cellRect(20)],[11.4,12.6,()=>R('#teamSec')]];
+const RINGS2=[[9.9,10.9,()=>cellRect(26)]];
+const TAPS=[[10.9,()=>cellRect(20)]];
+window.setup=function(){appSetup([{name:'지은',pat:'fire3',team:1,aIdx:1,aDate:'2026-12-10',custom:[],ovr:{}}]);stNow='';setState('base');};
+window.update=function(t){
+  prog(t,SEG);cover(t,2.4);phone(t,2.1,13.3);captions(t,CAPS,2.5,13.2);
+  const ms=[[2.7,'m1'],[3.4,'m2'],[5.1,'m3'],[5.8,'m4'],[7.1,'m5'],[7.8,'m6'],[8.4,'m7']];
+  ms.forEach(([a,id])=>popIn($(id),t,a));
+  // 한숨 뒤 메신저가 내려가고 공유달력
+  const co=eo(lin(t,8.9,9.3));$('chat').style.transform='translateY('+(100*co)+'%)';
+  $('chat').style.filter='brightness('+(1-.25*lin(t,8.5,8.9))+')';
+  let st=STATES[0];STATES.forEach(x=>{if(t>=x[0])st=x;});setState(st[1]);sheetSlide(t,st);
+  rings($('r1'),RINGS,t);rings($('r2'),RINGS2,t);taps(t,TAPS);
+  popIn($('b1'),t,12.0);popIn($('b2'),t,12.6);
+  const bo=1-lin(t,13.1,13.4);if(t>=13.1){$('b1').style.opacity=Math.min(+$('b1').style.opacity,bo);$('b2').style.opacity=Math.min(+$('b2').style.opacity,bo);}
+  endCard(t,13.4);
+};
+</script></body></html>

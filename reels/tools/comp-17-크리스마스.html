@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="reel-common.css">
+<style>
+:root{--b1:#fffaf2;--b2:#fbf3e8;--b3:#f3e2cf;--acc:#c8373b;--ink:#2b2a28;--sub:#6f6a62;--trk:rgba(120,40,30,.14);--sh:rgba(120,40,30,.16)}
+#b1{top:590px;right:46px;opacity:0}#b2{top:668px;left:46px;opacity:0}
+#b3{top:478px;right:40px}#b4{top:552px;left:40px}
+#end small{position:absolute;top:640px;left:0;right:0;text-align:center;font-size:16px;color:#1f6f4a;font-weight:600}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>크리스마스이브,<br>우리 중 누가 일해?</h1>
+  <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1f6f4a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1 2 2 .3-1.5 1.4.4 2L12 6.8 10.1 7.7l.4-2L9 4.3 11 4z" fill="#c8373b" stroke="#c8373b"/><path d="M12 8l-5 6h3l-4 5h12l-4-5h3z"/><path d="M12 19v3"/></svg></div>
+  <div class="bub me" id="b1">24일에 쉬어?</div>
+  <div class="bub you" id="b2">나 그날 당직이야…</div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="ring" id="r1"></div><div id="tap"></div></div></div>
+<div class="bub me" id="b3">26일 둘 다 쉬네!</div>
+<div class="bub you" id="b4">그날 하자 🎄</div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>크리스마스 약속은,<br><span>미리</span> 잡아요</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+  <small>크리스마스 테마는 12월 31일까지</small>
+</div>
+<script src="reel-common.js"></script>
+<script>
+const SEG=[[0,3.0],[3.0,6.2],[6.2,9.0],[9.0,12.2],[12.2,15.2]];
+const CAPS=[[3.1,'<em>24일</em>엔 누가 근무?'],[6.2,'<em>25일</em> 성탄절'],[9.0,'둘 다 쉬는 날 <em>찾았다</em>']];
+const STATES=[[0,'base'],[4.4,'s24',1],[6.3,'base2'],[7.4,'s25',1],[8.95,'base3']];
+let stNow='';
+function setState(s){if(s===stNow)return;stNow=s;const w=W();w.eval('closeSheet();renderAll();');
+  if(s==='s24')w.eval('openSheet(2026,11,24);');if(s==='s25')w.eval('openSheet(2026,11,25);');}
+const RINGS=[[3.6,4.45,()=>cellRect(24)],[4.9,6.2,()=>R('#teamSec')],[6.5,7.45,()=>cellRect(25)],[7.8,8.95,()=>R('#teamSec')],[9.3,12.0,()=>cellRect(26)]];
+const TAPS=[[4.3,()=>cellRect(24)],[7.3,()=>cellRect(25)]];
+window.setup=function(){appSetup([{name:'지은',pat:'fire3',team:1,aIdx:1,aDate:'2026-12-10',custom:[],ovr:{}}]);stNow='';setState('base');};
+window.update=function(t){
+  prog(t,SEG);cover(t,3.0);phone(t,2.8,12.1);captions(t,CAPS,3.1,12.0);
+  popIn($('b1'),t,1.1);popIn($('b2'),t,1.8);
+  let st=STATES[0];STATES.forEach(x=>{if(t>=x[0])st=x;});setState(st[1]);sheetSlide(t,st);
+  rings($('r1'),RINGS,t);taps(t,TAPS);
+  popIn($('b3'),t,10.2);popIn($('b4'),t,10.8);
+  if(t>=11.8){const bo=1-lin(t,11.8,12.1);$('b3').style.opacity=bo;$('b4').style.opacity=bo;}
+  endCard(t,12.2);$('end').querySelector('small').style.opacity=lin(t,12.9,13.3);
+};
+</script></body></html>

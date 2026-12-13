@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:linear-gradient(170deg,#ffffff 0%,#f4f4f6 55%,#e9e9ee 100%)}
+#prog{position:absolute;top:18px;left:16px;right:16px;display:flex;gap:5px}
+#prog i{flex:1;height:3px;border-radius:2px;background:rgba(30,30,40,.12);overflow:hidden;position:relative}
+#prog i b{position:absolute;left:0;top:0;bottom:0;background:#1f1f22;width:0}
+.lay{position:absolute;inset:0}
+#cover h1{position:absolute;top:250px;left:0;right:0;text-align:center;font-size:38px;line-height:1.38;font-weight:800;color:#1f1f22;letter-spacing:-1px}
+#icon{position:absolute;top:400px;left:50%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(30,30,40,.12);display:flex;align-items:center;justify-content:center}
+#icon svg{width:60px;height:60px}
+.bub{position:absolute;padding:13px 20px;border-radius:20px;background:#fff;font-size:21px;font-weight:600;color:#1f1f22;box-shadow:0 6px 18px rgba(30,30,40,.09);white-space:nowrap}
+#b1{top:590px;right:46px;border-bottom-right-radius:6px;background:#1f1f22;color:#fff}
+#b2{top:668px;left:46px;border-bottom-left-radius:6px}
+#cap{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#1f1f22;letter-spacing:-.6px}
+#cap em{font-style:normal;background:#1f1f22;color:#fff;padding:1px 10px 3px;border-radius:9px}
+#phone{position:absolute;left:50%;top:140px;width:384px;margin-left:-192px;height:880px;border-radius:46px;background:#1d1d20;padding:9px;box-shadow:0 20px 50px rgba(30,30,40,.22)}
+#scr{width:366px;height:862px;border-radius:38px;overflow:hidden;position:relative;background:#fff}
+#scr iframe{width:390px;height:919px;border:0;transform:scale(.9385);transform-origin:0 0;position:absolute;left:0;top:0}
+.ring{position:absolute;border:4px solid #f5c518;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+#tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(245,197,24,.45);border:3px solid #f5c518;opacity:0}
+/* 상대 폰 잠금화면 */
+#lock{position:absolute;inset:0;opacity:0;background:linear-gradient(165deg,#3b4a6b 0%,#6b5a85 50%,#c48a8f 100%);color:#fff}
+#lock .who{position:absolute;top:44px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:.85}
+#lock .who span{background:rgba(255,255,255,.22);padding:3px 12px;border-radius:20px}
+#lock .date{position:absolute;top:84px;left:0;right:0;text-align:center;font-size:17px;font-weight:600;opacity:.9}
+#lock .clock{position:absolute;top:104px;left:0;right:0;text-align:center;font-size:82px;font-weight:600;letter-spacing:-2px;line-height:1}
+.nt{position:absolute;left:12px;right:12px;background:rgba(255,255,255,.86);border-radius:20px;padding:12px 14px 13px;color:#1f1f22;display:flex;gap:11px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.nt img{width:38px;height:38px;border-radius:9px;flex:none}
+.nt .tx{flex:1;min-width:0}
+.nt .hd{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.nt .hd small{font-size:12px;font-weight:400;color:#77777d}
+.nt .bd{font-size:14px;line-height:1.38;margin-top:2px;letter-spacing:-.2px}
+#end img{position:absolute;top:300px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:30px;box-shadow:0 10px 28px rgba(30,30,40,.16)}
+#end h2{position:absolute;top:470px;left:0;right:0;text-align:center;font-size:36px;line-height:1.4;font-weight:800;color:#1f1f22;letter-spacing:-.8px}
+#end h2 span{background:#1f1f22;color:#fff;padding:0 10px 2px;border-radius:10px}
+#end p{position:absolute;top:600px;left:0;right:0;text-align:center;font-size:19px;color:#5f5f66}
+</style></head><body>
+<div id="bg"></div>
+<div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="lay" id="cover">
+  <h1>약속 시간 바뀐 거,<br>나만 몰랐어?</h1>
+  <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1f1f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+  <div class="bub" id="b1">7시 아니었어?</div>
+  <div class="bub" id="b2">6시로 바꿨잖아</div>
+</div>
+<div id="cap"></div>
+<div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
+  <div class="ring" id="r1"></div><div id="tap"></div>
+  <div id="lock">
+    <div class="who"><span>지은 폰</span></div>
+    <div class="date">12월 15일 화요일</div>
+    <div class="clock">7:02</div>
+    <div class="nt" id="n1"><img src="/app/icons/icon-512.png"><div class="tx"><div class="hd">교대하는우리<small>지금</small></div><div class="bd">민준님이 "저녁 약속" 일정을 12월 16일(수) 18:00으로 옮겼어요</div></div></div>
+    <div class="nt" id="n2"><img src="/app/icons/icon-512.png"><div class="tx"><div class="hd">교대하는우리<small>지금</small></div><div class="bd">민준님이 12월 19일(토) 14:00 "영화" 일정을 지웠어요</div></div></div>
+  </div>
+</div></div>
+<div class="lay" id="end">
+  <img src="/app/icons/icon-512.png">
+  <h2>바뀐 일정,<br><span>바로</span> 알려 줘요</h2>
+  <p>App Store에서 "교대하는우리" · 무료</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const SEG=[[0,3.2],[3.2,7.6],[7.6,11],[11,13],[13,16.2]];
+const SC=.9385;
+const W=()=>$('app').contentWindow;
+function rectOf(el){const r=el.getBoundingClientRect();return {x:r.left*SC,y:r.top*SC,w:r.width*SC,h:r.height*SC};}
+function cellRect(d){let r=null;W().document.querySelectorAll('#cal .cell').forEach(c=>{const n=c.querySelector('.n');if(n&&n.textContent==d)r=rectOf(c);});return r;}
+const EV0=[{id:'e1',date:'2026-12-16',title:'저녁 약속',time:'19:00',color:'rose',rep:''},
+           {id:'e2',date:'2026-12-19',title:'영화',time:'14:00',color:'lavender',rep:''},
+           {id:'e3',date:'2026-12-24',title:'케이크 찾기',time:'',color:'lemon',rep:''}];
+// 시각마다 앱 상태를 처음부터 다시 만들어, 어느 시각을 찍어도 같은 화면이 나옵니다.
+const STATES=[[0,'base'],[4.3,'sheet16'],[5.2,'form16'],[5.7,'form16b'],[6.4,'moved'],[8.3,'sheet19'],[9.0,'form19'],[9.7,'deleted']];
+let stNow='',sheetAt=0;
+function stateAt(t){let s='base';STATES.forEach(([a,n])=>{if(t>=a)s=n;});return s;}
+function setState(s){
+  if(s===stNow)return;stNow=s;
+  const w=W();
+  const ev=JSON.parse(JSON.stringify(EV0));
+  if(['moved','sheet19','form19','deleted'].includes(s))ev[0].time='18:00';
+  if(s==='deleted')ev.splice(1,1);
+  w.eval(`calData('demo').events=${JSON.stringify(ev)};closeSheet();renderAll();`);
+  if(s.startsWith('sheet')||s.startsWith('form')){
+    const d=s.includes('16')?16:19;
+    w.eval(`openSheet(2026,11,${d});`);
+    if(s.startsWith('form')){w.eval(`editId='${d===16?'e1':'e2'}';editOcc='2026-12-${d}';fillForm();showForm(true);`);}
+    if(s.startsWith('form')){const d2=w.document;['evTime','evStart','evEnd'].forEach(id=>d2.getElementById(id).type='text');
+      Object.assign(d2.getElementById('evTime').style,{flex:'0 0 auto',width:'118px'});d2.getElementById('evTime').value=s==='form16b'?'오후 6:00':(d===16?'오후 7:00':'오후 2:00');
+      d2.getElementById('evStart').value=d2.getElementById('evEnd').value='2026. 12. '+d+'.';}
+  }
+}
+function R(sel){const e=W().document.querySelector(sel);return e?rectOf(e):null;}
+function place(el,r,pad=3){el.style.left=(r.x-pad)+'px';el.style.top=(r.y-pad)+'px';el.style.width=(r.w+pad*2)+'px';el.style.height=(r.h+pad*2)+'px';}
+function tapAt(r,t,a){const k=lin(t,a-.12,a+.25);const el=$('tap');if(k<=0||k>=1||!r){el.style.opacity=0;return;}
+  el.style.left=(r.x+r.w/2)+'px';el.style.top=(r.y+r.h/2)+'px';el.style.opacity=Math.sin(k*Math.PI);el.style.transform='scale('+(1.3-.5*k)+')';}
+let capNow='';
+function cap(html){if(capNow!==html){$('cap').innerHTML=html;capNow=html;}}
+// 밝기 강조: [시작, 끝, 대상] ; 대상은 앱 화면 상태가 정해진 뒤 잽니다.
+const RINGS=[[3.6,4.35,()=>cellRect(16)],[4.6,5.25,()=>R('#evList .evitem')],[5.3,6.05,()=>R('#evTime')],[6.0,6.45,()=>R('#evSave')],
+             [7.8,8.35,()=>cellRect(19)],[8.5,9.05,()=>R('#evList .evitem')],[9.15,9.75,()=>R('#evDel')]];
+const TAPS=[[4.2,()=>cellRect(16)],[5.1,()=>R('#evList .evitem')],[6.3,()=>R('#evSave')],[8.2,()=>cellRect(19)],[8.9,()=>R('#evList .evitem')],[9.6,()=>R('#evDel')]];
+window.update=function(t){
+  document.querySelectorAll('#prog b').forEach((b,i)=>{b.style.width=(lin(t,SEG[i][0],SEG[i][1])*100)+'%';});
+  // 표지
+  $('cover').style.opacity=1-lin(t,2.9,3.3);
+  const h1=eo(lin(t,0,.5));$('cover').querySelector('h1').style.transform='translateY('+(20*(1-h1))+'px)';
+  const hp=lin(t,.3,.9),sp=hp<1?(1+Math.sin(hp*Math.PI)*.12)*eo(hp):1;
+  $('icon').style.opacity=cl(hp*3);$('icon').style.transform='scale('+sp+') rotate('+(hp>=1?8*Math.sin((t-.9)*9)*Math.max(0,1-(t-.9)/1.2):0)+'deg)';
+  const a1=eo(lin(t,1.1,1.45)),a2=eo(lin(t,1.9,2.25));
+  $('b1').style.opacity=a1;$('b1').style.transform='translateY('+(16*(1-a1))+'px) scale('+(.92+.08*a1)+')';
+  $('b2').style.opacity=a2;$('b2').style.transform='translateY('+(16*(1-a2))+'px) scale('+(.92+.08*a2)+')';
+  // 폰
+  const pin=eo(lin(t,3.0,3.5)),pout=lin(t,12.8,13.2);
+  $('phone').style.opacity=Math.min(pin,1-pout);$('phone').style.transform='translateY('+(70*(1-pin))+'px)';
+  // 자막
+  if(t<3.1||t>=12.9)cap('');
+  else if(t<7.6)cap('일정을 <em>옮기면</em> 알림');
+  else if(t<11)cap('<em>지워도</em> 알림');
+  else cap('바뀐 걸 <em>놓치지 않아요</em>');
+  const ca=Math.min(lin(t,3.2,3.5),1-lin(t,12.8,13.1))*Math.min(1,Math.abs(t-7.6)*6)*Math.min(1,Math.abs(t-11)*6);
+  $('cap').style.opacity=ca;
+  // 앱 상태 + 바텀시트 올라오기
+  const s=stateAt(t);setState(s);
+  const st=STATES.filter(([a,n])=>n.startsWith('sheet')&&t>=a).pop();
+  const inEl=W().document.querySelector('#sheet .in');
+  if(inEl){const k=(s.startsWith('sheet')&&st)?eo(lin(t,st[0],st[0]+.3)):1;inEl.style.transform='translateY('+(100*(1-k))+'%)';
+    W().document.getElementById('sheet').style.opacity=(s.startsWith('sheet')&&st)?cl(lin(t,st[0],st[0]+.2)):1;}
+  // 강조 테두리와 누르기
+  const r1=$('r1');r1.style.opacity=0;
+  for(const [a,b,f] of RINGS){if(t>=a&&t<b){const r=f();if(r){const k=lin(t,a,a+.25),out=1-lin(t,b-.15,b);place(r1,r);r1.style.opacity=Math.min(k,out);r1.style.transform='scale('+(1.12-.12*eo(k))+')';}}}
+  $('tap').style.opacity=0;
+  for(const [a,f] of TAPS){if(t>=a-.12&&t<a+.25){tapAt(f(),t,a);}}
+  // 상대 폰 잠금화면
+  const L1=Math.min(eo(lin(t,6.5,6.75)),1-lin(t,7.45,7.65)), L2=Math.min(eo(lin(t,9.8,10.05)),1-lin(t,12.8,13.1));
+  const L=Math.max(L1,L2);$('lock').style.opacity=L;
+  // 알림 카드: 1편은 내려오고, 2편이 오면 1편은 아래로 밀려요
+  const n1=$('n1'),n2=$('n2');
+  const d1=eo(lin(t,6.75,7.1));
+  if(t<9.8){n1.style.top=(200+(-40)*(1-d1))+'px';n1.style.opacity=d1;n2.style.opacity=0;}
+  else{
+    const d2=eo(lin(t,10.05,10.4));
+    n2.style.top=(200-40*(1-d2))+'px';n2.style.opacity=d2;
+    n1.style.top=(200+92*d2)+'px';n1.style.opacity=1;
+  }
+  const pulse=t>=11.2&&t<12.6?1+.02*Math.sin((t-11.2)*8):1;n1.style.transform=n2.style.transform='scale('+pulse+')';
+  // 끝 화면
+  const e=eo(lin(t,13.1,13.6));$('end').style.opacity=e;
+  $('end').querySelector('img').style.transform='scale('+(.8+.2*e)+')';
+  $('end').querySelector('h2').style.transform='translateY('+(18*(1-eo(lin(t,13.3,13.8))))+'px)';
+  $('end').querySelector('h2').style.opacity=lin(t,13.3,13.7);
+  $('end').querySelector('p').style.opacity=lin(t,13.7,14.1);
+};
+window.setup=function(){
+  const w=W(),d=w.document;
+  const cb=d.getElementById('cloudBar');if(cb)cb.remove();
+  const st=d.createElement('style');st.textContent='*{transition:none!important;animation:none!important}';d.head.appendChild(st);
+  w.eval("calData('demo').others=[{name:'지은',pat:'fire3',team:1,aIdx:1,aDate:'2026-12-10',custom:[],ovr:{}}];renderAll();");
+  stNow='';setState('base');
+};
+</script>
+</body></html>
