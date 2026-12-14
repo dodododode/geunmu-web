@@ -1,11 +1,23 @@
 {
-  "account": {},
+  "account": {
+    "username": "gyodae.woori",
+    "followers": 231,
+    "following": 187,
+    "posts": 15,
+    "at": "2026-12-14T11:47:38.953Z"
+  },
   "daily": {
     "2026-12-14": {
+      "at": "2026-12-14T11:47:38.953Z",
+      "followers": 231,
       "errors": {
-        "account": "IG_USER_ID 가 없어서 계정을 못 찾음"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+        "reach": "(#10) Application does not have permission for this action",
+        "views": "(#10) Application does not have permission for this action",
+        "profile_views": "(#10) Application does not have permission for this action",
+        "profile_links_taps": "(#10) Application does not have permission for this action",
+        "accounts_engaged": "(#10) Application does not have permission for this action",
+        "follows_and_unfollows": "(#10) Application does not have permission for this action"
+      }
     }
   },
   "media": {
@@ -16,6 +28,7 @@
       "link": "https://www.instagram.com/reel/Dgn541jBfZ8/",
       "likes": 2,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -23,8 +36,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-12": {
       "media_id": "18191183968422059",
@@ -33,6 +45,7 @@
       "link": "https://www.instagram.com/reel/DgqhCMBhq7R/",
       "likes": 2,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -40,8 +53,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-07": {
       "media_id": "18102902663434920",
@@ -50,6 +62,7 @@
       "link": "https://www.instagram.com/reel/DgtBvCcstVh/",
       "likes": 4,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -57,8 +70,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-08": {
       "media_id": "18092286467289303",
@@ -67,6 +79,7 @@
       "link": "https://www.instagram.com/reel/DgvmiYzOFLU/",
       "likes": 2,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -74,8 +87,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-09": {
       "media_id": "18122517550798116",
@@ -84,6 +96,7 @@
       "link": "https://www.instagram.com/reel/DgyLUwrIJ_v/",
       "likes": 3,
       "comments": 3,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -91,8 +104,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-10": {
       "media_id": "18124752689066123",
@@ -101,6 +113,7 @@
       "link": "https://www.instagram.com/reel/Dg0wH6yP3NX/",
       "likes": 5,
       "comments": 2,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -108,8 +121,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-11": {
       "media_id": "18150923470583945",
@@ -118,6 +130,7 @@
       "link": "https://www.instagram.com/reel/Dg3U6xDor-R/",
       "likes": 1,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -125,8 +138,7 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     },
     "w1-05": {
       "media_id": "17971298085217288",
@@ -135,6 +147,7 @@
       "link": "https://www.instagram.com/reel/Dg55uXxhunS/",
       "likes": 0,
       "comments": 0,
+      "at": "2026-12-14T11:47:38.953Z",
       "errors": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
@@ -142,9 +155,8 @@
         "shares": "(#10) Application does not have permission for this action",
         "total_interactions": "(#10) Application does not have permission for this action",
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
-      },
-      "at": "2026-12-14T11:45:47.289Z"
+      }
     }
   },
-  "updated_at": "2026-12-14T11:45:47.289Z"
+  "updated_at": "2026-12-14T11:47:38.953Z"
 }
