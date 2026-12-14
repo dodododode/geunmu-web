@@ -35,3 +35,4 @@ html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sa
 #end h2{position:absolute;top:470px;left:0;right:0;text-align:center;font-size:36px;line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:-.8px}
 #end h2 span{background:var(--acc);color:#fff;padding:0 10px 2px;border-radius:10px}
 #end p{position:absolute;top:600px;left:0;right:0;text-align:center;font-size:19px;color:var(--sub)}
+.send{position:absolute;top:652px;left:50%;display:flex;gap:9px;align-items:center;padding:12px 22px;border-radius:26px;background:#fff;font-size:19px;font-weight:700;color:var(--ink2,#222);white-space:nowrap;opacity:0;box-shadow:0 6px 18px rgba(0,0,0,.10)}

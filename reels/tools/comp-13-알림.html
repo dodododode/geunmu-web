@@ -37,11 +37,12 @@ html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sa
 #end h2{position:absolute;top:470px;left:0;right:0;text-align:center;font-size:36px;line-height:1.4;font-weight:800;color:#1f1f22;letter-spacing:-.8px}
 #end h2 span{background:#1f1f22;color:#fff;padding:0 10px 2px;border-radius:10px}
 #end p{position:absolute;top:600px;left:0;right:0;text-align:center;font-size:19px;color:#5f5f66}
+.send{position:absolute;top:652px;left:50%;display:flex;gap:9px;align-items:center;padding:12px 22px;border-radius:26px;background:#fff;font-size:19px;font-weight:700;color:#1f1f22;white-space:nowrap;opacity:0;box-shadow:0 6px 18px rgba(0,0,0,.10)}
 </style></head><body>
 <div id="bg"></div>
 <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <div class="lay" id="cover">
-  <h1>약속 시간 바뀐 거,<br>나만 몰랐어?</h1>
+  <h1>"약속 6시로 바꾼 거<br>왜 말 안 했어?"</h1>
   <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1f1f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
   <div class="bub" id="b1">7시 아니었어?</div>
   <div class="bub" id="b2">6시로 바꿨잖아</div>
@@ -61,6 +62,7 @@ html,body{width:540px;height:960px;overflow:hidden;font-family:"Noto Sans KR",sa
   <img src="/app/icons/icon-512.png">
   <h2>바뀐 일정,<br><span>바로</span> 알려 줘요</h2>
   <p>App Store에서 "교대하는우리" · 무료</p>
+  <div class="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>근무 안 맞는 그 사람한테 보내기</span></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -106,6 +108,8 @@ const RINGS=[[3.6,4.35,()=>cellRect(16)],[4.6,5.25,()=>R('#evList .evitem')],[5.
              [7.8,8.35,()=>cellRect(19)],[8.5,9.05,()=>R('#evList .evitem')],[9.15,9.75,()=>R('#evDel')]];
 const TAPS=[[4.2,()=>cellRect(16)],[5.1,()=>R('#evList .evitem')],[6.3,()=>R('#evSave')],[8.2,()=>cellRect(19)],[8.9,()=>R('#evList .evitem')],[9.6,()=>R('#evDel')]];
 window.update=function(t){
+  const sd=document.querySelector('#end .send');if(sd){const k=eo(lin(t,14.1,14.5));sd.style.opacity=k;sd.style.transform='translateX(-50%) translateY('+(14*(1-k))+'px) scale('+(.94+.06*k)+')';}
+
   document.querySelectorAll('#prog b').forEach((b,i)=>{b.style.width=(lin(t,SEG[i][0],SEG[i][1])*100)+'%';});
   // 표지
   $('cover').style.opacity=1-lin(t,2.9,3.3);
