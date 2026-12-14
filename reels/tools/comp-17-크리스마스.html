@@ -10,10 +10,10 @@
 <div id="bg"></div>
 <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <div class="lay" id="cover">
-  <h1>크리스마스이브,<br>우리 중 누가 일해?</h1>
+  <h1>"크리스마스에 뭐 해?"<br>"나 24일 당직…"</h1>
   <div id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1f6f4a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1 2 2 .3-1.5 1.4.4 2L12 6.8 10.1 7.7l.4-2L9 4.3 11 4z" fill="#c8373b" stroke="#c8373b"/><path d="M12 8l-5 6h3l-4 5h12l-4-5h3z"/><path d="M12 19v3"/></svg></div>
-  <div class="bub me" id="b1">24일에 쉬어?</div>
-  <div class="bub you" id="b2">나 그날 당직이야…</div>
+  <div class="bub me" id="b1">그럼 25일은?</div>
+  <div class="bub you" id="b2">25일은 비번이라 자야 돼…</div>
 </div>
 <div id="cap"></div>
 <div id="phone"><div id="scr"><iframe id="app" src="/app/index.html"></iframe>
@@ -24,7 +24,7 @@
   <img src="/app/icons/icon-512.png">
   <h2>크리스마스 약속은,<br><span>미리</span> 잡아요</h2>
   <p>App Store에서 "교대하는우리" · 무료</p>
-  <small>크리스마스 테마는 12월 31일까지</small>
+  <div class="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>크리스마스에 일하는 그 사람한테 보내기</span></div>
 </div>
 <script src="reel-common.js"></script>
 <script>
@@ -44,6 +44,6 @@ window.update=function(t){
   rings($('r1'),RINGS,t);taps(t,TAPS);
   popIn($('b3'),t,10.2);popIn($('b4'),t,10.8);
   if(t>=11.8){const bo=1-lin(t,11.8,12.1);$('b3').style.opacity=bo;$('b4').style.opacity=bo;}
-  endCard(t,12.2);$('end').querySelector('small').style.opacity=lin(t,12.9,13.3);
+  endCard(t,12.2);
 };
 </script></body></html>

@@ -25,7 +25,8 @@ function rings(el,list,t){el.style.opacity=0;for(const [a,b,f] of list){if(t>=a&
 function taps(t,list){const tp=$('tap');tp.style.opacity=0;for(const [a,f] of list){if(t>=a-.12&&t<a+.25){const r=f();if(r){const k=lin(t,a-.12,a+.25);tp.style.left=(r.x+r.w/2)+'px';tp.style.top=(r.y+r.h/2)+'px';tp.style.opacity=Math.sin(k*Math.PI);tp.style.transform='scale('+(1.3-.5*k)+')';}}}}
 function sheetSlide(t,st){const d=W().document,inEl=d.querySelector('#sheet .in');if(!inEl)return;const k=st&&st[2]?eo(lin(t,st[0],st[0]+.3)):1;inEl.style.transform='translateY('+(100*(1-k))+'%)';d.getElementById('sheet').style.opacity=st&&st[2]?cl(lin(t,st[0],st[0]+.2)):1;}
 function endCard(t,a){const e=eo(lin(t,a,a+.5));$('end').style.opacity=e;$('end').querySelector('img').style.transform='scale('+(.8+.2*e)+')';
-  const h=$('end').querySelector('h2');h.style.transform='translateY('+(18*(1-eo(lin(t,a+.2,a+.7))))+'px)';h.style.opacity=lin(t,a+.2,a+.6);$('end').querySelector('p').style.opacity=lin(t,a+.6,a+1);}
+  const h=$('end').querySelector('h2');h.style.transform='translateY('+(18*(1-eo(lin(t,a+.2,a+.7))))+'px)';h.style.opacity=lin(t,a+.2,a+.6);$('end').querySelector('p').style.opacity=lin(t,a+.6,a+1);
+  const sd=document.querySelector('#end .send');if(sd){const k=eo(lin(t,a+1.0,a+1.4));sd.style.opacity=k;sd.style.transform='translateX(-50%) translateY('+(14*(1-k))+'px) scale('+(.94+.06*k)+')';}}
 function appSetup(others){const w=W(),d=w.document;const cb=d.getElementById('cloudBar');if(cb)cb.remove();
   const st=d.createElement('style');st.textContent='*{transition:none!important;animation:none!important}';d.head.appendChild(st);
   w.eval("calData('demo').others="+JSON.stringify(others||[])+";renderAll();");}
