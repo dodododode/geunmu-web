@@ -1,0 +1,150 @@
+{
+  "account": {},
+  "daily": {
+    "2026-12-14": {
+      "errors": {
+        "account": "IG_USER_ID 가 없어서 계정을 못 찾음"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    }
+  },
+  "media": {
+    "w1-06": {
+      "media_id": "18005142398814074",
+      "posted_at": "2026-12-07T07:15+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dgn541jBfZ8/",
+      "likes": 2,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-12": {
+      "media_id": "18191183968422059",
+      "posted_at": "2026-12-08T07:35+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgqhCMBhq7R/",
+      "likes": 2,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-07": {
+      "media_id": "18102902663434920",
+      "posted_at": "2026-12-09T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgtBvCcstVh/",
+      "likes": 4,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-08": {
+      "media_id": "18092286467289303",
+      "posted_at": "2026-12-10T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgvmiYzOFLU/",
+      "likes": 2,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-09": {
+      "media_id": "18122517550798116",
+      "posted_at": "2026-12-11T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgyLUwrIJ_v/",
+      "likes": 3,
+      "comments": 3,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-10": {
+      "media_id": "18124752689066123",
+      "posted_at": "2026-12-12T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg0wH6yP3NX/",
+      "likes": 5,
+      "comments": 2,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-11": {
+      "media_id": "18150923470583945",
+      "posted_at": "2026-12-13T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg3U6xDor-R/",
+      "likes": 1,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    },
+    "w1-05": {
+      "media_id": "17971298085217288",
+      "posted_at": "2026-12-14T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg55uXxhunS/",
+      "likes": 0,
+      "comments": 0,
+      "errors": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "total_interactions": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "at": "2026-12-14T11:45:47.289Z"
+    }
+  },
+  "updated_at": "2026-12-14T11:45:47.289Z"
+}
