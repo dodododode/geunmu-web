@@ -73,6 +73,18 @@ async function main() {
   // 계정
   const errors = {};
   let USER = (process.env.IG_USER_ID || '').trim();
+  // EAA 토큰인데 IG_USER_ID 가 없으면 post_reels.py 와 같은 순서로 인스타 계정 id 찾기
+  if (!USER && !HOST.includes('instagram')) {
+    const tryGet = async (p, params) => { try { return await get(p, params); } catch { return {}; } };
+    USER = ((await tryGet('me/assigned_instagram_accounts')).data || [])[0]?.id || '';
+    if (!USER) USER = ((await tryGet('me/accounts', { fields: 'instagram_business_account{id}' })).data || [])
+      .map(pg => pg.instagram_business_account?.id).find(Boolean) || '';
+    if (!USER) for (const b of (await tryGet('me/businesses', { fields: 'id' })).data || []) {
+      for (const edge of ['instagram_business_accounts', 'owned_instagram_accounts']) {
+        USER ||= ((await tryGet(`${b.id}/${edge}`, { fields: 'id' })).data || [])[0]?.id || '';
+      }
+    }
+  }
   try {
     const fields = 'username,followers_count,follows_count,media_count';
     const a = HOST.includes('instagram') ? await get('me', { fields: `user_id,${fields}` })
