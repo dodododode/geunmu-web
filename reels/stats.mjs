@@ -102,7 +102,15 @@ async function main() {
   if (USER) {
     const range = { period: 'day', metric_type: 'total_value',
       since: String(Math.floor(Date.parse(`${today}T00:00:00+09:00`) / 1000)), until: String(Math.floor(now / 1000)) };
-    Object.assign(day, await insights(USER, ['reach', 'views', 'profile_views', 'profile_links_taps', 'accounts_engaged'], range));
+    const dayMetrics = ['reach', 'views', 'profile_views', 'profile_links_taps', 'accounts_engaged'];
+    let d1 = await insights(USER, dayMetrics, range);
+    // 오늘 0시~지금 구간이 비어서 오면 기간 없이(인스타 기본값: 최근 하루) 다시 요청
+    if (!dayMetrics.some(m => d1[m] != null)) {
+      const { since, until, ...noRange } = range;
+      const d2 = await insights(USER, dayMetrics, noRange);
+      if (dayMetrics.some(m => d2[m] != null)) d1 = { ...d2, range: 'last_24h' };
+    }
+    Object.assign(day, d1);
     try {
       const r = await get(`${USER}/insights`, { metric: 'follows_and_unfollows', breakdown: 'follow_type', ...range });
       const tv = (r.data && r.data[0] && r.data[0].total_value) || {};
