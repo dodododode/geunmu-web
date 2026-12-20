@@ -263,6 +263,14 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 .sharemsg.busy::before{animation-duration:2s}
 }
 .morelinks{flex-wrap:wrap;gap:2px 8px}
+.upS{position:fixed;inset:0;z-index:150;background:var(--scrim);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease-out}
+.upS.on{opacity:1}
+.upB{width:min(290px,84vw);background:var(--sheet);border-radius:22px;padding:24px 20px 16px;text-align:center;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.18);transform:scale(.95);transition:transform .2s ease-out}
+.upS.on .upB{transform:scale(1)}
+.upB img{width:72px;height:72px;border-radius:17px;display:block;margin:0 auto 12px}
+.upB h3{margin:0 0 6px;font-size:17px}.upB p{margin:0 0 16px;font-size:13px;color:var(--sub);line-height:1.5}
+.upB button{width:100%;min-height:46px;border:0;border-radius:14px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pri),var(--pri2));cursor:pointer}
+@media (prefers-reduced-motion:reduce){.upS,.upB{transition:none}}
 .morelinks2{margin-top:0}
 #fbSheet textarea,#fbSheet input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);outline:none;margin-top:10px}
 #fbSheet textarea{height:130px;resize:none;line-height:1.5}
@@ -1329,6 +1337,7 @@ $('shareLeave').onclick=()=>{
 };
 applyTheme();
 if(!S.aDate){const pp=PRESETS[S.pat];if(pp&&pp.seq&&TEAMS[S.pat]){const len=pp.seq.length,sp=len/TEAMS[S.pat];S.aIdx=(((-((S.team||1)-1)*sp)%len)+len)%len;S.aDate=REF;}else S.aDate=key(TY,TM,TD);}
+const UP_OLDUSER=!!S.name;
 renderAll();nativeSoon();
 if(S.cal)loadCloud().then(startSync).catch(cloudErr);
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
@@ -1341,6 +1350,29 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.a
     if(!old||Date.now()<skip)return;
     const b=document.getElementById('updBar');b.style.display='flex';
     document.getElementById('updX').onclick=e=>{e.preventDefault();e.stopPropagation();b.style.display='none';try{localStorage.setItem('updSkip',String(Date.now()+3*864e5))}catch(_){}};
+  }catch(e){}
+})();
+// 앱을 업데이트한 뒤 처음 켤 때 무엇이 바뀌었는지 가운데에 한 번만 보여 줍니다.
+// 앱 버전은 아이폰 1.0.5·안드로이드 1.0.2부터 NativeApp.ver()로 받습니다. 처음 설치한 사람에게는 안 보여요.
+const UP_NOTES={
+  '1.0.5':{img:'icons/xmas-icon.png',t:'크리스마스 아이콘이 됐어요',d:'홈 화면 아이콘이 크리스마스 옷을 입었어요.<br>1월 1일에 원래 모습으로 돌아와요.'},
+  '1.0.2':{img:'icons/xmas-icon.png',t:'크리스마스 아이콘이 됐어요',d:'홈 화면 아이콘이 크리스마스 옷을 입었어요.<br>1월 1일에 원래 모습으로 돌아와요.'}
+};
+(function(){
+  try{
+    if(!window.NativeApp||typeof NativeApp.ver!=='function')return;
+    const v=String(NativeApp.ver()||'');if(!v)return;
+    const last=localStorage.getItem('gw_appver');
+    localStorage.setItem('gw_appver',v);
+    const n=UP_NOTES[v];
+    if(last===v||!n||!UP_OLDUSER)return;
+    setTimeout(()=>{
+      const s=document.createElement('div');s.className='upS';
+      s.innerHTML='<div class="upB" role="dialog" aria-label="업데이트 안내"><img alt="" src="'+n.img+'"><h3>'+n.t+'</h3><p>'+n.d+'</p><button>확인</button></div>';
+      document.body.appendChild(s);requestAnimationFrame(()=>s.classList.add('on'));
+      const close=()=>{s.classList.remove('on');setTimeout(()=>s.remove(),180);};
+      s.querySelector('button').onclick=close;s.onclick=e=>{if(e.target===s)close();};
+    },600);
   }catch(e){}
 })();
 </script>
