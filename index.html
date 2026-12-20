@@ -758,7 +758,7 @@ function renderSetup(){
     const b=pill(t,i===S.aIdx,()=>{S.aIdx=i;S.aDate=key(TY,TM,TD);showFix=false;noteText='';setupOpen=false;save();renderAll();});
     b.textContent=(i+1)+'. '+t;ac.appendChild(b);
   });
-  document.getElementById('hint').textContent=p.none?'':p.weekday?'요일에 맞춰 자동으로 채워져요. (공휴일은 다음에 추가할게요)':
+  document.getElementById('hint').textContent=p.none?'':p.weekday?'요일에 맞춰 자동으로 채워져요.':
     seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':'선택한 팀 기준으로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
 }
 function renderCal(){
