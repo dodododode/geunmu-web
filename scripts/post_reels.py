@@ -165,8 +165,14 @@ def main():
             print(f"{item['id']} 이미 올라가 있어서 기록만 남김")
             return
     video_url = PAGES + item["video"]
+    extra = {}
+    # "trial": true 면 체험용 릴스(팔로워가 아닌 사람에게만 먼저 보임). 잘되면 인스타가 자동으로 일반 릴스로 전환.
+    # "trial": "MANUAL" 이면 전환은 인스타 앱에서 직접.
+    if item.get("trial"):
+        strategy = item["trial"] if isinstance(item["trial"], str) else "SS_PERFORMANCE"
+        extra["trial_params"] = json.dumps({"graduation_strategy": strategy})
     c = call("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=item["caption"],
-             share_to_feed="true", access_token=token)
+             share_to_feed="true", access_token=token, **extra)
     cid = c["id"]
     for _ in range(30):  # 최대 약 10분 대기
         time.sleep(20)
