@@ -2,9 +2,9 @@
   "account": {
     "username": "gyodae.woori",
     "followers": 247,
-    "following": 221,
-    "posts": 23,
-    "at": "2026-12-23T17:18:23.862Z"
+    "following": 222,
+    "posts": 24,
+    "at": "2026-12-23T22:00:50.940Z"
   },
   "daily": {
     "2026-12-14": {
@@ -139,15 +139,15 @@
     "2026-12-24": {
       "followers": 247,
       "followers_change": 1,
-      "reach": 34,
-      "views": 43,
+      "reach": 39,
+      "views": 48,
       "profile_views": 10,
       "profile_links_taps": 0,
       "accounts_engaged": 0,
       "range": "last_24h",
       "follows": 0,
       "unfollows": 0,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     }
   },
   "media": {
@@ -158,7 +158,7 @@
       "link": "https://www.instagram.com/reel/Dgn541jBfZ8/",
       "likes": 2,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 122,
       "reach": 117,
       "saved": 0,
@@ -174,7 +174,7 @@
       "link": "https://www.instagram.com/reel/DgqhCMBhq7R/",
       "likes": 2,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 60,
       "reach": 57,
       "saved": 0,
@@ -190,7 +190,7 @@
       "link": "https://www.instagram.com/reel/DgtBvCcstVh/",
       "likes": 4,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 78,
       "reach": 76,
       "saved": 0,
@@ -206,7 +206,7 @@
       "link": "https://www.instagram.com/reel/DgvmiYzOFLU/",
       "likes": 2,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 70,
       "reach": 72,
       "saved": 0,
@@ -222,7 +222,7 @@
       "link": "https://www.instagram.com/reel/DgyLUwrIJ_v/",
       "likes": 3,
       "comments": 3,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 98,
       "reach": 85,
       "saved": 0,
@@ -238,7 +238,7 @@
       "link": "https://www.instagram.com/reel/Dg0wH6yP3NX/",
       "likes": 5,
       "comments": 2,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 126,
       "reach": 111,
       "saved": 0,
@@ -254,7 +254,7 @@
       "link": "https://www.instagram.com/reel/Dg3U6xDor-R/",
       "likes": 1,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 61,
       "reach": 58,
       "saved": 0,
@@ -270,7 +270,7 @@
       "link": "https://www.instagram.com/reel/Dg55uXxhunS/",
       "likes": 0,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 118,
       "reach": 111,
       "saved": 0,
@@ -286,7 +286,7 @@
       "link": "https://www.instagram.com/reel/Dg8egFEg41c/",
       "likes": 0,
       "comments": 0,
-      "at": "2026-12-23T17:18:23.862Z",
+      "at": "2026-12-23T22:00:50.940Z",
       "views": 60,
       "reach": 55,
       "saved": 0,
@@ -309,7 +309,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2446,
       "avg_watch_sec": 2.4,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w3-15": {
       "media_id": "18126681737609713",
@@ -325,7 +325,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2220,
       "avg_watch_sec": 2.2,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w3-16": {
       "media_id": "18121593704153960",
@@ -341,7 +341,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2807,
       "avg_watch_sec": 2.8,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w3-17": {
       "media_id": "17954855514087683",
@@ -357,7 +357,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2710,
       "avg_watch_sec": 2.7,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w3-18": {
       "media_id": "18123584689807274",
@@ -373,7 +373,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2115,
       "avg_watch_sec": 2.1,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w3-19": {
       "media_id": "18442309060183134",
@@ -389,7 +389,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3182,
       "avg_watch_sec": 3.2,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w4-22a": {
       "media_id": "17994298202888824",
@@ -405,7 +405,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3419,
       "avg_watch_sec": 3.4,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w4-22b": {
       "media_id": "18145514791652051",
@@ -421,7 +421,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3316,
       "avg_watch_sec": 3.3,
-      "at": "2026-12-23T17:18:23.862Z"
+      "at": "2026-12-23T22:00:50.940Z"
     },
     "w4-23": {
       "media_id": "18136732219886143",
@@ -430,15 +430,31 @@
       "link": "https://www.instagram.com/reel/DhRE31uxdzV/",
       "likes": 0,
       "comments": 0,
-      "views": 34,
-      "reach": 28,
+      "views": 37,
+      "reach": 33,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3392,
-      "avg_watch_sec": 3.4,
-      "at": "2026-12-23T17:18:23.862Z"
+      "ig_reels_avg_watch_time": 3030,
+      "avg_watch_sec": 3,
+      "at": "2026-12-23T22:00:50.940Z"
+    },
+    "w4-24": {
+      "media_id": "18401300167163899",
+      "posted_at": "2026-12-24T07:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DhTpqyeBWVe/",
+      "likes": 0,
+      "comments": 0,
+      "views": 0,
+      "reach": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "avg_watch_sec": 0,
+      "at": "2026-12-23T22:00:50.940Z"
     }
   },
-  "updated_at": "2026-12-23T17:18:23.862Z"
+  "updated_at": "2026-12-23T22:00:50.940Z"
 }
