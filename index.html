@@ -145,6 +145,21 @@ input[type=search]:focus{border-color:var(--pri2)}
 .welcome{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
 .welcome.on{display:flex}
 .wbox{width:100%;max-width:360px;text-align:center}
+.welcome{overflow-y:auto}
+.welcome .wbox{margin:auto}
+.wq{font-size:26px;font-weight:700;line-height:1.35;color:var(--acc);margin-bottom:8px}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.wchips .ghost.sel{border-color:var(--pri);background:var(--soft);font-weight:700}
+.wchips .chip{min-height:44px}
+.cell .l.w3{font-size:10px;letter-spacing:-.08em}
+.cell .top:has(.w3){gap:2px}
+.wlist{display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:38vh;overflow-y:auto}
+.wlist .prow{flex:none;min-height:48px}
+.wnote{color:var(--sub);font-size:13px;line-height:1.6;margin:14px 0 0}
+.wfoot{margin-top:22px}
+.wseq{min-height:24px;margin:16px 0;color:var(--ink);font-size:15px;line-height:1.6}
+.wstore{display:block;text-decoration:none;text-align:center;margin-top:10px}
+html[data-theme=black] .wstore{color:#111}
 .wtitle{font-family:"Noto Sans KR",sans-serif;font-size:34px;color:var(--acc);margin-bottom:8px}
 .wsub{color:var(--sub);font-size:16px;line-height:1.6;margin:0 0 22px}
 .wbox input{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:18px;font-size:18px;text-align:center;font-family:inherit;color:var(--ink);background:var(--field);outline:none}
@@ -424,7 +439,39 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 </div></div>
 
 <div class="welcome" id="welcome">
-  <div class="wbox">
+  <div class="wbox" id="wInvite" style="display:none">
+    <div class="wq">초대를 받았어요</div>
+    <p class="wsub">앱에서 달력을 함께 볼 수 있어요.</p>
+    <div class="codebox" id="wCode"></div>
+    <a class="primary wstore" id="wIos" href="https://apps.apple.com/kr/app/id6840265360" target="_blank" rel="noopener">아이폰 앱 받기</a>
+    <a class="primary wstore" id="wAnd" href="https://play.google.com/store/apps/details?id=kr.geunmu.calendar" target="_blank" rel="noopener">안드로이드 앱 받기</a>
+    <p class="wnote">버튼을 누르면 초대 코드가 복사돼요.<br>앱을 열고 메뉴 → 공유에서 코드를 붙여넣어 주세요.</p>
+    <div class="wfoot"><button class="ghost sm" id="wWeb">앱 없이 여기서 보기</button></div>
+  </div>
+  <div class="wbox" id="wShift" style="display:none">
+    <div class="wq">어떤 근무를 하세요?</div>
+    <p class="wsub">직업이나 근무 이름으로 찾아보세요.</p>
+    <input id="wQ" type="search" autocomplete="off" placeholder="예) 간호사, 당비휴" aria-label="근무 찾기">
+    <div class="wchips" id="wJobs"></div>
+    <div class="wlist" id="wList"></div>
+    <div class="wfoot"><button class="ghost sm" id="wSkip">교대근무를 안 해요</button></div>
+    <p class="wnote">나중에 메뉴 → 근무 설정에서 바꿀 수 있어요.</p>
+  </div>
+  <div class="wbox" id="wMake" style="display:none">
+    <div class="wq">근무 순서대로 눌러 주세요</div>
+    <p class="wsub">되풀이되는 순서를 한 번만 만들면 돼요.</p>
+    <div class="wchips" id="wPills"></div>
+    <div class="wseq" id="wSeq"></div>
+    <button class="primary" id="wMakeOk" style="width:100%">다음</button>
+    <div class="wfoot"><button class="ghost sm" id="wUndo">하나 지우기</button><button class="ghost sm" id="wMakeBack">뒤로</button></div>
+  </div>
+  <div class="wbox" id="wToday" style="display:none">
+    <div class="wq">오늘은 어떤 근무예요?</div>
+    <p class="wsub" id="wTodaySeq"></p>
+    <div class="wchips" id="wDays"></div>
+    <div class="wfoot"><button class="ghost sm" id="wTodayBack">뒤로</button></div>
+  </div>
+  <div class="wbox" id="wNameBox">
     <div class="wtitle">교대하는우리</div>
     <p class="wsub">처음 오셨네요.<br>이름을 알려주세요.</p>
     <input id="wName" type="text" maxlength="10" placeholder="이름" autocomplete="off">
@@ -455,11 +502,13 @@ const TYPES={
 };
 const CODE={'당':'당직','비':'비번','휴':'휴무','주':'주간','야':'야간','근':'근무'};
 const codeOf=seq=>seq.map(t=>Object.keys(CODE).find(k=>CODE[k]===t)).join('');
+const FIRE=['소방관','소방공무원','소방대원','소방서','119'];
+const POLICE=['경찰관','경찰공무원','파출소','지구대','112'];
 const PRESETS={
-  'fire3':{seq:['당직','비번','휴무'],desc:'3일 주기',keys:['3교대','3조3교대','삼교대']},
-  'dbb':{seq:['당직','비번','비번'],desc:'3일 주기',keys:['3교대','3조3교대','삼교대']},
+  'fire3':{seq:['당직','비번','휴무'],desc:'3일 주기',keys:['3교대','3조3교대','삼교대'].concat(FIRE,POLICE)},
+  'dbb':{seq:['당직','비번','비번'],desc:'3일 주기',keys:['3교대','3조3교대','삼교대'].concat(FIRE,POLICE)},
   'dbbh':{seq:['당직','비번','비번','휴무'],desc:'4일 주기',keys:['4교대','4조','사교대']},
-  'jybh':{seq:['주간','야간','비번','휴무'],desc:'4일 주기',keys:['4교대','4조2교대','사교대']},
+  'jybh':{seq:['주간','야간','비번','휴무'],desc:'4일 주기',keys:['4교대','4조2교대','사교대'].concat(POLICE)},
   'two':{seq:['주간','야간','휴무','휴무'],desc:'2교대',keys:['2교대','이교대','2조2교대']},
   'three2':{seq:['주간','주간','야간','야간','휴무','휴무'],desc:'3조 2교대',keys:['3교대','3조2교대','삼교대']},
   'four3':{seq:['주간','주간','야간','야간','휴무','휴무','휴무','휴무'],desc:'4조 3교대',keys:['4교대','4조3교대','사교대']},
@@ -468,6 +517,19 @@ const PRESETS={
   'none':{none:true,name:'사용 안 함',desc:'일반 캘린더로 쓰기',keys:['없음','일반캘린더','사용안함','해제','끄기']}
 };
 for(const k in PRESETS){const p=PRESETS[k];if(p.seq)p.name=codeOf(p.seq);}
+// 데이·이브닝·나이트·오프는 저장할 때 원래 있던 근무(주간·근무·야간·휴무)로 적고, 화면에서만 이름을 바꿔 보여 줍니다.
+// 새 근무 이름을 그대로 저장하면 옛 화면을 켜 둔 상대방 달력이 멈출 수 있어서예요. 직접 만든 순서(custom)의 team 이 9면 이 이름을 씁니다.
+const DEN_TEAM=9;
+const DEN={'주간':'데이','근무':'이브닝','야간':'나이트','휴무':'오프'};
+const DEN_CODE={'데이':'주간','이브닝':'근무','나이트':'야간','오프':'휴무','D':'주간','E':'근무','N':'야간','O':'휴무','휴무':'휴무','휴':'휴무'};
+const DEN_SEL=['주간','근무','야간','휴무'];
+const DEN_KEYS=['간호사','간호조무사','병원','병동','데이','이브닝','나이트','오프','DEN','3교대','삼교대'];
+const DEN_ROWS=[
+  {name:'매달 바뀌는 근무',desc:'데이·이브닝·나이트를 날짜마다 골라요',make:false},
+  {name:'되풀이되는 근무',desc:'데이·이브닝·나이트 순서를 만들어요',make:true}
+];
+const isDen=P=>!!P&&P.pat==='custom'&&P.team===DEN_TEAM;
+const wordOf=(P,t)=>isDen(P)?(DEN[t]||t):t;
 const TEAMS={fire3:3,dbb:3,dbbh:4,jybh:4,two:2,three2:3,four3:4};
 const REF='2026-11-19'; // 1팀이 첫 번째 근무(당직 등)인 기준일. 실제와 다르면 이 날짜만 바꾸면 전체가 이동함
 let listOpen=false,showFix=false,setupOpen=false,noteText='';
@@ -550,11 +612,12 @@ function typeFor(P,y,m,d){
   return seq[((((P.aIdx||0)+diff)%len)+len)%len];
 }
 function typeOn(y,m,d){return typeFor(S,y,m,d);}
+const myWord=t=>wordOf(S,t);
 const OFF=new Set(['휴무','비번','연가']);
 // 공유달력에 있는 모든 사람(나 포함)의 그날 근무
 function teamOn(y,m,d){
-  const out=[{name:S.name||'나',t:typeOn(y,m,d),me:true}];
-  C.others.forEach(p=>out.push({name:p.name||'상대',t:typeFor(p,y,m,d)}));
+  const out=[{name:S.name||'나',t:typeOn(y,m,d),me:true,P:S}];
+  C.others.forEach(p=>out.push({name:p.name||'상대',t:typeFor(p,y,m,d),P:p}));
   return out;
 }
 function restCount(y,m,d){
@@ -571,14 +634,15 @@ function partnerLines(y,m,d){
   if(!C.others.length||!shared())return [];
   if(C.others.length===1){
     const t=typeFor(C.others[0],y,m,d);
-    return t?[{text:(C.others[0].name||'상대').slice(0,4)+' '+t,t:t}]:[];
+    return t?[{text:(C.others[0].name||'상대').slice(0,4)+' '+wordOf(C.others[0],t),t:t,P:C.others[0]}]:[];
   }
   const r=restCount(y,m,d);
   return r.total?[{text:(r.total-r.off)+'/'+r.total,t:r.off===r.total?'휴무':null}]:[];
 }
-function pill(t,on,cb){
+function pill(t,on,cb,P){
+  P=P||S;const c=t==='근무'&&isDen(P)?EVE:TYPES[t];
   const b=document.createElement('button');b.className='chip'+(on?' sel':'');
-  b.textContent=t;b.style.background=TYPES[t].bg;b.style.color=TYPES[t].fg;b.onclick=cb;return b;
+  b.textContent=wordOf(P,t);b.style.background=c.bg;b.style.color=c.fg;b.onclick=cb;return b;
 }
 function renderHero(){
   const dn=['일','월','화','수','목','금','토'];
@@ -590,14 +654,14 @@ function renderHero(){
   const t2=typeOn(d2.getFullYear(),d2.getMonth(),d2.getDate());
   const et=evsOn(key(TY,TM,TD));
   add((TM+1)+'월 '+TD+'일 '+dn[today.getDay()]+'요일  ');
-  if(t0)add('오늘 '+t0,lblColor(t0),true);
+  if(t0)add('오늘 '+myWord(t0),lblColor(t0,S),true);
   if(et.length)add('  ·  일정 '+et.length+'개 ('+et.slice(0,2).map(e=>e.title).join(', ')+(et.length>2?' 외':'')+')');
 }
 
 
-function fmtSeq(seq){
+function fmtSeq(seq,P){
   const out=[];
-  for(let i=0;i<seq.length;){let j=i;while(j<seq.length&&seq[j]===seq[i])j++;out.push(seq[i]+(j-i>1?'×'+(j-i):''));i=j;}
+  for(let i=0;i<seq.length;){let j=i;while(j<seq.length&&seq[j]===seq[i])j++;out.push(wordOf(P,seq[i])+(j-i>1?'×'+(j-i):''));i=j;}
   return out.join(' → ');
 }
 function parseText(raw){
@@ -606,6 +670,16 @@ function parseText(raw){
   const rep=(t,a,b)=>Array(a).fill(t).concat(Array(b).fill('휴무'));
   if(/^야간전담(근무)?$/.test(q))return {seq:rep('야간',5,2),note:'야간 5일 → 휴무 2일로 만들었어요. 다르면 "야간5휴무3"처럼 다시 적어 주세요.'};
   if(/^주간전담(근무)?$/.test(q))return {seq:rep('주간',5,2),note:'주간 5일 → 휴무 2일로 만들었어요. 다르면 "주간5휴무3"처럼 다시 적어 주세요.'};
+  // 데이·이브닝·나이트·오프 (D·E·N·O로 적어도 돼요)
+  const dq=q.toUpperCase();
+  if(/^((데이|이브닝|나이트|오프|휴무|휴|[DENO])(\d{1,2})?)+$/.test(dq)&&/데이|이브닝|나이트|오프|[DENO]/.test(dq)){
+    const seq=[];
+    for(const m of dq.matchAll(/(데이|이브닝|나이트|오프|휴무|휴|[DENO])(\d{1,2})?/g)){
+      const n=m[2]?parseInt(m[2],10):1;if(n<1||n>14)return null;
+      for(let k=0;k<n;k++)seq.push(DEN_CODE[m[1]]);
+    }
+    return seq.length<2||seq.length>28?null:{seq,den:true};
+  }
   const re=/(당직|비번|휴무|주간|야간|근무|당|비|휴|주|야|근)(\d{1,2})?/y;
   const seq=[];let i=0;
   while(i<q.length){
@@ -636,7 +710,12 @@ function curTheme(){
 function setTheme(id){if(shared())S.cal.theme=id;else S.theme=id;}
 function applyTheme(){document.documentElement.setAttribute('data-theme',curTheme());}
 const DK={'당직':'#ff8fab','비번':'#6fd9a6','휴무':'#6fd9a6','주간':'#f2c14e','야간':'#b49cff','근무':'#f2c14e','연가':'#ff9ed2','교환':'#5fd3cc'};
-function lblColor(t){return curTheme()==='black'?(DK[t]||'#fff'):TYPES[t].fg;}
+const EVE={bg:'#ffe5cc',fg:'#b5560f',dk:'#ffa766'}; // 이브닝
+function lblColor(t,P){
+  const black=curTheme()==='black';
+  if(t==='근무'&&isDen(P))return black?EVE.dk:EVE.fg;
+  return black?(DK[t]||'#fff'):((TYPES[t]||{}).fg||'var(--ink2)'); // 모르는 근무가 와도 달력이 멈추지 않게
+}
 function renderThemes(){
   const box=document.getElementById('themeList');box.innerHTML='';
   document.getElementById('themeDesc').textContent=shared()?('"'+(S.cal.name||'우리')+'" 공유달력에 쓸 테마예요. 내 화면에만 적용돼요.'):(S.cals.length?'개인달력에 쓸 테마예요. 공유달력 테마는 공유달력 화면에서 따로 골라요.':'마음에 드는 분위기를 골라 보세요');
@@ -661,7 +740,7 @@ function renderTitle(){
   h.textContent=titleText()||'교대하는우리';
   h.className='';
   document.title=titleText()||'교대하는우리';
-  document.getElementById('welcome').classList.toggle('on',!S.name);
+  renderWelcome();
   // 달력 고르기: 공유달력이 1개면 "개인|공유" 버튼, 2개 이상이면 제목 옆 선택 상자
   const sg=document.getElementById('viewSeg'),sel=document.getElementById('viewSel');
   sg.style.display=S.cals.length===1?'flex':'none';sel.style.display=S.cals.length>1?'block':'none';
@@ -677,6 +756,81 @@ function renderTitle(){
     sel.onchange=()=>{if(sel.value==='me'){S.view='me';save();renderAll();}else{const c=S.cals.find(x=>x.id===sel.value);if(c)pickCal(c);}};
   }
 }
+// ---------- 처음 켠 화면: (초대) → 이름 → 근무 → 오늘 근무 ----------
+// S.ask 는 이름을 새로 넣은 사람에게만 생기고, 근무를 고르거나 건너뛰면 없어집니다. 전부터 쓰던 사람에게는 묻지 않아요.
+const W={step:'shift',web:false,p:null};   // p: 고르는 중인 근무 {pat,team,custom}
+const wEl=id=>document.getElementById(id);
+const W_JOBS=['간호사','소방관','경찰','2교대','3교대','4교대','주5일'];
+function inviteOn(){return !S.name&&!!pendingJoin&&!window.NativeApp&&!W.web;}
+function renderWelcome(){
+  const on=!S.name||!!S.ask;
+  wEl('welcome').classList.toggle('on',on);
+  if(!on)return;
+  const now=inviteOn()?'wInvite':!S.name?'wNameBox':{shift:'wShift',make:'wMake',today:'wToday'}[W.step];
+  ['wInvite','wNameBox','wShift','wMake','wToday'].forEach(id=>{const d=id===now?'':'none';if(wEl(id).style.display!==d)wEl(id).style.display=d;});
+  if(now==='wInvite'){
+    wEl('wCode').textContent=pendingJoin;
+    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+    wEl('wIos').style.display=and?'none':'';wEl('wAnd').style.display=ios?'none':'';
+  }else if(now==='wShift')renderWList();
+  else if(now==='wMake')renderWMake();
+  else if(now==='wToday')renderWToday();
+}
+function wGo(step){W.step=step;renderWelcome();wEl('welcome').scrollTop=0;}
+function wDone(){delete S.ask;W.step='shift';W.p=null;save();renderAll();window.scrollTo(0,0);}
+function renderWList(){
+  const raw=wEl('wQ').value.trim();
+  const jobs=wEl('wJobs');jobs.innerHTML='';
+  W_JOBS.forEach(j=>{const b=document.createElement('button');b.className='ghost sm'+(raw===j?' sel':'');b.textContent=j;b.onclick=()=>{wEl('wQ').value=j;wEl('wQ').blur();renderWList();wEl('wList').scrollTop=0;};jobs.appendChild(b);});
+  const list=wEl('wList');list.innerHTML='';if(!raw)return;
+  const add=(title,desc,fn)=>{const b=document.createElement('button');b.className='prow';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=title;b.lastChild.textContent=desc;b.onclick=fn;list.appendChild(b);};
+  const choose=(p,step)=>{W.p=p;W.back='shift';wGo(step);};
+  const f=findShifts(raw),q=raw.replace(/\s+/g,'');
+  const parsed=f.keys.some(k=>PRESETS[k].seq&&PRESETS[k].name===q)?null:parseText(raw);
+  if(parsed){const p={pat:'custom',team:parsed.den?DEN_TEAM:1,custom:parsed.seq};add('이 순서로 만들기',fmtSeq(parsed.seq,p),()=>choose(p,'today'));}
+  if(f.den)DEN_ROWS.forEach(d=>add(d.name,d.desc,()=>{
+    if(d.make)choose({pat:'custom',team:DEN_TEAM,custom:[]},'make');
+    else{setCustom([],true);noteText=DEN_FREE_NOTE;wDone();}
+  }));
+  f.keys.forEach(k=>{
+    const pr=PRESETS[k];
+    if(pr.seq)add(pr.name,fmtSeq(pr.seq),()=>choose({pat:k,team:0,custom:[]},'today'));
+    else if(pr.weekday)add(pr.name,pr.desc,()=>{pick(k,1);wDone();});
+  });
+  add('직접 만들기',list.children.length?'여기에 없으면 순서대로 눌러 만들어요':'찾는 근무가 없어요. 순서대로 눌러 만들어요',()=>choose({pat:'custom',team:1,custom:[]},'make'));
+}
+function renderWMake(){
+  const box=wEl('wPills'),p=W.p;box.innerHTML='';
+  (isDen(p)?DEN_SEL:SEL_TYPES).forEach(t=>box.appendChild(pill(t,false,()=>{if(p.custom.length<28)p.custom.push(t);renderWMake();},p)));
+  wEl('wSeq').textContent=p.custom.length?fmtSeq(p.custom,p):'예) '+(isDen(p)?'데이×2 → 이브닝×2 → 나이트×2 → 오프×2':'주간×2 → 야간×2 → 휴무×2');
+  wEl('wSeq').style.color=p.custom.length?'':'var(--sub)';
+  wEl('wMakeOk').style.opacity=p.custom.length>1?1:.4;wEl('wMakeOk').disabled=p.custom.length<2;
+  wEl('wUndo').disabled=!p.custom.length;
+}
+function renderWToday(){
+  const p=W.p,seq=p.pat==='custom'?p.custom:PRESETS[p.pat].seq;
+  wEl('wTodaySeq').textContent=fmtSeq(seq,p);
+  const box=wEl('wDays');box.innerHTML='';
+  // 같은 근무가 이어지면 "주간 1일째", "주간 2일째"로 나눠 묻습니다.
+  const names=seq.map((t,i)=>{let a=i,b=i;while(a>0&&seq[a-1]===t)a--;while(b<seq.length-1&&seq[b+1]===t)b++;return wordOf(p,t)+(b>a?' '+(i-a+1)+'일째':'');});
+  seq.forEach((t,i)=>{
+    const b=pill(t,false,()=>{
+      if(p.pat==='custom')setCustom(p.custom,isDen(p),i);
+      else{S.pat=p.pat;S.team=0;S.aIdx=i;S.aDate=key(TY,TM,TD);} // 팀 번호는 실제 조와 다를 수 있어 정하지 않습니다.
+      wDone();
+    },p);
+    b.textContent=(names.indexOf(names[i])!==names.lastIndexOf(names[i])?(i+1)+'. ':'')+names[i];box.appendChild(b);
+  });
+}
+wEl('wQ').oninput=renderWList;
+wEl('wQ').onkeydown=e=>{if(e.key==='Enter')wEl('wQ').blur();};
+wEl('wSkip').onclick=()=>{pick('none',1);wDone();};
+wEl('wUndo').onclick=()=>{W.p.custom.pop();renderWMake();};
+wEl('wMakeOk').onclick=()=>{if(W.p.custom.length>1){W.back='make';wGo('today');}};
+wEl('wMakeBack').onclick=()=>wGo('shift');
+wEl('wTodayBack').onclick=()=>wGo(W.back||'shift');
+wEl('wWeb').onclick=()=>{W.web=true;renderWelcome();};
+['wIos','wAnd'].forEach(id=>wEl(id).onclick=()=>{copyText(pendingJoin);});
 function openName(){
   document.getElementById('nameIn').value=shared()?(S.cal.name||'우리'):(S.name||'');
   document.getElementById('nameIn').placeholder=shared()?'예) 우리, 가족, 3팀':'내 이름 (예: 지아)';
@@ -689,16 +843,33 @@ function closeName(){document.getElementById('nameSheet').classList.remove('on')
 function curName(){
   const p=PRESETS[S.pat];
   if(p.none)return '교대근무 설정';
+  if(isDen(S))return S.custom.length&&S.custom.length<=8?S.custom.map(t=>'DENO'[DEN_SEL.indexOf(t)]).join(''):'데이·이브닝·나이트';
   if(p.custom&&S.custom.length)return S.custom.length<=6?codeOf(S.custom):'내 패턴';
-  return TEAMS[S.pat]?p.name+' ('+S.team+'팀)':p.name;
+  return TEAMS[S.pat]&&S.team?p.name+' ('+S.team+'팀)':p.name;
 }
 function openSetup(fix){
   setupOpen=true;if(fix)showFix=true;renderAll();
   if(!fix){const qi=document.getElementById('patQ');qi.focus();}
 }
 function closeSetup(){setupOpen=false;listOpen=false;showFix=false;const qi=document.getElementById('patQ');qi.value='';qi.blur();renderAll();}
-function seqText(){const p=PRESETS[S.pat];if(p.none)return '';if(p.weekday)return '월~금 근무, 주말 휴무';const q=seqOf();return q.length?fmtSeq(q):'(순서를 추가해 주세요)';}
+function seqText(){const p=PRESETS[S.pat];if(p.none)return '';if(p.weekday)return '월~금 근무, 주말 휴무';const q=seqOf();return q.length?fmtSeq(q,S):isDen(S)?'날짜를 눌러 골라요':'(순서를 추가해 주세요)';}
+// 검색어에 맞는 근무 찾기. 붙여 쓴 말로 먼저 찾고, 없으면 "간호사 3교대"처럼 띄어 쓴 말이 모두 들어 있는 것을 찾습니다.
+function findShifts(raw){
+  const q=raw.replace(/\s+/g,'').toUpperCase(),words=raw.toUpperCase().split(/\s+/).filter(Boolean);
+  const hay=l=>l.join(' ').replace(/\s+/g,'').toUpperCase();
+  const all=Object.keys(PRESETS).map(k=>({k,h:hay([PRESETS[k].name,PRESETS[k].desc].concat(PRESETS[k].keys||[]))}));
+  const denH=hay(DEN_KEYS);
+  const run=ok=>({keys:all.filter(x=>ok(x.h)).map(x=>x.k),den:!!q&&ok(denH)});
+  let f=run(h=>h.includes(q));
+  if(!f.keys.length&&!f.den&&words.length>1)f=run(h=>words.every(w=>h.includes(w)));
+  if(/^(경찰|파출소|지구대)/.test(q))f.keys.sort((a,b)=>(b==='jybh')-(a==='jybh')); // 경찰은 4조 2교대를 먼저
+  return f;
+}
+// 직접 만든 순서로 바꾸기 (den: 데이·이브닝·나이트·오프로 부르기)
+function setCustom(seq,den,idx){S.pat='custom';S.team=den?DEN_TEAM:1;S.custom=seq;S.aIdx=idx||0;S.aDate=key(TY,TM,TD);}
+const DEN_FREE_NOTE='날짜를 누르고 "바꾸기"에서 그날 근무를 골라 주세요.';
 function pick(k,t){
+  if(k==='custom'&&isDen(S))S.custom=[];
   S.pat=k;S.team=t||1;const p=PRESETS[k];
   if(p.seq){const len=p.seq.length,sp=len/TEAMS[k];S.aIdx=(((-(S.team-1)*sp)%len)+len)%len;S.aDate=REF;}
   else{S.aIdx=0;S.aDate=key(TY,TM,TD);}
@@ -707,34 +878,39 @@ function pick(k,t){
   save();renderAll();
 }
 function renderPicker(){
-  const q=document.getElementById('patQ').value.replace(/\s+/g,'');
+  const raw=document.getElementById('patQ').value.trim();
+  const q=raw.replace(/\s+/g,'');
   const p=PRESETS[S.pat];
   const nm=p.none?'일반 캘린더':curName();
   const cur=document.getElementById('curPat');
   cur.innerHTML='<b></b> <span></span> ';
   cur.children[0].textContent=nm;cur.children[1].textContent=p.none?'교대근무라면 위 검색창에서 근무 패턴을 골라 주세요':seqText();
-  if(!p.weekday&&!p.none){const f=document.createElement('button');f.className='ghost sm';f.textContent=showFix?'닫기':'오늘 근무가 달라요';f.onclick=()=>{showFix=!showFix;renderAll();};cur.appendChild(f);}
+  if(!p.weekday&&!p.none&&!(isDen(S)&&!S.custom.length)){const f=document.createElement('button');f.className='ghost sm';f.textContent=showFix?'닫기':'오늘 근무가 달라요';f.onclick=()=>{showFix=!showFix;renderAll();};cur.appendChild(f);}
   const list=document.getElementById('patList');list.innerHTML='';
   list.style.display=listOpen?'flex':'none';
   if(!listOpen)return;
   const add=(cls,title,desc,fn)=>{const b=document.createElement('button');b.className='prow '+cls;b.innerHTML='<b></b><span></span>';b.firstChild.textContent=title;b.lastChild.textContent=desc;b.onclick=fn;list.appendChild(b);};
   const exact=Object.keys(PRESETS).some(k=>PRESETS[k].seq&&PRESETS[k].name===q);
-  const raw=document.getElementById('patQ').value.trim();
   const parsed=raw&&!exact?parseText(raw):null;
   if(parsed){
-    add('make','"'+raw+'" 로 만들기',fmtSeq(parsed.seq)+(parsed.note?' · '+parsed.note:''),()=>{S.pat='custom';S.custom=parsed.seq;S.aIdx=0;S.aDate=key(TY,TM,TD);showFix=false;listOpen=false;setupOpen=false;noteText='오늘은 첫 번째 근무('+parsed.seq[0]+')로 맞췄어요.'+(parsed.note?' '+parsed.note:'');document.getElementById('patQ').value='';document.getElementById('patQ').blur();save();renderAll();});
+    add('make','"'+raw+'" 로 만들기',fmtSeq(parsed.seq,parsed.den?{pat:'custom',team:DEN_TEAM}:null)+(parsed.note?' · '+parsed.note:''),()=>{setCustom(parsed.seq,parsed.den);showFix=false;listOpen=false;setupOpen=false;noteText='오늘은 첫 번째 근무('+myWord(parsed.seq[0])+')로 맞췄어요.'+(parsed.note?' '+parsed.note:'');document.getElementById('patQ').value='';document.getElementById('patQ').blur();save();renderAll();});
   }
   let n=0;
-  for(const k in PRESETS){
+  const found=findShifts(raw);
+  if(found.den)DEN_ROWS.forEach(d=>{
+    add(isDen(S)&&d.make===!!S.custom.length?'sel':'',d.name,d.desc,()=>{
+      setCustom(d.make&&isDen(S)?S.custom:[],true);showFix=false;listOpen=false;setupOpen=d.make;noteText=d.make?'':DEN_FREE_NOTE;
+      const qi=document.getElementById('patQ');qi.value='';qi.blur();save();renderAll();
+    });n++;
+  });
+  for(const k of found.keys){
     const pr=PRESETS[k];
-    const hay=[pr.name,pr.desc].concat(pr.keys||[]).join(' ').replace(/\s+/g,'');
-    if(q&&!hay.includes(q))continue;
     if(TEAMS[k]){
       for(let t=1;t<=TEAMS[k];t++){
         add(k===S.pat&&t===S.team?'sel':'',pr.name+' ('+t+'팀)',pr.seq.join(' ')+' · '+pr.desc,()=>pick(k,t));n++;
       }
     }else{
-      add(k===S.pat?'sel':'',pr.name,pr.desc,()=>pick(k,1));n++;
+      add(k===S.pat&&!isDen(S)?'sel':'',pr.name,pr.desc,()=>pick(k,1));n++;
     }
   }
   if(!n&&!list.children.length){const e=document.createElement('div');e.className='hint';e.textContent='이 근무는 이해하지 못했어요. 이렇게 적어 보세요: 야간전담 · 주간2 야간2 휴무2 · 당직 비번 휴무 · 당비비휴 (당=당직, 비=비번, 휴=휴무, 주=주간, 야=야간)';list.appendChild(e);}
@@ -757,17 +933,17 @@ function renderSetup(){
   document.getElementById('anchorBox').style.display=(!p.weekday&&!p.none&&(p.custom||showFix))?'block':'none';
   if(p.custom){
     const add=document.getElementById('customAdd');add.innerHTML='';
-    SEL_TYPES.forEach(t=>add.appendChild(pill(t,false,()=>{S.custom.push(t);S.aIdx=0;save();renderAll();})));
-    document.getElementById('customSeq').textContent=S.custom.length?fmtSeq(S.custom):'(비어 있어요)';
+    (isDen(S)?DEN_SEL:SEL_TYPES).forEach(t=>add.appendChild(pill(t,false,()=>{S.custom.push(t);S.aIdx=0;save();renderAll();})));
+    document.getElementById('customSeq').textContent=S.custom.length?fmtSeq(S.custom,S):'(비어 있어요)';
   }
   const ac=document.getElementById('anchorChips');ac.innerHTML='';
   const seq=seqOf();
   seq.forEach((t,i)=>{
     const b=pill(t,i===S.aIdx,()=>{S.aIdx=i;S.aDate=key(TY,TM,TD);showFix=false;noteText='';setupOpen=false;save();renderAll();});
-    b.textContent=(i+1)+'. '+t;ac.appendChild(b);
+    b.textContent=(i+1)+'. '+myWord(t);ac.appendChild(b);
   });
   document.getElementById('hint').textContent=p.none?'':p.weekday?'요일에 맞춰 자동으로 채워져요. (공휴일은 다음에 추가할게요)':
-    seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':'선택한 팀 기준으로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
+    seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':S.team?'선택한 팀 기준으로 자동으로 채워져요.':'고른 근무로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
 }
 function renderCal(){
   document.getElementById('title').textContent=vy+'년 '+(vm+1)+'월';
@@ -787,11 +963,11 @@ function renderCal(){
     const hol=HOL[k];
     if(w===0||hol)n.style.color='var(--sun)';else if(w===6)n.style.color='var(--sat)';
     const l=document.createElement('span');l.className='l';
-    if(t){l.textContent=t;l.style.color=lblColor(t);used.add(t);}
+    if(t){l.textContent=myWord(t);if(l.textContent.length>2)l.classList.add('w3');l.style.color=lblColor(t,S);used.add(t);}
     top.appendChild(n);top.appendChild(l);c.appendChild(top);
     if(hol){const he=document.createElement('div');he.className='hl';he.textContent=hol;c.appendChild(he);}
     const bo=bothOff(vy,vm,d);
-    partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;pe.style.color=pl.t?lblColor(pl.t):'var(--sub)';c.appendChild(pe);});
+    partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;pe.style.color=pl.t?lblColor(pl.t,pl.P):'var(--sub)';c.appendChild(pe);});
     if(bo)c.classList.add('both');
     const evs=evsOn(k);
     if(evs.length){
@@ -932,7 +1108,7 @@ function renderSheet(){
     ts.style.display='block';
     const tm=teamOn(y,m-1,d);const r=restCount(y,m-1,d);
     const hd=document.createElement('div');hd.textContent='함께 쓰는 사람'+(r.total&&C.others.length>1?' · 일하는 사람 '+(r.total-r.off)+'/'+r.total:'');hd.style.marginBottom='6px';ts.appendChild(hd);
-    tm.forEach(p=>{const row=document.createElement('div');row.className='teamrow';const a=document.createElement('span');a.textContent=p.name+(p.me?' (나)':'');const b=document.createElement('b');b.textContent=p.t||'근무 설정 없음';if(p.t)b.style.color=lblColor(p.t);else{b.style.fontWeight='400';b.style.color='var(--sub)';}row.appendChild(a);row.appendChild(b);ts.appendChild(row);});
+    tm.forEach(p=>{const row=document.createElement('div');row.className='teamrow';const a=document.createElement('span');a.textContent=p.name+(p.me?' (나)':'');const b=document.createElement('b');b.textContent=p.t?wordOf(p.P,p.t):'근무 설정 없음';if(p.t)b.style.color=lblColor(p.t,p.P);else{b.style.fontWeight='400';b.style.color='var(--sub)';}row.appendChild(a);row.appendChild(b);ts.appendChild(row);});
   }else ts.style.display='none';
   // 근무 영역
   const sec=document.getElementById('shiftSec');
@@ -940,11 +1116,11 @@ function renderSheet(){
   else{
     sec.style.display='block';
     const now=typeOn(y,m-1,d);
-    document.getElementById('shiftNow').textContent=now||'없음';document.getElementById('shiftNow').style.color=now?lblColor(now):'';
+    document.getElementById('shiftNow').textContent=now?myWord(now):'없음';document.getElementById('shiftNow').style.color=now?lblColor(now,S):'';
     document.getElementById('shiftToggle').textContent=shiftOpen?'접기':'바꾸기';
     document.getElementById('shiftBox').style.display=shiftOpen?'block':'none';
     const ch=document.getElementById('sheetChips');ch.innerHTML='';
-    OVR_TYPES.forEach(t=>ch.appendChild(pill(t,t===now,()=>{S.ovr[cur]=t;save();closeSheet();renderAll();})));
+    (isDen(S)?DEN_SEL.concat('연가','교환'):OVR_TYPES).forEach(t=>ch.appendChild(pill(t,t===now,()=>{S.ovr[cur]=t;save();closeSheet();renderAll();})));
     document.getElementById('sheetReset').style.display=S.ovr[cur]?'inline-block':'none';
   }
   // 일정 목록
@@ -1036,7 +1212,7 @@ document.getElementById('themeBtn').onclick=()=>{renderThemes();document.getElem
 document.getElementById('themeClose').onclick=()=>document.getElementById('themeSheet').classList.remove('on');
 document.getElementById('themeSheet').onclick=e=>{if(e.target.id==='themeSheet')document.getElementById('themeSheet').classList.remove('on');};
 document.getElementById('wName').oninput=()=>{const v=document.getElementById('wName').value.trim();document.getElementById('wPrev').textContent=v?v+'의 근무달력':'\u00a0';document.getElementById('wStart').style.opacity=v?1:.72;};
-const startApp=()=>{const v=document.getElementById('wName').value.trim();if(!v){document.getElementById('wName').focus();return;}S.name=v;save();renderAll();};
+const startApp=()=>{const v=document.getElementById('wName').value.trim();if(!v){document.getElementById('wName').focus();return;}document.getElementById('wName').blur();S.name=v;S.ask=true;save();renderAll();};
 document.getElementById('wStart').onclick=startApp;
 document.getElementById('wName').onkeydown=e=>{if(e.key==='Enter')startApp();};
 document.getElementById('nameIn').oninput=updPrev;
@@ -1087,7 +1263,9 @@ document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet
 
 // ---------- 공유 (Firebase) ----------
 let pendingJoin=null;
-try{const u=new URL(location.href);const j=u.searchParams.get('join');if(j){pendingJoin=j.toUpperCase().replace(/[^A-Z0-9]/g,'');u.searchParams.delete('join');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}}catch(e){}
+try{const u=new URL(location.href);const j=u.searchParams.get('join');if(j){pendingJoin=j.toUpperCase().replace(/[^A-Z0-9]/g,'');}}catch(e){}
+// 주소의 초대 코드는 참여 화면을 열 때 지웁니다. (스토어에 다녀오는 사이 화면이 새로 열려도 초대가 남아 있게)
+function dropJoin(){try{const u=new URL(location.href);u.searchParams.delete('join');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}catch(e){}}
 function errText(e){
   const c=(e&&e.code)||'';
   if(c==='not-found')return '코드를 찾을 수 없어요. 다시 확인해 주세요.';
@@ -1141,7 +1319,8 @@ $('shareAdd').onclick=()=>{addOpen=true;renderShare();};
 function openShare(){addOpen=false;shareMsg('');$('qrBox').style.display='none';renderShare();$('shareSheet').classList.add('on');}
 function maybeOpenPending(){
   if(!pendingJoin)return;
-  if(!S.name)return;
+  if(!S.name||S.ask)return;
+  dropJoin();
   const had=S.cals.find(c=>c.code===pendingJoin);
   if(had){pendingJoin=null;pickCal(had);return;}
   $('joinCode').value=pendingJoin;pendingJoin=null;openShare();addOpen=true;renderShare();
