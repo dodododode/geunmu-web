@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="교대하는우리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--both:rgba(255,143,171,.2);--ink:#4a3f4f;--ink2:#5a4d60;--sub:#7a6c82;--pri:#ff8fab;--pri2:#ffb3c7;--acc:#d94f78;--card:#ffffffd9;--line:#f3e6ee;--soft:#fff7fa;--field:#fff;--sheet:#fff;--cell:#ffffffb8;--shadow:rgba(217,120,160,.14);--glow:rgba(255,143,171,.4);--scrim:rgba(80,50,90,.35);
   --bg:linear-gradient(170deg,#fff3f6 0%,#f6f0ff 55%,#eef7ff 100%);--btn:linear-gradient(135deg,#ff9bb6,#c9a8ff)}
@@ -147,19 +147,8 @@ input[type=search]:focus{border-color:var(--pri2)}
 .wbox{width:100%;max-width:360px;text-align:center}
 .welcome{overflow-y:auto}
 .welcome .wbox{margin:auto}
-.wq{font-size:26px;font-weight:700;line-height:1.35;color:var(--acc);margin-bottom:8px}
-.wchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.wchips .ghost.sel{border-color:var(--pri);background:var(--soft);font-weight:700}
-.wchips .chip{min-height:44px}
 .cell .l.w3{font-size:10px;letter-spacing:-.08em}
 .cell .top:has(.w3){gap:2px}
-.wlist{display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:38vh;overflow-y:auto}
-.wlist .prow{flex:none;min-height:48px}
-.wnote{color:var(--sub);font-size:13px;line-height:1.6;margin:14px 0 0}
-.wfoot{margin-top:22px}
-.wseq{min-height:24px;margin:16px 0;color:var(--ink);font-size:15px;line-height:1.6}
-.wstore{display:block;text-decoration:none;text-align:center;margin-top:10px}
-html[data-theme=black] .wstore{color:#111}
 .wtitle{font-family:"Noto Sans KR",sans-serif;font-size:34px;color:var(--acc);margin-bottom:8px}
 .wsub{color:var(--sub);font-size:16px;line-height:1.6;margin:0 0 22px}
 .wbox input{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:18px;font-size:18px;text-align:center;font-family:inherit;color:var(--ink);background:var(--field);outline:none}
@@ -296,6 +285,43 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 .updbar .t{flex:1}.updbar b{color:var(--acc);font-weight:700;white-space:nowrap}
 .updbar .x{border:0;background:none;color:var(--sub);font-size:18px;line-height:1;padding:4px 6px;margin:-4px -4px -4px 0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.updbar{animation:none}}
+/* ---------- 처음 켠 화면: 앱 아이콘의 해(노랑)와 달(보라) 색 ---------- */
+#welcome{--ink:#4a3b32;--sub:#7b6a5e;--acc:#4a3b32;--pri:#7d83d9;--pri2:#b9bcf0;--field:#fff;--soft:#efeefd;--btn:#666cc8;--lift:0 1px 2px rgba(90,70,110,.05),0 6px 18px rgba(90,70,110,.09);
+  background:linear-gradient(180deg,#fff 0%,#fff9ee 48%,#f1effd 100%)}
+.wtitle,.wq,.wprev,#wCode{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;-webkit-text-stroke:.45px currentColor}
+.wart{display:block;width:112px;height:80px;margin:0 auto 18px}
+.wicon{display:block;width:84px;height:84px;border-radius:22px;margin:0 auto 20px;box-shadow:var(--lift)}
+.wtitle{font-size:32px;letter-spacing:-.01em}
+.wq{font-size:27px;line-height:1.35;color:var(--ink);margin-bottom:8px}
+#welcome .wsub{margin-bottom:26px}
+#welcome input{border:2px solid transparent;border-radius:22px;padding:16px 18px;box-shadow:var(--lift);-webkit-appearance:none;appearance:none}
+#welcome input:focus{border-color:var(--pri2)}
+#welcome input::placeholder{color:#a3958b}
+#welcome .primary{min-height:54px;box-shadow:0 8px 20px rgba(102,108,200,.26);transition:transform .12s}
+#welcome .primary:active,.wchips button:active{transform:scale(.97)}
+#welcome .primary:disabled{box-shadow:none}
+.wchips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.wchips .ghost{border:none;margin:0;padding:10px 18px;min-height:44px;font-size:15px;box-shadow:var(--lift);transition:transform .12s,background .18s}
+.wchips .ghost.sel{background:#dfe0fa;color:#43489c;font-weight:700}
+.wchips .chip{min-height:48px;padding:10px 17px;font-size:16px;font-weight:500}
+.wlist{display:flex;flex-direction:column;gap:10px;margin:12px -12px 0;padding:8px 12px 0;max-height:none;overflow:visible}
+.wlist .prow{flex:none;flex-direction:column;align-items:flex-start;gap:7px;padding:14px 18px;min-height:56px;border:none;border-radius:20px;box-shadow:var(--lift);animation:rise .24s ease-out both}
+.wlist .prow b{font-size:16px}
+.wlist .prow span{font-size:13px;line-height:1.5}
+.minis{display:flex;flex-wrap:wrap;gap:5px}
+.minis i{font-style:normal;font-size:12.5px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px}
+.wnote{color:var(--sub);font-size:13.5px;line-height:1.65;margin:16px 0 0}
+.wfoot{margin-top:24px}
+.wfoot .ghost,#wRestore{border:none;background:transparent;color:var(--sub);font-size:14.5px;min-height:44px}
+.wseq{display:flex;align-items:center;justify-content:center;min-height:64px;margin:20px 0;color:var(--sub);font-size:14px;line-height:1.6}
+.wseq .minis{justify-content:center}
+.wdays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wdays.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wdays .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 4px;border-radius:22px;font-size:18px;font-weight:700}
+.wdays .chip small{font-size:13px;font-weight:500}
+.wstore{display:block;text-decoration:none;text-align:center;margin-top:12px;line-height:26px}
+#welcome #wCode{border:none;border-radius:22px;padding:18px 6px;margin:0 0 16px;font-weight:400;box-shadow:var(--lift)}
+@media (prefers-reduced-motion:reduce){.wlist .prow{animation:none}}
 </style>
 </head>
 <body>
@@ -440,6 +466,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 
 <div class="welcome" id="welcome">
   <div class="wbox" id="wInvite" style="display:none">
+    <img class="wicon" src="icons/icon-192.png" alt="">
     <div class="wq">초대를 받았어요</div>
     <p class="wsub">앱에서 달력을 함께 볼 수 있어요.</p>
     <div class="codebox" id="wCode"></div>
@@ -467,11 +494,12 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   </div>
   <div class="wbox" id="wToday" style="display:none">
     <div class="wq">오늘은 어떤 근무예요?</div>
-    <p class="wsub" id="wTodaySeq"></p>
-    <div class="wchips" id="wDays"></div>
+    <p class="wsub">오늘에 맞춰 달력을 채워 드릴게요.</p>
+    <div class="wdays" id="wDays"></div>
     <div class="wfoot"><button class="ghost sm" id="wTodayBack">뒤로</button></div>
   </div>
   <div class="wbox" id="wNameBox">
+    <svg class="wart" viewBox="0 0 112 80" aria-hidden="true"><circle cx="42" cy="42" r="19" fill="#ffb84d"/><g stroke="#ffb84d" stroke-width="4.6" stroke-linecap="round"><path d="M42 15v-5M42 74v-5M15 42h-5M23 23l-3.500-3.500M23 61l-3.500 3.500M61 61l3.500 3.500M61 23l3.500-3.500"/></g><path d="M88 22A21 21 0 1 0 104.600 54.800A17 17 0 0 1 88 22Z" fill="#7d83d9"/></svg>
     <div class="wtitle">교대하는우리</div>
     <p class="wsub">처음 오셨네요.<br>이름을 알려주세요.</p>
     <input id="wName" type="text" maxlength="10" placeholder="이름" autocomplete="off">
@@ -776,25 +804,31 @@ function renderWelcome(){
   else if(now==='wMake')renderWMake();
   else if(now==='wToday')renderWToday();
 }
+// 근무 순서를 달력과 같은 색의 작은 이름표로 보여 줍니다.
+function minis(seq,P){
+  const d=document.createElement('span');d.className='minis';
+  seq.forEach(t=>{const c=t==='근무'&&isDen(P)?EVE:TYPES[t],i=document.createElement('i');i.textContent=wordOf(P,t);i.style.background=c.bg;i.style.color=c.fg;d.appendChild(i);});
+  return d;
+}
 function wGo(step){W.step=step;renderWelcome();wEl('welcome').scrollTop=0;}
 function wDone(){delete S.ask;W.step='shift';W.p=null;save();renderAll();window.scrollTo(0,0);}
 function renderWList(){
   const raw=wEl('wQ').value.trim();
   const jobs=wEl('wJobs');jobs.innerHTML='';
-  W_JOBS.forEach(j=>{const b=document.createElement('button');b.className='ghost sm'+(raw===j?' sel':'');b.textContent=j;b.onclick=()=>{wEl('wQ').value=j;wEl('wQ').blur();renderWList();wEl('wList').scrollTop=0;};jobs.appendChild(b);});
+  W_JOBS.forEach(j=>{const b=document.createElement('button');b.className='ghost sm'+(raw===j?' sel':'');b.textContent=j;b.onclick=()=>{wEl('wQ').value=j;wEl('wQ').blur();renderWList();};jobs.appendChild(b);});
   const list=wEl('wList');list.innerHTML='';if(!raw)return;
-  const add=(title,desc,fn)=>{const b=document.createElement('button');b.className='prow';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=title;b.lastChild.textContent=desc;b.onclick=fn;list.appendChild(b);};
+  const add=(title,desc,fn)=>{const b=document.createElement('button');b.className='prow';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=title;if(typeof desc==='string')b.lastChild.textContent=desc;else b.replaceChild(desc,b.lastChild);b.onclick=fn;list.appendChild(b);};
   const choose=(p,step)=>{W.p=p;W.back='shift';wGo(step);};
   const f=findShifts(raw),q=raw.replace(/\s+/g,'');
   const parsed=f.keys.some(k=>PRESETS[k].seq&&PRESETS[k].name===q)?null:parseText(raw);
-  if(parsed){const p={pat:'custom',team:parsed.den?DEN_TEAM:1,custom:parsed.seq};add('이 순서로 만들기',fmtSeq(parsed.seq,p),()=>choose(p,'today'));}
+  if(parsed){const p={pat:'custom',team:parsed.den?DEN_TEAM:1,custom:parsed.seq};add('이 순서로 만들기',minis(parsed.seq,p),()=>choose(p,'today'));}
   if(f.den)DEN_ROWS.forEach(d=>add(d.name,d.desc,()=>{
     if(d.make)choose({pat:'custom',team:DEN_TEAM,custom:[]},'make');
     else{setCustom([],true);noteText=DEN_FREE_NOTE;wDone();}
   }));
   f.keys.forEach(k=>{
     const pr=PRESETS[k];
-    if(pr.seq)add(pr.name,fmtSeq(pr.seq),()=>choose({pat:k,team:0,custom:[]},'today'));
+    if(pr.seq)add(pr.name,minis(pr.seq),()=>choose({pat:k,team:0,custom:[]},'today'));
     else if(pr.weekday)add(pr.name,pr.desc,()=>{pick(k,1);wDone();});
   });
   add('직접 만들기',list.children.length?'여기에 없으면 순서대로 눌러 만들어요':'찾는 근무가 없어요. 순서대로 눌러 만들어요',()=>choose({pat:'custom',team:1,custom:[]},'make'));
@@ -802,24 +836,28 @@ function renderWList(){
 function renderWMake(){
   const box=wEl('wPills'),p=W.p;box.innerHTML='';
   (isDen(p)?DEN_SEL:SEL_TYPES).forEach(t=>box.appendChild(pill(t,false,()=>{if(p.custom.length<28)p.custom.push(t);renderWMake();},p)));
-  wEl('wSeq').textContent=p.custom.length?fmtSeq(p.custom,p):'예) '+(isDen(p)?'데이×2 → 이브닝×2 → 나이트×2 → 오프×2':'주간×2 → 야간×2 → 휴무×2');
-  wEl('wSeq').style.color=p.custom.length?'':'var(--sub)';
+  if(p.custom.length)wEl('wSeq').replaceChildren(minis(p.custom,p));
+  else wEl('wSeq').textContent=isDen(p)?'예) 데이 데이 이브닝 이브닝 나이트 나이트 오프 오프':'예) 주간 주간 야간 야간 휴무 휴무';
   wEl('wMakeOk').style.opacity=p.custom.length>1?1:.4;wEl('wMakeOk').disabled=p.custom.length<2;
   wEl('wUndo').disabled=!p.custom.length;
 }
 function renderWToday(){
   const p=W.p,seq=p.pat==='custom'?p.custom:PRESETS[p.pat].seq;
-  wEl('wTodaySeq').textContent=fmtSeq(seq,p);
-  const box=wEl('wDays');box.innerHTML='';
+  const box=wEl('wDays');box.innerHTML='';box.classList.toggle('two',seq.length%2===0&&seq.length<=8);
   // 같은 근무가 이어지면 "주간 1일째", "주간 2일째"로 나눠 묻습니다.
-  const names=seq.map((t,i)=>{let a=i,b=i;while(a>0&&seq[a-1]===t)a--;while(b<seq.length-1&&seq[b+1]===t)b++;return wordOf(p,t)+(b>a?' '+(i-a+1)+'일째':'');});
+  const names=seq.map((t,i)=>{let a=i,b=i;while(a>0&&seq[a-1]===t)a--;while(b<seq.length-1&&seq[b+1]===t)b++;return wordOf(p,t)+(b>a?'|'+(i-a+1)+'일째':'');});
   seq.forEach((t,i)=>{
     const b=pill(t,false,()=>{
       if(p.pat==='custom')setCustom(p.custom,isDen(p),i);
       else{S.pat=p.pat;S.team=0;S.aIdx=i;S.aDate=key(TY,TM,TD);} // 팀 번호는 실제 조와 다를 수 있어 정하지 않습니다.
       wDone();
     },p);
-    b.textContent=(names.indexOf(names[i])!==names.lastIndexOf(names[i])?(i+1)+'. ':'')+names[i];box.appendChild(b);
+    // 떨어져서 또 나오는 근무는 순서로 구분합니다.
+    const [word,nth]=names[i].split('|'),again=names.indexOf(names[i])!==names.lastIndexOf(names[i]);
+    b.textContent=word;
+    const sub=again?(i+1)+'번째 날':nth;
+    if(sub){const sm=document.createElement('small');sm.textContent=sub;b.append(' ',sm);}
+    box.appendChild(b);
   });
 }
 wEl('wQ').oninput=renderWList;
