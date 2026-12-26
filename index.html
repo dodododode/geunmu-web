@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="교대하는우리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--both:rgba(255,143,171,.2);--ink:#4a3f4f;--ink2:#5a4d60;--sub:#7a6c82;--pri:#ff8fab;--pri2:#ffb3c7;--acc:#d94f78;--card:#ffffffd9;--line:#f3e6ee;--soft:#fff7fa;--field:#fff;--sheet:#fff;--cell:#ffffffb8;--shadow:rgba(217,120,160,.14);--glow:rgba(255,143,171,.4);--scrim:rgba(80,50,90,.35);
   --bg:linear-gradient(170deg,#fff3f6 0%,#f6f0ff 55%,#eef7ff 100%);--btn:linear-gradient(135deg,#ff9bb6,#c9a8ff)}
@@ -288,11 +288,12 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 /* ---------- 처음 켠 화면: 앱 아이콘의 해(노랑)와 달(보라) 색 ---------- */
 #welcome{--ink:#4a3b32;--sub:#7b6a5e;--acc:#4a3b32;--pri:#7d83d9;--pri2:#b9bcf0;--field:#fff;--soft:#efeefd;--btn:#666cc8;--lift:0 1px 2px rgba(90,70,110,.05),0 6px 18px rgba(90,70,110,.09);
   background:linear-gradient(180deg,#fff 0%,#fff9ee 48%,#f1effd 100%)}
-.wtitle,.wq,.wprev,#wCode{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;-webkit-text-stroke:.45px currentColor}
+.wtitle,.wq{font-weight:700;letter-spacing:-.02em}
+.wprev{font-weight:500}
 .wart{display:block;width:112px;height:80px;margin:0 auto 18px}
 .wicon{display:block;width:84px;height:84px;border-radius:22px;margin:0 auto 20px;box-shadow:var(--lift)}
-.wtitle{font-size:32px;letter-spacing:-.01em}
-.wq{font-size:27px;line-height:1.35;color:var(--ink);margin-bottom:8px}
+.wtitle{font-size:30px}
+.wq{font-size:25px;line-height:1.35;color:var(--ink);margin-bottom:8px}
 #welcome .wsub{margin-bottom:26px}
 #welcome input{border:2px solid transparent;border-radius:22px;padding:16px 18px;box-shadow:var(--lift);-webkit-appearance:none;appearance:none}
 #welcome input:focus{border-color:var(--pri2)}
@@ -320,7 +321,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 .wdays .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 4px;border-radius:22px;font-size:18px;font-weight:700}
 .wdays .chip small{font-size:13px;font-weight:500}
 .wstore{display:block;text-decoration:none;text-align:center;margin-top:12px;line-height:26px}
-#welcome #wCode{border:none;border-radius:22px;padding:18px 6px;margin:0 0 16px;font-weight:400;box-shadow:var(--lift)}
+#welcome #wCode{border:none;border-radius:22px;padding:18px 6px;margin:0 0 16px;font-weight:700;box-shadow:var(--lift)}
 @media (prefers-reduced-motion:reduce){.wlist .prow{animation:none}}
 </style>
 </head>
