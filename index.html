@@ -330,7 +330,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 #wpSheet .nav{justify-content:center;gap:18px;margin:10px 0}
 #wpSheet .nav b{min-width:112px;text-align:center}
 #wpSheet .nav button:disabled{opacity:.3}
-.wpPhone{position:relative;margin:0 auto;border-radius:26px;overflow:hidden;background:#f6f0ff;box-shadow:0 0 0 5px #2a292f,0 10px 24px var(--shadow)}
+.wpPhone{position:relative;margin:0 auto;border-radius:26px;background:#f6f0ff;box-shadow:0 0 0 5px #2a292f,0 10px 24px var(--shadow)}
 .wpPhone canvas{display:block;width:100%;height:100%}
 .wpClock{position:absolute;left:0;right:0;top:8.6%;text-align:center;color:#4a3f4f;pointer-events:none;line-height:1.1}
 .wpClock span{display:block;font-weight:500}.wpClock b{display:block;font-weight:500;letter-spacing:-.03em}
@@ -1609,6 +1609,11 @@ function wpDraw(cv,W,H){
     }
   });
 }
+// 미리보기는 폰 모양에 맞게 모서리를 둥글게 지웁니다. (CSS로 자르면 일부 화면에서 창 모서리가 검게 나와요)
+function wpRound(cv,r){
+  const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  x.save();x.globalCompositeOperation='destination-in';x.beginPath();x.moveTo(r,0);x.arcTo(W,0,W,H,r);x.arcTo(W,H,0,H,r);x.arcTo(0,H,0,0,r);x.arcTo(0,0,W,0,r);x.closePath();x.fill();x.restore();
+}
 // 글씨체를 다 받은 뒤에 그립니다. 인터넷이 없으면 폰 글씨체로 그려요.
 function wpFonts(){
   if(!document.fonts||!document.fonts.load)return Promise.resolve();
@@ -1647,7 +1652,7 @@ async function wpRender(keep){ // keep: 상대 근무가 새로 와서 다시 �
   if(!WP.ready&&!WP.busy)$('wpSave').disabled=true;
   await wpFonts();
   if(n!==WP.n)return; // 그사이 다른 달이나 색을 골랐으면 마지막 것만 그립니다.
-  try{wpDraw($('wpCanvas'),W,H);WP.ready=true;if(!WP.busy)$('wpSave').disabled=false;}
+  try{wpDraw($('wpCanvas'),W,H);wpRound($('wpCanvas'),26*W/w);WP.ready=true;if(!WP.busy)$('wpSave').disabled=false;}
   catch(e){WP.ready=false;wpMsg('배경화면을 그리지 못했어요. 다시 열어 주세요.',true);}
 }
 function wpOpen(){
@@ -1672,7 +1677,7 @@ $('wpSave').onclick=async()=>{
   WP.busy=true;$('wpSave').disabled=true;wpMsg('만드는 중이에요…');
   try{
     // 화면을 그리는 도중에 눌러도 지금 고른 달과 색으로 저장되게 한 번 더 그립니다.
-    const cv=$('wpCanvas'),[W,H]=wpSize();wpDraw(cv,W,H);
+    const cv=document.createElement('canvas'),[W,H]=wpSize();wpDraw(cv,W,H);
     const url=cv.toDataURL('image/png');
     if(url.length<1000)throw new Error('empty');
     if(wpNative()){
