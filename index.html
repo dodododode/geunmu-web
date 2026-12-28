@@ -342,6 +342,10 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
 #wpMsg{text-align:center;min-height:20px;margin-bottom:0}
 
 /* ===== PC 연결, PC 큰 화면 ===== */
+.undobar{position:fixed;left:50%;bottom:28px;z-index:8;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 20px;border-radius:999px;background:#2e2a33;color:#fff;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.22);transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:transform .2s ease-out,opacity .2s,visibility 0s linear .2s}
+.undobar.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .2s ease-out,opacity .2s}
+.undobar button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#ffb3c7;font:inherit;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.undobar,.undobar.on{transition:none}}
 .lkurl{font-size:16px;font-weight:700;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;word-break:break-all}
 @media (min-width:900px) and (pointer:fine){
 body{max-width:1120px;padding:22px 28px 40px}
@@ -359,6 +363,10 @@ body{max-width:1120px;padding:22px 28px 40px}
 .ev.multi{height:23.5px;line-height:19.5px}
 .dow{font-size:14px}
 .heroLine{font-size:16px}
+#cal .ev{cursor:grab;user-select:none;-webkit-user-select:none}
+.cell.drop,.cell.both.drop{background:color-mix(in srgb,var(--pri) 18%,transparent);box-shadow:0 0 0 .5px var(--line),inset 0 0 0 2px var(--pri)}
+body.dragging,body.dragging #cal .ev{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.dragev{position:fixed;left:0;top:0;z-index:50;max-width:200px;pointer-events:none;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet{align-items:center}
 .sheet .in{border-radius:28px}
 }
@@ -479,6 +487,8 @@ body{max-width:1120px;padding:22px 28px 40px}
   <div class="sharemsg" id="fbMsg"></div>
   <div style="margin-top:10px;text-align:center"><button class="ghost" id="fbClose">닫기</button></div>
 </div></div>
+
+<div class="undobar" id="undoBar" role="status"><span id="undoTxt"></span><button id="undoBtn">되돌리기</button></div>
 
 <div class="sheet" id="lkSheet"><div class="in">
   <h3 id="lkTitle">PC 연결</h3>
@@ -1095,6 +1105,7 @@ function renderCal(){
     const t=typeOn(vy,vm,d);const c=document.createElement('div');
     const k=key(vy,vm,d);
     c.className='cell'+(vy===TY&&vm===TM&&d===TD?' today':'')+(S.ovr[k]?' ovr':'');
+    c.dataset.k=k;
     const w=new Date(vy,vm,d).getDay();
     const top=document.createElement('div');top.className='top';
     const n=document.createElement('span');n.className='n';n.textContent=d;
@@ -1128,6 +1139,7 @@ function renderCal(){
             b.classList.add('t');
           }else b.textContent='\u00a0';
         }else b.textContent=e.title;
+        b.dataset.id=e.id;b.dataset.st=e.date;
         box.appendChild(b);
       });
       if(evs.length>4){const mo=document.createElement('div');mo.className='more';mo.textContent='+'+(evs.length-4);box.appendChild(mo);}
@@ -1138,6 +1150,75 @@ function renderCal(){
   }
   xmasDeco(cal);
 }
+
+// ---------- PC: 일정을 마우스로 끌어 다른 날로 옮기기 ----------
+// 반복 일정은 끌어 온 그날만 옮깁니다("이 날만 삭제"와 같은 방식). 옮긴 뒤 잠깐 되돌릴 수 있어요.
+const DG={on:null,undo:null,timer:null};
+function putEvents(list){ // [바꿀 일정, …] 또는 {del:id}. 지금 보는 달력에 저장합니다.
+  const all=getEvents().slice(),sh=shared();
+  list.forEach(x=>{
+    const id=x.del||x.id,i=all.findIndex(e=>e.id===id);
+    if(x.del){if(i>=0)all.splice(i,1);if(sh)C.mod.deleteEvent(S.cal.id,id,{delUid:meUid()||'',delBy:S.name||''}).catch(cloudErr);return;}
+    if(i>=0)all[i]=x;else all.push(x);
+    if(sh)C.mod.saveEvent(S.cal.id,x).catch(cloudErr);
+  });
+  if(sh)C.events=all;else S.events=all;
+  save();renderCal();renderHero();
+}
+function moveEvent(id,st,n){ // st: 끌어 온 일정이 시작하는 날, n: 옮길 날수
+  const e=getEvents().find(x=>x.id===id);
+  if(!e||!n)return;
+  if(shared()&&!C.mod){cloudErr({code:'unavailable'});return;}
+  const cal=shared()?S.cal.id:'me',who=shared()&&C.uid?{edUid:meUid(),edBy:S.name||''}:{};
+  const old=JSON.parse(JSON.stringify(e)),len=dayDiff(e.date,evEnd(e)),to=addDays(st,n),end=len?addDays(to,len):'';
+  let back;
+  if(REPS[e.rep]){
+    const one=Object.assign({},old,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:to,endDate:end,rep:''});
+    delete one.ex;delete one.edUid;delete one.edBy;
+    if(shared()){one.by=S.name||'';if(C.uid)one.byUid=meUid();}
+    putEvents([Object.assign({},old,{ex:(old.ex||[]).concat([st])},who),one]);
+    back=()=>{const cur=getEvents().find(x=>x.id===id),r=[{del:one.id}];if(cur)r.unshift(Object.assign({},cur,{ex:(cur.ex||[]).filter(d=>d!==st)},who));putEvents(r);};
+  }else{
+    putEvents([Object.assign({},old,{date:to,endDate:end},who)]);
+    back=()=>{const cur=getEvents().find(x=>x.id===id);if(cur)putEvents([Object.assign({},cur,{date:old.date,endDate:old.endDate||''},who)]);};
+  }
+  $('undoTxt').textContent='"'+(e.title.length>14?e.title.slice(0,14)+'…':e.title)+'" 일정을 '+(+to.slice(5,7))+'월 '+(+to.slice(8))+'일로 옮겼어요';
+  DG.undo=()=>{if((shared()?S.cal.id:'me')===cal)back();};
+  $('undoBar').classList.add('on');clearTimeout(DG.timer);DG.timer=setTimeout(()=>$('undoBar').classList.remove('on'),6000);
+}
+function dragEnd(drop){
+  const g=DG.on;DG.on=null;if(!g||!g.el)return;
+  g.el.remove();document.body.classList.remove('dragging');
+  g.src.style.opacity='';
+  document.querySelectorAll('.cell.drop').forEach(c=>c.classList.remove('drop'));
+  swiped=Date.now(); // 놓은 자리의 날짜 창이 열리지 않게
+  if(drop&&g.to&&g.view===(shared()?S.cal.id:'me'))moveEvent(g.id,g.st,dayDiff(g.k,g.to));
+}
+document.getElementById('cal').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.ev');
+  if(e.pointerType!=='mouse'||e.button||!b||!WIDE.matches)return;
+  DG.on={id:b.dataset.id,st:b.dataset.st,k:b.closest('.cell').dataset.k,src:b,x:e.clientX,y:e.clientY,el:null,to:null,view:shared()?S.cal.id:'me'};
+});
+addEventListener('pointermove',e=>{
+  const g=DG.on;if(!g)return;
+  if(!(e.buttons&1)){dragEnd(false);return;}
+  if(!g.el){
+    if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;
+    const ev=getEvents().find(x=>x.id===g.id);if(!ev){DG.on=null;return;}
+    g.el=document.createElement('div');g.el.className='ev dragev';g.el.textContent=ev.title;
+    g.el.style.background=g.src.style.background;g.el.style.color=g.src.style.color;
+    document.body.appendChild(g.el);document.body.classList.add('dragging');
+    g.src.style.opacity='.4';
+  }
+  g.el.style.transform='translate('+(e.clientX+8)+'px,'+(e.clientY+6)+'px)';
+  const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest('#cal .cell[data-k]');
+  document.querySelectorAll('.cell.drop').forEach(x=>{if(x!==c)x.classList.remove('drop');});
+  g.to=c?c.dataset.k:null;if(c)c.classList.add('drop');
+});
+addEventListener('pointerup',()=>dragEnd(true));
+addEventListener('pointercancel',()=>dragEnd(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')dragEnd(false);});
+document.getElementById('undoBtn').onclick=()=>{document.getElementById('undoBar').classList.remove('on');const f=DG.undo;DG.undo=null;if(f)f();};
 
 // 크리스마스 테마: 주마다 1~2군데만 눈이 쌓이고(이어진 칸은 하나로 이어짐), 2·4주차 눈 위엔 트리, 주마다 작은 장식 1~2개
 function xmasDeco(cal){
