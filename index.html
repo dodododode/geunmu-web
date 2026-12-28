@@ -547,6 +547,7 @@ html[data-theme=black],html[data-theme=night]{--sun:#ff8fab;--sat:#8fb8f5}
   <div class="evbtns"><button class="primary" id="nameSave">저장</button><button class="ghost" id="nameClose">닫기</button></div>
 </div></div>
 
+<script src="quickadd.js"></script>
 <script>
 const TYPES={
   '당직':{bg:'#ffd6e0',fg:'#c92a62'},
@@ -629,7 +630,7 @@ function nativeSync(){
     const mine=build(S.events||[],[]);
     const cals=[{id:'me',name:'개인달력',days:mine}];
     S.cals.forEach(c=>{const d=calData(c.id);cals.push({id:c.id,name:c.name||'우리',days:build(d.events,d.others)});});
-    NativeApp.sync(JSON.stringify({v:2,name:S.name||'',theme:curTheme(),days:mine,cals:cals}));
+    NativeApp.sync(JSON.stringify({v:2,name:S.name||'',theme:curTheme(),cur:shared()?S.cal.id:'me',days:mine,cals:cals}));
   }catch(e){}
 }
 function shared(){return !!S.cal&&S.view!=='me';}
@@ -1413,6 +1414,35 @@ window.onPush=function(r){ // 앱이 알림 주소(또는 거절)를 알려 줍�
   renderNoti();
 };
 function alertNoti(){const b=$('notiBtn');if(b)b.textContent='알림 꺼짐 (폰 설정에서 허용 필요)';}
+// 잠금화면에서 적은 일정: 앱이 모아 둔 글을 넘겨주면 달력에 넣고, 다 넣은 것의 번호를 앱에 돌려줍니다.
+//   앱 → window.onQuickAdd([{id,text,at(적은 때 ms),cal(그때 보던 달력)}]),  웹 → NativeApp.quickDone('["id",…]')
+// 같은 글이 두 번 와도 한 번만 들어가게, 넣은 번호를 기억해 둡니다.
+const qaBusy={};
+window.onQuickAdd=async function(list){
+  if(!Array.isArray(list)||!S.name||typeof gwParse!=='function')return; // 이름을 정하기 전이면 앱이 다음에 다시 줍니다.
+  let seen=[];try{seen=JSON.parse(localStorage.getItem('gw_qa')||'[]');}catch(e){}
+  if(!Array.isArray(seen))seen=[];
+  const done=id=>{try{seen=seen.concat(id).slice(-60);localStorage.setItem('gw_qa',JSON.stringify(seen));}catch(e){}};
+  const ack=ids=>{try{if(ids.length&&window.NativeApp&&NativeApp.quickDone)NativeApp.quickDone(JSON.stringify(ids));}catch(e){}};
+  const ids=[];
+  for(const q of list){
+    const id=String(q&&q.id||'').replace(/[^\w-]/g,'').slice(0,40);if(!id||qaBusy[id])continue;
+    if(seen.indexOf(id)>=0){ids.push(id);continue;}
+    const r=gwParse(q.text,+q.at||Date.now());
+    const ev={id,date:r.date,endDate:r.endDate,title:r.title.slice(0,40),time:r.time,color:'rose',rep:''};
+    const c=S.cals.find(x=>x.id===q.cal);
+    if(!c){if(!S.events)S.events=[];S.events.push(ev);done(id);ids.push(id);continue;}
+    // 공유달력은 서버에 올라간 것을 확인한 뒤에 끝냅니다. 못 올렸으면 앱이 다음에 다시 줍니다.
+    qaBusy[id]=1;
+    loadCloud().then(()=>{
+      startSync();ev.by=S.name||'';if(C.uid)ev.byUid=C.uid;
+      const d=calData(c.id);if(!d.events.find(e=>e.id===id))d.events=d.events.concat(ev);
+      renderCal();renderHero();nativeSoon();
+      return C.mod.saveEvent(c.id,ev);
+    }).then(()=>{done(id);ack([id]);},cloudErr).then(()=>{delete qaBusy[id];});
+  }
+  if(ids.length){save();renderCal();renderHero();ack(ids);}
+};
 window.onPushOpen=function(r){ // 알림을 눌러 앱을 열었을 때 그 공유달력을 보여 줍니다.
   const c=(S.cals||[]).find(x=>x.id===(r&&r.cal));if(c)pickCal(c);
 };
