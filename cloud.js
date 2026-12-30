@@ -77,7 +77,8 @@ export function subscribe(calId,cb){
 
 export const saveEvent=(calId,ev)=>setDoc(doc(db,'calendars',calId,'events',ev.id),ev);
 // 지우기 전에 누가 지웠는지 남겨 두면, 알림 서버가 다른 참여자에게 "지웠어요" 알림을 보냅니다.
-export async function deleteEvent(calId,id,who){const r=doc(db,'calendars',calId,'events',id);if(who&&who.delUid){try{await updateDoc(r,who);}catch(e){}}return deleteDoc(r);}
+// 표시를 남기는 것은 기다리지 않습니다. 인터넷이 없을 때 기다리면 지우기가 시작되지 않아 일정이 되살아나요. (보낸 순서대로 처리됨)
+export function deleteEvent(calId,id,who){const r=doc(db,'calendars',calId,'events',id);if(who&&who.delUid)updateDoc(r,who).catch(()=>{});return deleteDoc(r);}
 export const saveProfile=(calId,p)=>setDoc(doc(db,'calendars',calId,'members',uid),p);
 export const saveCalName=(calId,name)=>updateDoc(doc(db,'calendars',calId),{name});
 

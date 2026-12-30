@@ -656,8 +656,11 @@ const HELLO={'당직':'오늘도 힘내요, 파이팅!','비번':'푹 쉬어요,
 let S={cal:null,theme:'white',name:'',events:[],pat:'none',team:1,aIdx:0,aDate:null,custom:[],ovr:{}};
 try{const r=localStorage.getItem('shiftcal1');if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 // 공유달력 여러 개: S.cals = 참여 중인 목록, S.cal = 지금 고른 공유달력
-if(!Array.isArray(S.cals))S.cals=S.cal?[S.cal]:[];
-S.cal=S.cal?(S.cals.find(c=>c.id===S.cal.id)||S.cals[0]||null):(S.cals[0]||null);
+function fixCals(){
+  if(!Array.isArray(S.cals))S.cals=S.cal?[S.cal]:[];
+  S.cal=S.cal?(S.cals.find(c=>c.id===S.cal.id)||S.cals[0]||null):(S.cals[0]||null);
+}
+fixCals();
 const MAXCALS=5;
 function save(){try{localStorage.setItem('shiftcal1',JSON.stringify(S));}catch(e){}pushProfileSoon();nativeSoon();backupSoon();linkSoon();}
 // 안드로이드 앱의 홈 화면 위젯에 보여줄 내용을 넘겨줍니다 (앱 안에서만 동작).
@@ -728,7 +731,7 @@ function pushProfileSoon(){
 const pad=n=>String(n).padStart(2,'0');
 const key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const utc=(y,m,d)=>Date.UTC(y,m,d)/864e5;
-const today=new Date();const TY=today.getFullYear(),TM=today.getMonth(),TD=today.getDate();
+let today=new Date(),TY=today.getFullYear(),TM=today.getMonth(),TD=today.getDate();
 let vy=TY,vm=TM;
 
 function seqOf(){const p=PRESETS[S.pat];return p.custom?S.custom:(p.seq||[]);}
@@ -838,7 +841,8 @@ const THEMES=[
   {id:'sky',name:'하늘',sw:['#d9eaff','#8ec0f7','#e8defc']}
 ];
 // 크리스마스 테마: 2026년 12월 31일(한국 시간)까지만 보이고, 그 뒤에는 목록에서 사라지며 쓰던 사람은 화이트로 돌아가요.
-if(Date.now()<Date.parse('2027-01-01T00:00:00+09:00'))THEMES.push({id:'xmas',name:'크리스마스',sw:['#fbf3e8','#c8373b','#1f6f4a'],note:'12월 31일까지'});
+const XMAS_END=Date.parse('2027-01-01T00:00:00+09:00');
+if(Date.now()<XMAS_END)THEMES.push({id:'xmas',name:'크리스마스',sw:['#fbf3e8','#c8373b','#1f6f4a'],note:'12월 31일까지'});
 // 테마는 달력마다 따로: 개인달력은 S.theme, 공유달력은 그 달력에 내가 고른 테마(내 화면에만 적용)
 function curTheme(){
   const t=shared()?(S.cal.theme||S.theme):S.theme;
@@ -1270,7 +1274,7 @@ function showForm(on){
   const g=id=>document.getElementById(id);
   g('evForm').style.display=on?'block':'none';
   ['evNewRow','sheetCloseRow','evList'].forEach(id=>g(id).style.display=on?'none':'block');
-  g('shiftSec').style.display=on?'none':'block';
+  g('shiftSec').style.display=on||S.pat==='none'?'none':'block';
   if(on)g('teamSec').style.display='none';
 }
 function evEnd(e){return e.endDate&&e.endDate>e.date?e.endDate:e.date;}
@@ -1288,7 +1292,7 @@ function occOn(e,k){
     if(e.rep==='week')ok=dayDiff(e.date,st)%7===0;
     else if(e.rep==='month')ok=st.slice(8)===e.date.slice(8);
     else ok=st.slice(5)===e.date.slice(5);
-    if(ok&&e.ex&&e.ex.indexOf(st)>=0)return null;
+    if(ok&&e.ex&&e.ex.indexOf(st)>=0)continue; // 지운 회차. 긴 일정이 겹치면 다른 회차가 이 날에 걸칠 수 있어요.
     if(ok)return st===e.date?e:Object.assign({},e,{date:st,endDate:len?addDays(st,len):''});
   }
   return null;
@@ -1450,11 +1454,11 @@ document.getElementById('evSave').onclick=()=>{
   if(ed<sd)ed=sd;
   const endDate=ed>sd?ed:'';
   if(shared()){
+    if(!C.mod){cloudErr({code:'unavailable'});cloudRetry();return;} // 저장하지 못할 일정이 화면에만 남지 않게
     const id=editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const ev={id,date:sd,endDate,title,time,color:formColor,rep:formRep,by:S.name||''};
     if(editId){const old=C.events.find(e=>e.id===id);if(old){if(old.byUid)ev.byUid=old.byUid;if(old.by)ev.by=old.by;}if(C.uid){ev.edUid=meUid();ev.edBy=S.name||'';}}else if(C.uid)ev.byUid=meUid();
     const i=C.events.findIndex(e=>e.id===id);if(i>=0&&C.events[i].ex&&formRep)ev.ex=C.events[i].ex;if(i>=0)C.events[i]=ev;else C.events.push(ev);
-    if(!C.mod){cloudErr({code:'unavailable'});return;}
     C.mod.saveEvent(S.cal.id,ev).catch(cloudErr);
     afterEventChange();return;
   }
@@ -1506,18 +1510,32 @@ async function loadCloud(){
   const m=await import('./cloud.js');
   C.uid=await m.init();C.mod=m;return m;
 }
+// 켤 때 인터넷이 없어서 공유달력을 못 불러왔으면, 다시 이어졌을 때 불러옵니다.
+let retrying=false;
+function cloudRetry(){
+  if(C.mod||!S.cal||retrying)return;
+  retrying=true;loadCloud().then(startSync).catch(()=>{}).then(()=>{retrying=false;});
+}
+// 끊은 공유달력에서 알림이 계속 오지 않게, 그 달력에 적어 둔 내 폰의 알림 주소만 지웁니다.
+function dropToken(id){
+  if(!window.NativeApp||!S.noti||!S.tk||(S.link&&(S.link.g||!S.link.base)))return;
+  const p=myProfile();delete p.tk;C.mod.saveProfile(id,p).catch(()=>{});
+}
+// 공유달력 내용(일정과 참여자)을 모두 받았는지. 받기 전에 위젯에 넘기면 위젯이 잠깐 비어 보입니다.
+let natOpen=false;
+const natReady=()=>natOpen||S.cals.every(c=>{const d=calData(c.id);return d.gotE&&d.gotM;});
 function startSync(){
   if(!C.mod)return;
   // 빠진 달력은 연결을 끊고, 참여 중인 달력은 모두 실시간으로 받아옵니다.
-  Object.keys(C.unsubs).forEach(id=>{if(!S.cals.find(c=>c.id===id)){C.unsubs[id]();delete C.unsubs[id];delete C.store[id];}});
+  Object.keys(C.unsubs).forEach(id=>{if(!S.cals.find(c=>c.id===id)){C.unsubs[id]();delete C.unsubs[id];delete C.store[id];dropToken(id);}});
   S.cals.forEach(c=>{
     if(C.unsubs[c.id]||(S.link&&!S.link.jn[c.id]))return; // 연결된 기기가 새로 만든 달력은 참여한 뒤에 받아옵니다.
     const d=calData(c.id);
     const isCur=()=>S.cal&&S.cal.id===c.id;
     C.unsubs[c.id]=C.mod.subscribe(c.id,{
       cal:x=>{}, // 달력 이름은 사람마다 따로 정하므로 서버 값을 따라가지 않습니다.
-      events:l=>{d.events=l;if(isCur()){renderCal();renderHero();}nativeSoon();},
-      members:m=>{d.others=othersOf(m);if(isCur()){renderCal();renderHero();renderShare();}nativeSoon();if(wpOn())wpRender(true);},
+      events:l=>{d.events=l;d.gotE=true;if(isCur()){renderCal();renderHero();}if(natReady())nativeSoon();},
+      members:m=>{d.others=othersOf(m);d.gotM=true;if(isCur()){renderCal();renderHero();renderShare();}if(natReady())nativeSoon();if(wpOn())wpRender(true);},
       error:cloudErr
     });
   });
@@ -1598,7 +1616,9 @@ window.onQuickAdd=async function(list){
   if(ids.length){save();renderCal();renderHero();ack(ids);}
 };
 window.onPushOpen=function(r){ // 알림을 눌러 앱을 열었을 때 그 공유달력을 보여 줍니다.
-  const c=(S.cals||[]).find(x=>x.id===(r&&r.cal));if(c)pickCal(c);
+  const c=(S.cals||[]).find(x=>x.id===(r&&r.cal));if(!c)return;
+  if(!shared()||S.cal!==c)closeSheet(); // 적던 일정이 다른 달력에 들어가지 않게
+  pickCal(c);
 };
 $('notiBtn').onclick=e=>{e.preventDefault();S.noti=!S.noti;save();renderNoti();if(S.noti)askPush();pushProfileSoon();};
 // 공유달력을 쓰는데 아직 알림을 정한 적이 없으면 한 번 물어봅니다.
@@ -1625,7 +1645,10 @@ $('fbSend').onclick=async()=>{
   if(text.length<5){fbMsg('내용을 조금만 더 적어 주세요.',true);return;}
   const info='['+(window.NativeApp?'앱':'웹')+'] '+navigator.userAgent.slice(0,120);
   if(!FB.url){ // 설문지 연결 전: 메일 앱으로
-    location.href='mailto:teamvvid@gmail.com?subject='+encodeURIComponent('[교대하는우리] '+fbKind)+'&body='+encodeURIComponent(text+(contact?'\n\n연락처: '+contact:'')+'\n\n'+info);
+    // 아이폰 앱은 링크를 누른 것만 메일 앱으로 넘겨서, 주소를 바꾸지 않고 링크를 누른 것처럼 엽니다.
+    const a=document.createElement('a');
+    a.href='mailto:teamvvid@gmail.com?subject='+encodeURIComponent('[교대하는우리] '+fbKind)+'&body='+encodeURIComponent(text+(contact?'\n\n연락처: '+contact:'')+'\n\n'+info);
+    document.body.appendChild(a);a.click();a.remove();
     return;
   }
   fbBusy=true;fbMsg('보내는 중이에요…');$('fbMsg').classList.add('busy');
@@ -1645,6 +1668,7 @@ $('wipeLink').onclick=async e=>{
   if(!confirm('이 기기의 달력 내용, 서버에 있는 내 백업, 공유달력에 보이는 내 이름과 근무를 모두 지워요. 되돌릴 수 없어요. 지울까요?'))return;
   if(!confirm('정말 모두 지울까요?'))return;
   linkStop();
+  clearTimeout(bkTimer);clearTimeout(pTimer); // 지우는 사이에 백업이나 내 근무가 다시 올라가지 않게
   try{
     if(S.bk||S.link||(S.cals&&S.cals.length)){
       const m=await loadCloud();
@@ -1654,7 +1678,7 @@ $('wipeLink').onclick=async e=>{
       if(S.bk)await m.deleteBackup(S.bk);
       if(S.link&&!S.link.g)await m.deleteBackup(S.link.code);
     }
-  }catch(err){alert('서버에 있는 내용을 지우지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');linkStart();return;}
+  }catch(err){alert('서버에 있는 내용을 지우지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');save();linkStart();return;}
   clearTimeout(bkTimer);clearTimeout(pTimer);
   S.link=null;
   localStorage.removeItem('shiftcal1');localStorage.removeItem('gw_prelink');
@@ -1874,7 +1898,30 @@ $('lkOff').onclick=async()=>{
   catch(e){lkMsg(errText(e),true);}
   LK.making=false;
 };
-addEventListener('online',()=>linkSoon());
+addEventListener('online',()=>{linkSoon();cloudRetry();});
+// 자정이 지났으면 "오늘"을 새로 맞춥니다. (앱을 켜 둔 채 다음 날 다시 열 때)
+function dayTurn(){
+  const n=new Date();
+  if(n.getFullYear()===TY&&n.getMonth()===TM&&n.getDate()===TD)return;
+  const onNow=vy===TY&&vm===TM;
+  today=n;TY=n.getFullYear();TM=n.getMonth();TD=n.getDate();
+  if(onNow){vy=TY;vm=TM;}
+  const x=THEMES.findIndex(t=>t.id==='xmas');if(x>=0&&Date.now()>=XMAS_END)THEMES.splice(x,1);
+  renderAll();nativeSoon();
+}
+const wake=()=>{if(document.visibilityState!=='hidden'){dayTurn();cloudRetry();}};
+document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);setInterval(wake,60000);
+// 같은 브라우저에서 창을 두 개 열었을 때, 늦게 저장한 창이 다른 창에서 적은 일정을 지우지 않게 새 내용을 받아 둡니다.
+addEventListener('storage',e=>{
+  if(e.key!=='shiftcal1')return;
+  let d=null;try{d=JSON.parse(e.newValue);}catch(_){}
+  if(!d||!!d.link!==!!S.link){location.reload();return;} // 모두 지웠거나 PC 연결이 바뀜
+  if(S.link)return; // 연결된 PC는 서버를 거쳐 맞춥니다.
+  const id=S.cal&&S.cal.id,view=S.view;
+  S=d;fixCals();S.cal=S.cals.find(c=>c.id===id)||S.cal;S.view=S.cals.find(c=>c.id===id)?view:'me';
+  if(C.mod)startSync();else cloudRetry();
+  renderAll();
+});
 $('shareBtn').onclick=()=>{if(!S.name){$('welcome').classList.add('on');return;}openShare();};
 $('shareClose').onclick=()=>$('shareSheet').classList.remove('on');
 $('shareSheet').onclick=e=>{if(e.target.id==='shareSheet')$('shareSheet').classList.remove('on');};
@@ -2123,7 +2170,9 @@ $('shareLeave').onclick=()=>{
 applyTheme();
 if(!S.aDate){const pp=PRESETS[S.pat];if(pp&&pp.seq&&TEAMS[S.pat]){const len=pp.seq.length,sp=len/TEAMS[S.pat];S.aIdx=(((-((S.team||1)-1)*sp)%len)+len)%len;S.aDate=REF;}else S.aDate=key(TY,TM,TD);}
 const UP_OLDUSER=!!S.name;
-renderAll();nativeSoon();
+renderAll();
+// 켠 직후에는 공유달력을 다 받은 뒤에 위젯에 넘깁니다. 8초가 지나면 있는 것만 넘깁니다.
+(function first(n){if(!window.NativeApp)return;if(n<16&&!natReady()){setTimeout(()=>first(n+1),500);return;}natOpen=true;nativeSoon();})(0);
 if(S.cal)loadCloud().then(startSync).catch(cloudErr);
 linkStart();
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}

@@ -75,7 +75,7 @@ function ro(word) {
   const c = String(word).trim().replace(/[)\]"'”’\s]+$/, '').slice(-1);
   const code = c.charCodeAt(0) - 0xac00;
   if (code >= 0 && code <= 11171) { const j = code % 28; return (j === 0 || j === 8) ? '로' : '으로'; }
-  if (/[0-9]/.test(c)) return '0136'.includes(c) ? '으로' : '로'; // 영·일·삼·육 → 으로
+  if (/[0-9]/.test(c)) return '036'.includes(c) ? '으로' : '로'; // 영·삼·육 → 으로 (일·칠·팔은 ㄹ 받침이라 로)
   return '로';
 }
 

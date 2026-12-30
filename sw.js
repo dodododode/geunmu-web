@@ -1,9 +1,10 @@
 // 근무달력 서비스워커 - 앱 껍데기를 저장해 두어 오프라인에서도 열리게 함
-const CACHE = 'shiftcal-v58';
-const SHELL = ['./', 'index.html', 'cloud.js', 'link.js', 'qr.js', 'quickadd.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/xmas-icon.png'];
+const CACHE = 'shiftcal-v59';
+const SHELL = ['./', 'index.html', 'cloud.js', 'link.js', 'qr.js', 'quickadd.js', 'help.html', 'privacy.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/xmas-icon.png'];
 
+// 새 판을 받을 때는 브라우저에 남은 옛 파일을 쓰지 않습니다(cache: 'reload'). 새 화면과 옛 파일이 섞이는 것을 막아요.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -19,7 +20,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     const isApp = req.destination !== 'iframe' && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'));
     e.respondWith(fetch(req).then(r => { if (isApp && r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); } return r; })
-      .catch(() => caches.match('index.html')));
+      // 인터넷이 없을 때: 사용법·개인정보 화면은 그 화면 저장본, 나머지는 달력
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || (req.destination === 'iframe' ? Response.error() : caches.match('index.html')))));
     return;
   }
   // 같은 사이트 파일과 글꼴: 저장본 우선
