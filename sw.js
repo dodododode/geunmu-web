@@ -1,5 +1,5 @@
 // 근무달력 서비스워커 - 앱 껍데기를 저장해 두어 오프라인에서도 열리게 함
-const CACHE = 'shiftcal-v59';
+const CACHE = 'shiftcal-v60';
 const SHELL = ['./', 'index.html', 'cloud.js', 'link.js', 'qr.js', 'quickadd.js', 'help.html', 'privacy.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/xmas-icon.png'];
 
 // 새 판을 받을 때는 브라우저에 남은 옛 파일을 쓰지 않습니다(cache: 'reload'). 새 화면과 옛 파일이 섞이는 것을 막아요.

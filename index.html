@@ -1647,7 +1647,7 @@ $('fbSend').onclick=async()=>{
   if(!FB.url){ // 설문지 연결 전: 메일 앱으로
     // 아이폰 앱은 링크를 누른 것만 메일 앱으로 넘겨서, 주소를 바꾸지 않고 링크를 누른 것처럼 엽니다.
     const a=document.createElement('a');
-    a.href='mailto:teamvvid@gmail.com?subject='+encodeURIComponent('[교대하는우리] '+fbKind)+'&body='+encodeURIComponent(text+(contact?'\n\n연락처: '+contact:'')+'\n\n'+info);
+    a.href='mailto:jinjinapps@gmail.com?subject='+encodeURIComponent('[교대하는우리] '+fbKind)+'&body='+encodeURIComponent(text+(contact?'\n\n연락처: '+contact:'')+'\n\n'+info);
     document.body.appendChild(a);a.click();a.remove();
     return;
   }
