@@ -2275,6 +2275,21 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.a
     document.getElementById('updX').onclick=e=>{e.preventDefault();e.stopPropagation();b.style.display='none';try{localStorage.setItem('updSkip',String(Date.now()+3*864e5))}catch(_){}};
   }catch(e){}
 })();
+// 아이폰은 창 안에서 글자를 적으면 키보드에 맞춰 뒤의 달력을 밀어 올리고, 키보드가 내려가도 되돌리지 않아요.
+// 그러면 제목과 메뉴 단추가 화면 위로 사라져서, 적기 전 자리로 돌려놓아요. (창 밖의 검색 칸은 그대로 둡니다.)
+(function(){
+  const ua=navigator.userAgent;
+  if(!/iPhone|iPad|iPod/.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return;
+  let y=null,ts=[];
+  const typing=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.getClientRects().length);};
+  const stop=()=>{ts.forEach(clearTimeout);ts=[];};
+  const back=()=>{if(y===null||typing())return;if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);};
+  const later=()=>{if(y===null)return;stop();ts=[0,120,350,700].map(t=>setTimeout(back,t));ts.push(setTimeout(()=>{if(!typing())y=null;},760));};
+  document.addEventListener('focusin',e=>{if(!e.target.closest||!e.target.closest('.sheet,.welcome'))return;stop();if(y===null)y=window.scrollY;});
+  document.addEventListener('focusout',later);
+  document.addEventListener('click',()=>{if(y!==null&&!typing())later();});
+  document.addEventListener('touchmove',()=>{if(y!==null&&!typing()){stop();y=null;}},{passive:true});
+})();
 // 앱을 업데이트한 뒤 처음 켤 때 무엇이 바뀌었는지 가운데에 한 번만 보여 줍니다.
 // 앱 버전은 아이폰 1.0.5·안드로이드 1.0.2부터 NativeApp.ver()로 받습니다. 처음 설치한 사람에게는 안 보여요.
 const UP_NOTES={

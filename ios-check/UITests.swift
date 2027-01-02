@@ -28,7 +28,7 @@ final class CheckUITests: XCTestCase {
         let f = e.frame
         note("누름 [\(label)] \(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))")
         let w = app.frame
-        if f.midX < 0 || f.midX > w.width || f.midY < 0 || f.midY > w.height { note("화면 밖 [\(label)]"); app.swipeUp(); pause(0.6) }
+        if f.midX < 0 || f.midX > w.width || f.midY < 0 || f.midY > w.height { note("화면 밖 [\(label)]"); if f.midY < 0 { app.swipeDown() } else { app.swipeUp() }; pause(1) }
         find(label, exact: exact).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         pause()
         return true
@@ -43,7 +43,7 @@ final class CheckUITests: XCTestCase {
     }
     func state(_ s: String) {
         pause(0.8)
-        let t = find("메뉴").frame
+        let me = find("메뉴"); let t = me.exists ? me.frame : .zero
         note("상태 <\(s)> 앱=\(app.state.rawValue) 메뉴단추=\(Int(t.minX)),\(Int(t.minY)) 키보드=\(app.keyboards.count)")
         snap(s)
     }
@@ -53,7 +53,8 @@ final class CheckUITests: XCTestCase {
         if let home { app.launchEnvironment["GW_HOME"] = home }
         app.launch()
         note("===== 시작 \(home ?? "공개된 웹")")
-        pause(3)
+        if !app.webViews.firstMatch.waitForExistence(timeout: 30) { note("웹 화면 없음") }
+        _ = app.webViews.textFields.firstMatch.waitForExistence(timeout: 30)
         state("welcome")
         let n = app.webViews.textFields.firstMatch
         if n.waitForExistence(timeout: 10) { n.tap(); pause(); state("name-keyboard"); n.typeText("Kim") } else { note("이름 칸 없음") }
