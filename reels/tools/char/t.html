@@ -1,0 +1,79 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:J;src:url(Jua.ttf)}@font-face{font-family:N;src:url(Noto.ttf);font-weight:100 900}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}svg{display:block}
+text{font-family:J,"Noto Color Emoji"}</style><div id=s></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),S=Math.sin;
+const pr=(t,a,d=.3)=>cl((t-a)/d), back=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const DEF=`<defs>
+<radialGradient id=ow cx=".4" cy=".25" r=".85"><stop offset=0 stop-color="#a98367"/><stop offset=.55 stop-color="#84604a"/><stop offset=1 stop-color="#5c4033"/></radialGradient>
+<radialGradient id=ob cx=".5" cy=".3" r=".8"><stop offset=0 stop-color="#fff3de"/><stop offset=1 stop-color="#e5c9a4"/></radialGradient>
+<radialGradient id=ch cx=".4" cy=".25" r=".85"><stop offset=0 stop-color="#fff0a0"/><stop offset=.55 stop-color="#ffd84f"/><stop offset=1 stop-color="#f0ae22"/></radialGradient>
+<radialGradient id=bk cx=".4" cy=".2" r=".9"><stop offset=0 stop-color="#ffb648"/><stop offset=1 stop-color="#ec7f16"/></radialGradient>
+<radialGradient id=bl><stop offset=0 stop-color="#ff7f8a" stop-opacity=".75"/><stop offset=1 stop-color="#ff7f8a" stop-opacity="0"/></radialGradient>
+<radialGradient id=sh><stop offset=0 stop-color="#000" stop-opacity=".4"/><stop offset=1 stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id=glow><stop offset=0 stop-color="#fff3b8" stop-opacity=".9"/><stop offset=1 stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+<linearGradient id=day x2=0 y2=1><stop offset=0 stop-color="#f6dcb8"/><stop offset=1 stop-color="#e9bf90"/></linearGradient>
+<linearGradient id=nig x2=0 y2=1><stop offset=0 stop-color="#171c44"/><stop offset=1 stop-color="#3d4583"/></linearGradient>
+<linearGradient id=sky x2=0 y2=1><stop offset=0 stop-color="#7cc8f5"/><stop offset=1 stop-color="#e2f5ff"/></linearGradient>
+<linearGradient id=dawn x2=0 y2=1><stop offset=0 stop-color="#5a5f9e"/><stop offset=.6 stop-color="#f2a08a"/><stop offset=1 stop-color="#ffd59a"/></linearGradient>
+<linearGradient id=bla x2=0 y2=1><stop offset=0 stop-color="#8fa5e8"/><stop offset=1 stop-color="#5a70ba"/></linearGradient>
+<linearGradient id=sofa x2=0 y2=1><stop offset=0 stop-color="#6fae9f"/><stop offset=1 stop-color="#447c70"/></linearGradient>
+<filter id=fz x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type=fractalNoise baseFrequency=".11" numOctaves=2 seed=4 result=n /><feDisplacementMap in=SourceGraphic in2=n scale=9 xChannelSelector=R yChannelSelector=G /></filter>
+<filter id=ds x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx=0 dy=8 stdDeviation=10 flood-opacity=".28"/></filter>
+</defs>`;
+// 눈: o 뜸, c 감음, h 웃음, w 놀람, s 슬픔, f 반쯤, t 눈물
+function eye(x,y,r,m,lx,dark){const P='#221812';
+ if(m==='c')return `<path d="M${x-r*.8} ${y}q${r*.8} ${r*.75} ${r*1.6} 0" stroke="${P}" stroke-width=9 fill=none stroke-linecap=round />`;
+ if(m==='h')return `<path d="M${x-r*.8} ${y+r*.3}q${r*.8} ${-r*1.2} ${r*1.6} 0" stroke="${P}" stroke-width=10 fill=none stroke-linecap=round />`;
+ const k=m==='w'?.55:1, px=x+(lx||0)*r*.22;
+ let g=`<circle cx=${px} cy=${y} r=${r*k} fill="${P}"/><circle cx=${px-r*.3*k} cy=${y-r*.35*k} r=${r*.32*k} fill="#fff"/><circle cx=${px+r*.3*k} cy=${y+r*.3*k} r=${r*.15*k} fill="#fff"/>`;
+ return g}
+function chara(k,o){ // k: owl|chick ; o:{x,y,s,eye,eyeR,look,open,wl,wr,sq,rot,brow,tag,mask,tear,blush,flip,sweat}
+ const O=k==='owl',sq=o.sq||0,w=1+sq,h=1-sq,e=o.eye||'o',e2=o.eyeR||e,body=O?'url(#ow)':'url(#ch)';
+ const er=O?36:25, ex=O?62:58, ey=O?-262:-250;
+ const wing=(s,a)=>`<g transform="translate(${s*138} -190) rotate(${s*-(a||0)})"><path filter="url(#fz)" d="M${-s*14} -22Q${s*52} 6 ${s*34} 112Q${s*10} 142 ${-s*16} 96Z" fill="${O?'#6b4b3a':'#f5bd33'}"/></g>`;
+ return `<g transform="translate(${o.x} ${o.y}) scale(${(o.s||1)*(o.flip?-1:1)} ${o.s||1}) rotate(${o.rot||0}) scale(${w} ${h})">
+ ${o.noshadow?'':`<ellipse cx=0 cy=6 rx=170 ry=26 fill="url(#sh)"/>`}
+ <g fill="url(#bk)"><ellipse cx=-54 cy=-4 rx=42 ry=20 /><ellipse cx=54 cy=-4 rx=42 ry=20 /></g>
+ ${o.backw?wing(-1,o.wl)+wing(1,o.wr):''}
+ ${O?`<g filter="url(#fz)"><path d="M-128 -300L-140 -408 -58 -352ZM128 -300L140 -408 58 -352Z" fill="#6b4b3a"/><path d="M0 -372C110 -372 158 -290 158 -170C158 -58 98 -8 0 -8S-158 -58 -158 -170C-158 -290 -110 -372 0 -372Z" fill="${body}"/></g>
+  <g filter="url(#fz)"><ellipse cx=0 cy=-104 rx=98 ry=88 fill="url(#ob)"/><circle cx=-60 cy=-258 r=66 fill="url(#ob)"/><circle cx=60 cy=-258 r=66 fill="url(#ob)"/></g>
+  <g stroke="#c9a57c" stroke-width=7 fill=none stroke-linecap=round><path d="M-46 -120q12 12 24 0M-12 -120q12 12 24 0M22 -120q12 12 24 0M-29 -84q12 12 24 0M5 -84q12 12 24 0"/></g>`
+ :`<g filter="url(#fz)"><path d="M-6 -350q-34 -52 4 -76q-6 34 14 44q8 -30 36 -32q-26 26 -24 66Z" fill="#f5bd33"/><path d="M0 -356C100 -356 148 -280 150 -166C152 -60 94 -8 0 -8S-152 -60 -150 -166C-148 -280 -100 -356 0 -356Z" fill="${body}"/></g>
+  <ellipse cx=0 cy=-90 rx=86 ry=70 fill="#fff3b4" opacity=.55 />`}
+ <circle cx=-108 cy=-204 r=34 fill="url(#bl)"/><circle cx=108 cy=-204 r=34 fill="url(#bl)"/>
+ ${o.mask?`<g><path d="M-160 -268Q0 -300 160 -268" stroke="#33407a" stroke-width=16 fill=none /><path d="M-124 -296Q0 -330 124 -296Q134 -216 70 -212Q30 -212 0 -238Q-30 -212 -70 -212Q-134 -216 -124 -296Z" fill="#4a5aa6"/><path d="M-92 -254q24 18 48 0M44 -254q24 18 48 0" stroke="#dfe5ff" stroke-width=8 fill=none stroke-linecap=round /></g>`
+  :eye(-ex,ey,er,e,o.look)+eye(ex,ey,er,e2,o.look)}
+ ${e==='f'&&!o.mask?`<path d="M${-ex-er-8} ${ey-er-8}h${er*2+16}v${er+2}h${-er*2-16}ZM${ex-er-8} ${ey-er-8}h${er*2+16}v${er+2}h${-er*2-16}Z" fill="${O?'#d9bb94':'#f7c63c'}"/>`:''}
+ ${o.brow?`<path d="M${-ex-26} ${ey-er-14+(o.brow>0?0:14)}l52 ${o.brow>0?16:-16}M${ex+26} ${ey-er-14+(o.brow>0?0:14)}l-52 ${o.brow>0?16:-16}" stroke="#3a281e" stroke-width=9 stroke-linecap=round />`:''}
+ ${o.open?`<path d="M-26 ${ey+34}Q0 ${ey+14} 26 ${ey+34}Q18 ${ey+44+34*o.open} 0 ${ey+48+38*o.open}Q-18 ${ey+44+34*o.open} -26 ${ey+34}Z" fill="#b9431f"/><path d="M-28 ${ey+36}Q0 ${ey+4} 28 ${ey+36}Q0 ${ey+48} -28 ${ey+36}Z" fill="url(#bk)"/>`
+  :`<path d="M-25 ${ey+32}Q0 ${ey+6} 25 ${ey+32}Q10 ${ey+62} 0 ${ey+64}Q-10 ${ey+62} -25 ${ey+32}Z" fill="url(#bk)"/>`}
+ ${o.tear?`<path d="M${ex+6} ${ey+er+8+o.tear*40}q-20 34 0 42q20 -8 0 -42Z" fill="#7fd0ff"/>`:''}
+ ${o.sweat?`<path d="M136 ${-350+o.sweat*26}q-22 36 0 46q22 -10 0 -46Z" fill="#8fd6ff"/>`:''}
+ ${o.tag?`<path d="M-70 -196L0 -92 70 -196" stroke="#3f6bd6" stroke-width=10 fill=none /><rect x=-36 y=-96 width=72 height=58 rx=9 fill="#fff" stroke="#3f6bd6" stroke-width=5 /><path d="M-20 -76h40M-20 -60h26" stroke="#9fb3e8" stroke-width=7 stroke-linecap=round />`:''}
+ ${o.backw?'':wing(-1,o.wl)+wing(1,o.wr)}${o.extra||''}</g>`}
+// 말풍선
+function bub(x,y,txt,t,a,o={}){if(t<a||(o.end&&t>o.end))return'';const k=back(pr(t,a,.28)),L=txt.split('\n'),fs=o.fs||54,w=Math.max(...L.map(l=>[...l].reduce((s,c)=>s+(c===' '?.3:/[.!?,~…]/.test(c)?.45:/[a-z0-9:]/i.test(c)?.58:.96),0)))*fs+70,h=L.length*fs*1.25+44,d=o.d||0;
+ return `<g transform="translate(${x} ${y}) scale(${k})" filter="url(#ds)"><path d="M${d-26} ${-20}L${d+(o.tx||0)} 46L${d+26} -20Z" fill="#fff"/><rect x=${-w/2} y=${-h} width=${w} height=${h} rx=42 fill="#fff"/>${L.map((l,i)=>`<text x=0 y=${-h+28+fs*.86+i*fs*1.25} text-anchor=middle font-size=${fs} fill="${o.c||'#2a2320'}">${l}</text>`).join('')}</g>`}
+// 위 제목: 흰 상자 + 굵은 검정
+function hook(lines,o={}){const fs=o.fs||70,y=o.y||250;return lines.map((l,i)=>{const w=[...l].reduce((s,c)=>s+(c===' '?.27:/[.!?,'‘’“”]/.test(c)?.38:/[0-9]/.test(c)?.6:.93),0)*fs+56;return `<rect x=${540-w/2} y=${y+i*(fs*1.42)} width=${w} height=${fs*1.44} rx=12 fill="${o.bg||'#fff'}"/><text x=540 y=${y+i*(fs*1.42)+fs*1.06} text-anchor=middle style="font-family:N,'Noto Color Emoji';font-weight:900" font-size=${fs} fill="${o.fg||'#111'}" letter-spacing=-2>${l}</text>`}).join('')}
+const big=(txt,x,y,fs,col='#fff',st='#1d1a3a',k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><text text-anchor=middle font-size=${fs} fill="${col}" stroke="${st}" stroke-width=${fs*.2} paint-order=stroke stroke-linejoin=round>${txt}</text></g>`;
+// 끝 1.3초: 장면 위 작은 이름표만
+function tag(t,dur,txt,y=545){const a=dur-1.5;if(t<a)return'';const k=back(pr(t,a,.3));return `<g transform="translate(540 ${y}) scale(${k})" filter="url(#ds)"><rect x=-395 y=-62 width=790 height=124 rx=62 fill="#1d2150"/><g transform="translate(-338 -38)"><rect width=76 height=76 rx=20 fill="#fff"/><rect width=76 height=24 rx=12 fill="#f5c518"/><path d="M38 64C8 46 20 30 38 42C56 30 68 46 38 64Z" fill="#ef6a7a"/></g><text x=36 y=-4 text-anchor=middle font-size=40 fill="#fff">${txt}</text><text x=36 y=40 text-anchor=middle font-size=32 fill="#c9d0ff">교대하는우리 · 무료 앱</text></g>`}
+const zzz=(x,y,t,c='#fff')=>[0,1,2].map(i=>{const p=((t*.55+i/3)%1);return `<text x=${x+p*90+S(p*6+i)*12} y=${y-p*190} font-size=${46+p*44} fill="${c}" opacity=${S(p*3.14)}>Z</text>`}).join('');
+const cam=(g,z,x=540,y=1050,dx=0,dy=0)=>`<g transform="translate(${x+dx} ${y+dy}) scale(${z}) translate(${-x} ${-y})">${g}</g>`;
+const blink=(t,m='o')=>(t%2.7>2.55)?'c':m;
+// 배경들
+const BG={
+ bedDay:t=>`<rect width=1080 height=1920 fill="url(#day)"/><g><rect x=590 y=470 width=390 height=470 rx=18 fill="#fff"/><rect x=612 y=492 width=346 height=426 fill="url(#sky)"/><circle cx=840 cy=600 r=62 fill="#ffe27a"/><circle cx=840 cy=600 r=190 fill="url(#glow)"/><path d="M785 492v426M612 705h346" stroke="#fff" stroke-width=14 /><path d="M570 450h230q-20 260 -170 500h-60ZM1000 450h-90q10 300 60 500h30Z" fill="#8792c9" opacity=.95 /></g><path d="M612 918L250 1600h760L958 918Z" fill="#fff3b8" opacity=${.22+.03*S(t*2)} /><rect x=110 y=560 width=260 height=330 rx=14 fill="#fffaf0"/><path d="M130 640h220M130 700h220M130 760h220M130 820h220" stroke="#e3d3bb" stroke-width=5 />${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle cx=${158+c*55} cy=${672+r*60} r=15 fill="${['#f5c518','#7d8be0','#ef7f8a','#bcd9c0'][(r*3+c)%4]}"/>`).join('')).join('')}<rect x=130 y=580 width=220 height=42 rx=10 fill="#ef7f8a"/>`,
+ night:t=>`<rect width=1080 height=1920 fill="url(#nig)"/>${[...Array(26)].map((_,i)=>`<circle cx=${(i*197)%1080} cy=${(i*131)%820+40} r=${3+i%4} fill="#fff" opacity=${.35+.35*S(t*2+i)} />`).join('')}<circle cx=870 cy=640 r=82 fill="#fff1b8"/><circle cx=905 cy=615 r=72 fill="#222a5c"/>`,
+ door:t=>`<rect width=1080 height=1920 fill="#f3dfc6"/><rect y=1480 width=1080 height=440 fill="#c99b6d"/><path d="M0 1480h1080" stroke="#a87d52" stroke-width=10 /><rect x=640 y=600 width=360 height=880 rx=12 fill="#5f7fa8"/><rect x=672 y=640 width=296 height=340 rx=10 fill="#7395bf"/><rect x=672 y=1020 width=296 height=400 rx=10 fill="#7395bf"/><circle cx=690 cy=1000 r=20 fill="#f2cf6b"/><rect x=100 y=650 width=300 height=230 rx=14 fill="#fff"/><path d="M125 850l80 -100 60 60 50 -40 70 80Z" fill="#a7c9a0"/><circle cx=330 cy=710 r=24 fill="#f5c518"/><rect x=70 y=1330 width=300 height=150 rx=14 fill="#9a704a"/><ellipse cx=150 cy=1330 rx=54 ry=24 fill="#ef7f8a"/><ellipse cx=280 cy=1330 rx=54 ry=24 fill="#7d8be0"/>`,
+ room:t=>`<rect width=1080 height=1920 fill="#f8e3d0"/><rect y=1430 width=1080 height=490 fill="#d8ab7e"/><ellipse cx=540 cy=1660 rx=500 ry=140 fill="#f1c9c0"/><rect x=90 y=600 width=280 height=340 rx=14 fill="#fff"/><path d="M110 690h240M110 760h240M110 830h240" stroke="#eadbc8" stroke-width=5 /><rect x=110 y=622 width=240 height=44 rx=10 fill="#5b70bc"/><path d="M230 880C185 850 204 824 230 844C256 824 275 850 230 880Z" fill="#ef6a7a"/><g><rect x=850 y=980 width=18 height=460 fill="#8d6a4a"/><path d="M770 980L810 800h100l40 180Z" fill="#ffd98a"/><circle cx=859 cy=960 r=230 fill="url(#glow)" opacity=.6 /></g>`,
+ park:t=>`<rect width=1080 height=1920 fill="url(#sky)"/><circle cx=170 cy=640 r=80 fill="#ffe27a"/><g fill="#fff" opacity=.9><ellipse cx=${760+t*14} cy=640 rx=130 ry=46 /><ellipse cx=${700+t*14} cy=610 rx=70 ry=50 /></g><path d="M0 1240Q270 1080 560 1210T1080 1150V1920H0Z" fill="#a9d98c"/><path d="M0 1400Q400 1300 1080 1390V1920H0Z" fill="#8cc873"/>${[90,960].map(x=>`<rect x=${x-16} y=1080 width=32 height=230 fill="#8d6a4a"/><circle cx=${x} cy=1000 r=130 fill="#6db35f"/><circle cx=${x-60} cy=1060 r=80 fill="#7cc06c"/>`).join('')}`,
+};
+const bed=(t,o)=>`<rect x=60 y=1060 width=960 height=420 rx=50 fill="#a87450"/><rect x=90 y=1120 width=900 height=560 rx=40 fill="#fffaf2"/>${o.mid||''}<path d="M70 ${1400+(o.b||0)}Q300 ${1350+S(t*1.6)*10} 560 ${1396+(o.b||0)}T1010 ${1390}V1920H70Z" fill="url(#bla)"/><path d="M70 ${1420+(o.b||0)}Q300 ${1370+S(t*1.6)*10} 560 ${1416}T1010 1410" stroke="#c3d0fb" stroke-width=24 fill=none /><g fill="#c3d0fb" opacity=.5>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx=${170+(i%4)*240} cy=${1550+Math.floor(i/4)*190} r=18 />`).join('')}</g>`;
+const pil=(x,y,w=330)=>`<rect x=${x-w/2} y=${y} width=${w} height=190 rx=70 fill="#fff" stroke="#e8dcca" stroke-width=6 />`;
+const sofa=(f)=>`<rect x=90 y=1060 width=900 height=420 rx=80 fill="url(#sofa)"/><rect x=40 y=1200 width=150 height=360 rx=66 fill="#5b9b8c"/><rect x=890 y=1200 width=150 height=360 rx=66 fill="#5b9b8c"/><rect x=150 y=1380 width=780 height=190 rx=50 fill="#7fbcae"/>`;
+window.SC={};window.render=(id,t)=>{const c=SC[id];document.getElementById('s').innerHTML=`<svg width=1080 height=1920 viewBox="0 0 1080 1920">${DEF}${c.f(t,c.dur)}${c.tag?tag(t,c.dur,c.tag,c.ty):''}</svg>`};
+</script><script src=scenes.js></script>
