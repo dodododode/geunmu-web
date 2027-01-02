@@ -661,6 +661,7 @@ function fixCals(){
   S.cal=S.cal?(S.cals.find(c=>c.id===S.cal.id)||S.cals[0]||null):(S.cals[0]||null);
 }
 fixCals();
+if(!PRESETS[S.pat])S.pat='none'; // 모르는 근무가 저장돼 있어도 화면이 멈추지 않게
 const MAXCALS=5;
 function save(){try{localStorage.setItem('shiftcal1',JSON.stringify(S));}catch(e){}pushProfileSoon();nativeSoon();backupSoon();linkSoon();}
 // 안드로이드 앱의 홈 화면 위젯에 보여줄 내용을 넘겨줍니다 (앱 안에서만 동작).
@@ -781,7 +782,8 @@ function partnerLines(y,m,d){
   if(!C.others.length||!shared())return [];
   if(C.others.length===1){
     const t=typeFor(C.others[0],y,m,d);
-    return t?[{text:(C.others[0].name||'상대').slice(0,4)+' '+wordOf(C.others[0],t),t:t,P:C.others[0]}]:[];
+    const n=Array.from(C.others[0].name||'상대').slice(0,4).join(''),w=wordOf(C.others[0],t);
+    return t?[{text:n+' '+w,n,w,t:t,P:C.others[0]}]:[];
   }
   const r=restCount(y,m,d);
   return r.total?[{text:(r.total-r.off)+'/'+r.total,t:r.off===r.total?'휴무':null}]:[];
@@ -1104,6 +1106,47 @@ function renderSetup(){
     seq.length?(p.custom||showFix?'오늘에 해당하는 칸을 누르면 앞뒤 날짜가 자동으로 채워져요.':S.team?'선택한 팀 기준으로 자동으로 채워져요.':'고른 근무로 자동으로 채워져요.'):'먼저 순서를 추가해 주세요.';
 }
 const WIDE=matchMedia('(min-width:900px) and (pointer:fine)');
+// 여러 날 일정의 막대가 한 주 안에서 같은 높이로 이어지게, 날마다 놓을 자리를 정합니다.
+// 결과: days[d] = {list:[일정 또는 null(빈 자리)], pad:윗줄에 더 비울 줄 수}
+function weekPlan(y,m,n,lines){ // lines[d]: 그날 칸 위쪽 줄 수(공휴일 이름, 상대 근무)
+  const first=new Date(y,m,1).getDay(),out={},lane={};
+  const id=e=>e.id+'|'+e.date;
+  for(let d=1;d<=n;d++){
+    if((first+d-1)%7===0)Object.keys(lane).forEach(k=>delete lane[k]);
+    const evs=evsOn(key(y,m,d)),multi=evs.filter(e=>evEnd(e)>e.date),list=[];
+    multi.forEach(e=>{const l=lane[id(e)];if(l!==undefined)list[l]=e;});
+    multi.forEach(e=>{if(lane[id(e)]!==undefined)return;let l=0;while(list[l])l++;lane[id(e)]=l;list[l]=e;});
+    evs.filter(e=>!(evEnd(e)>e.date)).forEach(e=>{let l=0;while(list[l])l++;list[l]=e;});
+    for(let i=0;i<list.length;i++)if(!list[i])list[i]=null;
+    out[d]={list,pad:0,multi:multi.map(id)};
+  }
+  for(let a=1;a<=n;){ // 막대가 지나는 칸끼리는 윗줄 수를 맞춥니다.
+    const b=Math.min(n,a+6-(first+a-1)%7);
+    for(let t=0;t<7;t++){
+      let moved=false;
+      for(let d=a;d<b;d++){
+        if(!out[d].multi.some(x=>out[d+1].multi.includes(x)))continue;
+        const h=Math.max(lines[d]+out[d].pad,lines[d+1]+out[d+1].pad);
+        [d,d+1].forEach(i=>{if(lines[i]+out[i].pad<h){out[i].pad=h-lines[i];moved=true;}});
+      }
+      if(!moved)break;
+    }
+    a=b+1;
+  }
+  return out;
+}
+// 상대 이름이 길면 이름을 줄여서, 근무가 칸 밖으로 잘리지 않게 합니다.
+function fitNames(cal){
+  const done={};
+  cal.querySelectorAll('.pl[data-w]').forEach(e=>{
+    const full=e.textContent;
+    if(done[full]===undefined){
+      const nm=Array.from(e.dataset.n);
+      while(nm.length&&e.scrollWidth>e.clientWidth){nm.pop();e.textContent=(nm.length?nm.join('')+' ':'')+e.dataset.w;}
+      done[full]=e.textContent;
+    }else e.textContent=done[full];
+  });
+}
 function renderCal(){
   document.getElementById('title').textContent=vy+'년 '+(vm+1)+'월';
   const dw=document.getElementById('dows');
@@ -1111,7 +1154,9 @@ function renderCal(){
   const cal=document.getElementById('cal');cal.innerHTML='';
   const first=new Date(vy,vm,1).getDay();const days=new Date(vy,vm+1,0).getDate();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cell empty';cal.appendChild(e);}
-  const used=new Set();
+  const used=new Set(),lines={};
+  for(let d=1;d<=days;d++)lines[d]=(HOL[key(vy,vm,d)]?1:0)+partnerLines(vy,vm,d).length;
+  const plan=weekPlan(vy,vm,days,lines);
   for(let d=1;d<=days;d++){
     const t=typeOn(vy,vm,d);const c=document.createElement('div');
     const k=key(vy,vm,d);
@@ -1127,13 +1172,15 @@ function renderCal(){
     top.appendChild(n);top.appendChild(l);c.appendChild(top);
     if(hol){const he=document.createElement('div');he.className='hl';he.textContent=hol;c.appendChild(he);}
     const bo=bothOff(vy,vm,d);
-    partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;pe.style.color=pl.t?lblColor(pl.t,pl.P):'var(--sub)';c.appendChild(pe);});
+    partnerLines(vy,vm,d).forEach(pl=>{const pe=document.createElement('div');pe.className='pl';pe.textContent=pl.text;if(pl.w){pe.dataset.n=pl.n;pe.dataset.w=pl.w;}pe.style.color=pl.t?lblColor(pl.t,pl.P):'var(--sub)';c.appendChild(pe);});
     if(bo)c.classList.add('both');
-    const evs=evsOn(k);
+    const evs=plan[d].list;
+    for(let i=0;i<plan[d].pad;i++){const sp=document.createElement('div');sp.className='hl';sp.textContent='\u00a0';c.appendChild(sp);}
     if(evs.length){
       const box=document.createElement('div');box.className='evs';
       evs.slice(0,4).forEach(e=>{
         const b=document.createElement('div');b.className='ev';
+        if(!e){b.className='ev multi';b.style.visibility='hidden';b.textContent='\u00a0';box.appendChild(b);return;} // 막대 높이를 맞추는 빈 자리
         const c2=EVC[e.color]||EVC.rose;b.style.background=c2.bg;b.style.color=c2.fg;
         const ed=evEnd(e);
         if(ed>e.date){
@@ -1147,18 +1194,20 @@ function renderCal(){
             const n=Math.min(dayDiff(k,ed),6-w)+1;
             const max=n*(WIDE.matches?14:5)-1;
             b.textContent=e.title.length>max?e.title.slice(0,Math.max(1,max))+'…':e.title;
-            b.classList.add('t');
+            b.classList.add('t');if(n===1)b.style.overflow='hidden';
           }else b.textContent='\u00a0';
         }else b.textContent=e.title;
         b.dataset.id=e.id;b.dataset.st=e.date;
         box.appendChild(b);
       });
-      if(evs.length>4){const mo=document.createElement('div');mo.className='more';mo.textContent='+'+(evs.length-4);box.appendChild(mo);}
+      const rest=evs.slice(4).filter(Boolean).length;
+      if(rest){const mo=document.createElement('div');mo.className='more';mo.textContent='+'+rest;box.appendChild(mo);}
       c.appendChild(box);
     }
     c.onclick=()=>{if(Date.now()-swiped<400)return;openSheet(vy,vm,d);};
     cal.appendChild(c);
   }
+  fitNames(cal);
   xmasDeco(cal);
 }
 
@@ -2186,13 +2235,15 @@ $('shareJoin').onclick=async()=>{
 const inviteLink=()=>location.origin+location.pathname+'?join='+S.cal.code;
 function loadQR(){return new Promise((res,rej)=>{if(window.drawQR)return res();const sc=document.createElement('script');sc.src='qr.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 $('shareQrBtn').onclick=async()=>{
+  if(!S.cal)return;
   const box=$('qrBox');
   if(box.style.display!=='none'){box.style.display='none';return;}
   try{await loadQR();drawQR($('qrCanvas'),inviteLink(),400);box.style.display='block';}
   catch(e){shareMsg('QR 코드를 만들지 못했어요. 링크 복사를 이용해 주세요.',true);}
 };
-$('shareCopyCode').onclick=async()=>{shareMsg((await copyText(S.cal.code))?'코드를 복사했어요.':'복사하지 못했어요. 코드를 직접 알려 주세요.');};
+$('shareCopyCode').onclick=async()=>{if(!S.cal)return;shareMsg((await copyText(S.cal.code))?'코드를 복사했어요.':'복사하지 못했어요. 코드를 직접 알려 주세요.');};
 $('shareCopyLink').onclick=async()=>{
+  if(!S.cal)return;
   const link=inviteLink();
   shareMsg((await copyText(link))?'링크를 복사했어요. 메신저에 붙여넣어 보내 주세요.':'복사하지 못했어요.');
 };
