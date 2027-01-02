@@ -1,0 +1,35 @@
+# 웹 달력을 가상 아이폰 13 Pro Max에서 눌러 봅니다.
+name: 아이폰 눌러 보기
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3sg87g]
+    paths: ['ios-check/**', '.github/workflows/ios-check.yml']
+permissions: {contents: read}
+concurrency: {group: ios-check, cancel-in-progress: true}
+jobs:
+  tap:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -version; which xcodegen || brew install xcodegen
+          cd ios-check && xcodegen generate
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']];print(max(r,key=lambda x:[int(n) for n in x['version'].split('.')])['identifier'])")
+          DEV=$(xcrun simctl create gw13 com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max "$RT"); echo "RUNTIME $RT $DEV"; echo "DEV=$DEV" >> $GITHUB_ENV
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b > /dev/null
+          xcodebuild build-for-testing -project Check.xcodeproj -scheme Check -destination "id=$DEV" -derivedDataPath /tmp/dd > /tmp/build.log 2>&1 || { grep -E 'error:' /tmp/build.log | sort -u | head; exit 1; }
+      - run: |
+          mkdir -p /tmp/gwout; : > /tmp/gw.txt
+          (python3 -m http.server 8123 > /dev/null 2>&1) &
+          cd ios-check
+          xcodebuild test-without-building -project Check.xcodeproj -scheme Check -destination "id=$DEV" -derivedDataPath /tmp/dd > /tmp/test.log 2>&1 && R=0 || R=1
+          grep -E 'error:|Test Case|crash' /tmp/test.log | head -30 || true
+          cp /tmp/gw.txt /tmp/gwout/; cat /tmp/gw.txt
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | head || true
+          exit $R
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shots, path: /tmp/gwout, retention-days: 2}

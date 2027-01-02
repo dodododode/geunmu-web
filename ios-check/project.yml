@@ -1,0 +1,22 @@
+name: Check
+options: {deploymentTarget: {iOS: "16.0"}}
+settings: {base: {SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1", CODE_SIGNING_ALLOWED: NO}}
+targets:
+  Check:
+    type: application
+    platform: iOS
+    sources: [App.swift]
+    scheme: {testTargets: [CheckUITests]}
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: {UIApplicationSupportsMultipleScenes: false, UISceneConfigurations: {}}
+        NSAppTransportSecurity: {NSAllowsLocalNetworking: true}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: app.webcheck.shell}}
+  CheckUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests.swift]
+    dependencies: [{target: Check}]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: app.webcheck.shell.uitests, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: Check}}
