@@ -22,12 +22,16 @@ jobs:
           DEV=$(xcrun simctl create gw13 com.apple.CoreSimulator.SimDeviceType.iPhone-13-Pro-Max "$RT"); echo "RUNTIME $RT $DEV"; echo "DEV=$DEV" >> $GITHUB_ENV
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b > /dev/null
-          xcodebuild build-for-testing -project Check.xcodeproj -scheme Check -destination "id=$DEV" -derivedDataPath /tmp/dd > /tmp/build.log 2>&1 || { grep -E 'error:' /tmp/build.log | sort -u | head; exit 1; }
+          xcodebuild build-for-testing -project Check.xcodeproj -scheme Check -destination "platform=iOS Simulator,id=$DEV" -destination-timeout 120 -derivedDataPath /tmp/dd > /tmp/build.log 2>&1 || { grep -E 'error:' /tmp/build.log | sort -u | head; exit 1; }
       - run: |
           mkdir -p /tmp/gwout; : > /tmp/gw.txt
           (python3 -m http.server 8123 > /dev/null 2>&1) &
           cd ios-check
-          xcodebuild test-without-building -project Check.xcodeproj -scheme Check -destination "id=$DEV" -derivedDataPath /tmp/dd > /tmp/test.log 2>&1 && R=0 || R=1
+          for n in 1 2 3; do
+            xcrun simctl list devices | grep gw13; xcrun simctl bootstatus $DEV -b > /dev/null || true
+            xcodebuild test-without-building -project Check.xcodeproj -scheme Check -destination "platform=iOS Simulator,id=$DEV" -destination-timeout 120 -derivedDataPath /tmp/dd > /tmp/test.log 2>&1 && R=0 || R=1
+            grep -q 'Unable to find a device' /tmp/test.log || break; sleep 15
+          done
           grep -E 'error:|Test Case|crash' /tmp/test.log | head -30 || true
           cp /tmp/gw.txt /tmp/gwout/; cat /tmp/gw.txt
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | head || true
