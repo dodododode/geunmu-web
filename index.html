@@ -183,6 +183,8 @@ html[data-theme=black] .seg button.sel{color:#111}
 /* 날짜 창: 평소엔 일정 목록만, "일정 추가"를 누르면 입력 화면 */
 .evform{border-top:none;padding-top:0;margin-top:8px}
 .evrow input[type=date]{min-width:0;padding:10px 8px;font-size:15px}
+/* 아이폰은 글자가 16px보다 작은 칸을 누르면 화면을 확대하고, 닫아도 그대로 남을 수 있어요. 아이폰에서만 16px로 맞춰요. */
+@supports (-webkit-touch-callout:none){.evrow input[type=date]{font-size:16px;padding:10px 4px;letter-spacing:-.03em}.calsel{font-size:16px}}
 .cell .pl{text-align:left;letter-spacing:-.05em;font-size:9.5px;opacity:1}
 .calcard{overflow:hidden}
 #cal{will-change:transform}
