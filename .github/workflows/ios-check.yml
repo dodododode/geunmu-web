@@ -9,7 +9,7 @@ permissions: {contents: read}
 concurrency: {group: ios-check, cancel-in-progress: true}
 jobs:
   tap:
-    strategy: {fail-fast: false, matrix: {os: [xcode-27]}}
+    strategy: {fail-fast: false, matrix: {os: [xcode-27, macos-26]}}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
